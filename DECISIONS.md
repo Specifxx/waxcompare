@@ -2032,3 +2032,13 @@ Friday, for a week after). Premium members never see it where Premium exists.
 became "We keep ads light", so it stays true. Released urgently on the owner's word.
 
 Here the card is Amazon only: the eBay listings this site reads per strip are too old on an idle week to quote as a deal. `tests/shop-menu.test.ts` ("nothing is a pre-order without an announced date") already failed on main before this change.
+
+## 2026-11-30 — The offer calendar knows the year's named shopping days (owner)
+
+Bill (2026-11-30): "make sure we are prepared for these". `offerPhase` (lib/offer-calendar.ts, the same file in every site) now
+names the shopping days that have a fixed rule: Black Friday to Cyber Monday (from 2027, the day after the fourth Thursday of
+November; the year BF_MODE runs TCGplayer's own sale it keeps the slot), Green Monday (second Monday of December), Boxing Day,
+Lunar New Year (published dates in `LUNAR_NEW_YEAR`), Valentine's Day (9 to 14 February) and Singles Day (11 November). The
+chip and the TCGplayer card's headline follow it; the words still claim only TCGplayer's standing offer. A sale whose dates its
+organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own promotion) is never guessed: a standing weekly
+watch adds it as a site's OfferEvent or a new BF_MODE once it is published.
