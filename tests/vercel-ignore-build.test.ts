@@ -219,5 +219,9 @@ test("a build prerenders nothing else that reads the database", () => {
   // The landing page reads the region grid's default picks (2026-10-23), so it is force-dynamic and CDN-cached, never prerendered.
   assert.ok(onFirstVisit(join(ROOT, "src/app/(site)/page.tsx")), "the landing page renders per request (CDN-cached), never at build");
   assert.ok(prerendered.some((f) => rel(f) === "src/app/(site)/about/page.tsx"));
-  for (const f of prerendered) assert.equal(reachesDatabase(f), false, `${rel(f)} is prerendered at build and reaches src/lib/db.ts or data.ts`);
+  // The one exception: the region-less layout reads the default market's listed set codes (one file read; this site has no
+  // database, only data/public/), so its menus never link a sport, maker or set page that 404s (the crawl audit, 2026-11-30).
+  const siteLayout = join(ROOT, "src/app/(site)/layout.tsx");
+  assert.match(readFileSync(siteLayout, "utf8"), /^import \{ listedSetCodes \} from "@\/lib\/data";$/m, "the (site) layout reads listedSetCodes and nothing else from data.ts");
+  for (const f of prerendered) if (f !== siteLayout) assert.equal(reachesDatabase(f), false, `${rel(f)} is prerendered at build and reaches src/lib/db.ts or data.ts`);
 });
