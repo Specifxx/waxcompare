@@ -111,7 +111,7 @@ test("Footer with no region: Regions and SportsCardCompare columns only, and no 
 
 test("the footer is drawn by each layout after its <main> (and by the 404 and error pages), not by the root layout", () => {
   assert.match(src("app/[region]/layout.tsx"), /<\/main>\s*<\/div>\s*<Footer region=\{r\.region\}( listed=\{listed\})? \/>/);
-  assert.match(src("app/(site)/layout.tsx"), /<\/main>\s*<\/div>\s*<Footer region=\{null\} \/>/);
+  assert.match(src("app/(site)/layout.tsx"), /<\/main>\s*<\/div>\s*<Footer region=\{null\}( listed=\{listed\})? \/>/);
   assert.match(src("app/not-found.tsx"), /<\/main>\s*<Footer region=\{null\} \/>/);
   assert.match(src("app/error.tsx"), /<\/main>\s*<Footer region=\{region\?\.region \?\? null\} \/>/);
   assert.doesNotMatch(src("app/layout.tsx"), /<Footer|components\/Footer/);
@@ -179,7 +179,7 @@ test("the sidebar (xl): product types, sets, deals and the rest, under each layo
   assert.match(html, /^<aside class="hidden w-60 shrink-0 xl:block" data-sidenav="">/);
   assert.match(html, /href="\/au\/type\/hobby-boxes"/);
   assert.match(src("app/[region]/layout.tsx"), /<SideNav region=\{r\.region\} groups=\{navGroups\(r\.region(, undefined, listed)?\)\} \/>/);
-  assert.match(src("app/(site)/layout.tsx"), /<SoftSideNav built=\{X_DEFAULT_REGION\} groups=\{navGroups\(X_DEFAULT_REGION\)\} \/>/);
+  assert.match(src("app/(site)/layout.tsx"), /<SoftSideNav built=\{X_DEFAULT_REGION\} groups=\{navGroups\(X_DEFAULT_REGION(, undefined, listed)?\)\} \/>/);
   // the same links in another region; a link outside a region stays put
   assert.equal(retargetHref("/us/type/blaster-boxes", "ca"), "/ca/type/blaster-boxes");
   assert.equal(retargetHref("/us", "ca"), "/ca");

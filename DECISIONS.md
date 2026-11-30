@@ -2042,3 +2042,14 @@ Lunar New Year (published dates in `LUNAR_NEW_YEAR`), Valentine's Day (9 to 14 F
 chip and the TCGplayer card's headline follow it; the words still claim only TCGplayer's standing offer. A sale whose dates its
 organiser announces each year (Prime Day, Click Frenzy, EOFY, a partner's own promotion) is never guessed: a standing weekly
 watch adds it as a site's OfferEvent or a new BF_MODE once it is published.
+
+## 2026-11-30: The region-less pages' menus link only what the US lists (crawl audit)
+
+The crawl audit (TCGEmpire `crawl-audit-sites`, read as Googlebot smartphone) found 12 broken internal links on every page
+outside `[region]`: the landing page, About, the blog and the legal pages. `(site)/layout.tsx` built the header, sidebar and
+footer with no `listed` set, so `availableFrom(null)` linked every sport, maker and set. AFL, NRL, cricket, Select, Futera and
+six sets with no US product went to 404 pages. That layout now reads `listedSetCodes` for the default market, as
+`[region]/layout.tsx` does; a failed read still links everything, as before. It is the one prerendered file allowed to read
+`data.ts` (`tests/vercel-ignore-build.test.ts`): this site has no database, and the read is one file in `data/public/`.
+`shop menu: releases in featuring order…` was already failing on `main`: the data-driven 2027 Topps Basketball set reads as a
+pre-order on the test's fixed date. That is not this change.
