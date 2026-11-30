@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-11-23T12:47:24.921Z",
+ "generatedAt": "2026-11-30T13:48:26.364Z",
  "addresses": {
   "AU": [
    {
@@ -137,7 +137,7 @@
   "151collectables": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:45:36.241Z",
+   "measuredAt": "2026-11-30T13:46:47.082Z",
    "points": [
     {
      "subtotalCents": 5500,
@@ -153,7 +153,7 @@
   "acgamesonline": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:33:34.723Z",
+   "measuredAt": "2026-11-30T13:34:49.673Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -205,7 +205,7 @@
   "alchemistsrefuge": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:33:46.753Z",
+   "measuredAt": "2026-11-30T13:35:00.038Z",
    "points": [
     {
      "subtotalCents": 149,
@@ -235,7 +235,7 @@
      }
     },
     {
-     "subtotalCents": 17499,
+     "subtotalCents": 15499,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -257,7 +257,7 @@
   "allinhobbysports": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:33:29.070Z",
+   "measuredAt": "2026-11-30T13:34:43.638Z",
    "points": [
     {
      "subtotalCents": 699,
@@ -300,7 +300,7 @@
   "alohacardshop": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:33:45.387Z",
+   "measuredAt": "2026-11-30T13:34:58.991Z",
    "points": [
     {
      "subtotalCents": 250,
@@ -321,7 +321,7 @@
      }
     },
     {
-     "subtotalCents": 10000,
+     "subtotalCents": 9000,
      "rates": {
       "ny": 1500,
       "sf": 1500,
@@ -404,7 +404,7 @@
   "baxtersrealm": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:33:27.718Z",
+   "measuredAt": "2026-11-30T13:34:40.848Z",
    "points": [
     {
      "subtotalCents": 1500,
@@ -506,7 +506,7 @@
   "blackwolfcollectibles": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:33:56.959Z",
+   "measuredAt": "2026-11-30T13:35:09.572Z",
    "points": [
     {
      "subtotalCents": 1995,
@@ -601,7 +601,7 @@
   "boardgame": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:33:18.920Z",
+   "measuredAt": "2026-11-30T13:34:27.776Z",
    "points": [
     {
      "subtotalCents": 889,
@@ -617,13 +617,13 @@
   "boostertcg": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:34:45.525Z",
+   "measuredAt": "2026-11-30T13:35:58.164Z",
    "points": [
     {
      "subtotalCents": 3499,
      "rates": {
       "es": null,
-      "de": 599,
+      "de": 649,
       "fr": null,
       "nl": null
      }
@@ -632,7 +632,7 @@
      "subtotalCents": 9499,
      "rates": {
       "es": null,
-      "de": 599,
+      "de": 649,
       "fr": null,
       "nl": null
      }
@@ -641,7 +641,7 @@
      "subtotalCents": 16299,
      "rates": {
       "es": null,
-      "de": 599,
+      "de": 649,
       "fr": null,
       "nl": null
      }
@@ -651,33 +651,24 @@
   "boutiqueawesome": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:33:26.505Z",
+   "measuredAt": "2026-11-30T13:34:34.670Z",
    "points": [
     {
      "subtotalCents": 299,
      "rates": {
-      "tor": 1563,
-      "van": 2267,
-      "mtl": 1153,
-      "cgy": 2123
+      "tor": 1544,
+      "van": 2240,
+      "mtl": 1138,
+      "cgy": 2097
      }
     },
     {
      "subtotalCents": 4499,
      "rates": {
-      "tor": 1563,
-      "van": 2267,
-      "mtl": 1153,
-      "cgy": 2123
-     }
-    },
-    {
-     "subtotalCents": 16999,
-     "rates": {
-      "tor": 1563,
-      "van": 2267,
-      "mtl": 1153,
-      "cgy": 2123
+      "tor": 1544,
+      "van": 2240,
+      "mtl": 1138,
+      "cgy": 2097
      }
     }
    ]
@@ -685,7 +676,7 @@
   "boutiquelapioche": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:33:49.190Z",
+   "measuredAt": "2026-11-30T13:34:57.306Z",
    "points": [
     {
      "subtotalCents": 249,
@@ -719,7 +710,7 @@
   "breakmachine": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:59.567Z",
+   "measuredAt": "2026-11-30T13:40:25.118Z",
    "points": [
     {
      "subtotalCents": 3490,
@@ -735,7 +726,7 @@
   "breakthecase": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:33:40.221Z",
+   "measuredAt": "2026-11-30T13:34:49.420Z",
    "points": [
     {
      "subtotalCents": 2000,
@@ -765,7 +756,7 @@
      }
     },
     {
-     "subtotalCents": 16000,
+     "subtotalCents": 19000,
      "rates": {
       "es": 1799,
       "de": 0,
@@ -778,24 +769,24 @@
   "brimstonegames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:23.374Z",
+   "measuredAt": "2026-11-30T13:42:19.737Z",
    "points": [
     {
-     "subtotalCents": 699,
+     "subtotalCents": 630,
      "rates": {
-      "tor": 1807,
-      "van": 2422,
-      "mtl": 1889,
-      "cgy": 2403
+      "tor": 1790,
+      "van": 2397,
+      "mtl": 1870,
+      "cgy": 2378
      }
     },
     {
-     "subtotalCents": 10999,
+     "subtotalCents": 9900,
      "rates": {
-      "tor": 1807,
-      "van": 2422,
-      "mtl": 1889,
-      "cgy": 2403
+      "tor": 1790,
+      "van": 2397,
+      "mtl": 1870,
+      "cgy": 2378
      }
     }
    ]
@@ -803,37 +794,37 @@
   "bunkscardcorner": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:34:22.002Z",
+   "measuredAt": "2026-11-30T13:36:00.678Z",
    "points": [
     {
-     "subtotalCents": 800,
+     "subtotalCents": 2000,
      "rates": {
-      "ny": 668,
-      "sf": 680,
-      "dal": 612,
-      "chi": 666
+      "ny": 659,
+      "sf": 672,
+      "dal": 565,
+      "chi": 662
      }
     },
     {
      "subtotalCents": 4000,
      "rates": {
-      "ny": 668,
-      "sf": 680,
-      "dal": 595,
-      "chi": 641
+      "ny": 659,
+      "sf": 672,
+      "dal": 565,
+      "chi": 662
      }
     },
     {
      "subtotalCents": 8000,
      "rates": {
-      "ny": 668,
-      "sf": 680,
-      "dal": 595,
-      "chi": 641
+      "ny": 659,
+      "sf": 672,
+      "dal": 565,
+      "chi": 662
      }
     },
     {
-     "subtotalCents": 21000,
+     "subtotalCents": 23000,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -855,10 +846,10 @@
   "burbankcards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:34:31.986Z",
+   "measuredAt": "2026-11-30T13:35:51.208Z",
    "points": [
     {
-     "subtotalCents": 299,
+     "subtotalCents": 199,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -867,7 +858,7 @@
      }
     },
     {
-     "subtotalCents": 4399,
+     "subtotalCents": 4099,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -876,7 +867,7 @@
      }
     },
     {
-     "subtotalCents": 8099,
+     "subtotalCents": 8899,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -885,7 +876,7 @@
      }
     },
     {
-     "subtotalCents": 15499,
+     "subtotalCents": 16499,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -894,7 +885,7 @@
      }
     },
     {
-     "subtotalCents": 32499,
+     "subtotalCents": 30499,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -907,7 +898,7 @@
   "cardandcollectibleguys": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:34:25.819Z",
+   "measuredAt": "2026-11-30T13:35:38.524Z",
    "points": [
     {
      "subtotalCents": 1299,
@@ -950,10 +941,10 @@
   "cardboardhero": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:34:13.518Z",
+   "measuredAt": "2026-11-30T13:35:18.324Z",
    "points": [
     {
-     "subtotalCents": 799,
+     "subtotalCents": 720,
      "rates": {
       "tor": 1699,
       "van": 1699,
@@ -962,7 +953,7 @@
      }
     },
     {
-     "subtotalCents": 4499,
+     "subtotalCents": 4050,
      "rates": {
       "tor": 1699,
       "van": 1699,
@@ -971,7 +962,7 @@
      }
     },
     {
-     "subtotalCents": 8499,
+     "subtotalCents": 7650,
      "rates": {
       "tor": 1699,
       "van": 1699,
@@ -980,7 +971,7 @@
      }
     },
     {
-     "subtotalCents": 15999,
+     "subtotalCents": 14400,
      "rates": {
       "tor": 1699,
       "van": 1699,
@@ -989,7 +980,7 @@
      }
     },
     {
-     "subtotalCents": 33999,
+     "subtotalCents": 30600,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -1002,7 +993,7 @@
   "cardboardmemories": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:34:15.030Z",
+   "measuredAt": "2026-11-30T13:35:36.154Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -1054,21 +1045,8 @@
   "cardbot": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:33:31.290Z",
+   "measuredAt": "2026-11-30T13:34:28.795Z",
    "points": [
-    {
-     "subtotalCents": 3499,
-     "rates": {
-      "syd": 1000,
-      "mel": 1000,
-      "bne": 1000,
-      "adl": 1000,
-      "per": 1000,
-      "hba": 1000,
-      "drw": 1000,
-      "cbr": 1000
-     }
-    },
     {
      "subtotalCents": 4999,
      "rates": {
@@ -1087,21 +1065,8 @@
   "cardbotcomau": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:33:31.269Z",
+   "measuredAt": "2026-11-30T13:34:29.074Z",
    "points": [
-    {
-     "subtotalCents": 3499,
-     "rates": {
-      "syd": 1000,
-      "mel": 1000,
-      "bne": 1000,
-      "adl": 1000,
-      "per": 1000,
-      "hba": 1000,
-      "drw": 1000,
-      "cbr": 1000
-     }
-    },
     {
      "subtotalCents": 4999,
      "rates": {
@@ -1152,7 +1117,7 @@
   "cardpopusa": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:35:19.610Z",
+   "measuredAt": "2026-11-30T13:36:13.445Z",
    "points": [
     {
      "subtotalCents": 99,
@@ -1191,7 +1156,7 @@
      }
     },
     {
-     "subtotalCents": 37499,
+     "subtotalCents": 39999,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -1204,33 +1169,33 @@
   "cardsafari": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:34:48.606Z",
+   "measuredAt": "2026-11-30T13:36:13.999Z",
    "points": [
     {
      "subtotalCents": 199,
      "rates": {
-      "ny": 635,
-      "sf": 700,
-      "dal": 661,
-      "chi": 668
+      "ny": 620,
+      "sf": 693,
+      "dal": 647,
+      "chi": 630
      }
     },
     {
      "subtotalCents": 4500,
      "rates": {
-      "ny": 657,
+      "ny": 647,
       "sf": 735,
-      "dal": 711,
-      "chi": 691
+      "dal": 705,
+      "chi": 647
      }
     },
     {
      "subtotalCents": 8000,
      "rates": {
-      "ny": 635,
-      "sf": 700,
-      "dal": 661,
-      "chi": 668
+      "ny": 620,
+      "sf": 693,
+      "dal": 647,
+      "chi": 630
      }
     }
    ]
@@ -1238,10 +1203,10 @@
   "cardshq": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:34:59.423Z",
+   "measuredAt": "2026-11-30T13:36:24.333Z",
    "points": [
     {
-     "subtotalCents": 42275,
+     "subtotalCents": 44499,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -1254,7 +1219,7 @@
   "cardzone": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:33:49.801Z",
+   "measuredAt": "2026-11-30T13:35:00.476Z",
    "points": [
     {
      "subtotalCents": 795,
@@ -1331,7 +1296,7 @@
   "cartessportivesrivesud": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:34:33.518Z",
+   "measuredAt": "2026-11-30T13:35:54.786Z",
    "points": [
     {
      "subtotalCents": 895,
@@ -1361,7 +1326,7 @@
      }
     },
     {
-     "subtotalCents": 16995,
+     "subtotalCents": 20995,
      "rates": {
       "tor": 1795,
       "van": 1795,
@@ -1383,33 +1348,33 @@
   "cashcardsunlimited": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:35:58.147Z",
+   "measuredAt": "2026-11-30T13:36:59.478Z",
    "points": [
     {
      "subtotalCents": 100,
      "rates": {
-      "ny": 735,
-      "sf": 699,
-      "dal": 650,
-      "chi": 714
+      "ny": 728,
+      "sf": 692,
+      "dal": 636,
+      "chi": 706
      }
     },
     {
      "subtotalCents": 4299,
      "rates": {
-      "ny": 897,
-      "sf": 699,
-      "dal": 815,
-      "chi": 862
+      "ny": 883,
+      "sf": 721,
+      "dal": 801,
+      "chi": 848
      }
     },
     {
      "subtotalCents": 8000,
      "rates": {
-      "ny": 735,
-      "sf": 701,
-      "dal": 650,
-      "chi": 714
+      "ny": 728,
+      "sf": 692,
+      "dal": 636,
+      "chi": 706
      }
     },
     {
@@ -1435,7 +1400,7 @@
   "ccncards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:20.062Z",
+   "measuredAt": "2026-11-30T13:39:51.253Z",
    "points": [
     {
      "subtotalCents": 1999,
@@ -1474,7 +1439,7 @@
      }
     },
     {
-     "subtotalCents": 33999,
+     "subtotalCents": 31999,
      "rates": {
       "es": 1629,
       "de": 0,
@@ -1487,10 +1452,10 @@
   "cellysports": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:34:42.284Z",
+   "measuredAt": "2026-11-30T13:35:46.873Z",
    "points": [
     {
-     "subtotalCents": 2499,
+     "subtotalCents": 1249,
      "rates": {
       "tor": 2000,
       "van": 2000,
@@ -1499,7 +1464,7 @@
      }
     },
     {
-     "subtotalCents": 5499,
+     "subtotalCents": 4124,
      "rates": {
       "tor": 2000,
       "van": 2000,
@@ -1508,7 +1473,7 @@
      }
     },
     {
-     "subtotalCents": 12500,
+     "subtotalCents": 8000,
      "rates": {
       "tor": 2000,
       "van": 2000,
@@ -1517,7 +1482,7 @@
      }
     },
     {
-     "subtotalCents": 19999,
+     "subtotalCents": 33999,
      "rates": {
       "tor": 2000,
       "van": 2000,
@@ -1530,7 +1495,7 @@
   "charmcitycollectibles": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:35:36.568Z",
+   "measuredAt": "2026-11-30T13:36:41.223Z",
    "points": [
     {
      "subtotalCents": 2499,
@@ -1555,7 +1520,7 @@
   "cherrycollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:38:34.700Z",
+   "measuredAt": "2026-11-30T13:39:45.350Z",
    "points": [
     {
      "subtotalCents": 4999,
@@ -1575,7 +1540,7 @@
   "collect": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:33:16.052Z",
+   "measuredAt": "2026-11-30T13:34:24.846Z",
    "points": [
     {
      "subtotalCents": 2495,
@@ -1591,10 +1556,10 @@
   "collectbinghamton": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:36:15.431Z",
+   "measuredAt": "2026-11-30T13:37:16.434Z",
    "points": [
     {
-     "subtotalCents": 499,
+     "subtotalCents": 494,
      "rates": {
       "ny": 490,
       "sf": 490,
@@ -1603,7 +1568,7 @@
      }
     },
     {
-     "subtotalCents": 4294,
+     "subtotalCents": 4194,
      "rates": {
       "ny": 490,
       "sf": 490,
@@ -1612,7 +1577,7 @@
      }
     },
     {
-     "subtotalCents": 8494,
+     "subtotalCents": 9494,
      "rates": {
       "ny": 490,
       "sf": 490,
@@ -1630,7 +1595,7 @@
      }
     },
     {
-     "subtotalCents": 31794,
+     "subtotalCents": 30194,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -1643,7 +1608,7 @@
   "collectiblemadness": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:33:50.903Z",
+   "measuredAt": "2026-11-30T13:34:48.763Z",
    "points": [
     {
      "subtotalCents": 200,
@@ -1659,7 +1624,7 @@
      }
     },
     {
-     "subtotalCents": 6200,
+     "subtotalCents": 5500,
      "rates": {
       "syd": 1200,
       "mel": 1200,
@@ -1689,19 +1654,10 @@
   "collectorsavenue": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:34:31.724Z",
+   "measuredAt": "2026-11-30T13:35:46.825Z",
    "points": [
     {
      "subtotalCents": 495,
-     "rates": {
-      "tor": 1295,
-      "van": 1295,
-      "mtl": 1295,
-      "cgy": 1295
-     }
-    },
-    {
-     "subtotalCents": 5995,
      "rates": {
       "tor": 1295,
       "van": 1295,
@@ -1714,7 +1670,7 @@
   "collectorscolosseum": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:38:46.543Z",
+   "measuredAt": "2026-11-30T13:39:57.245Z",
    "points": [
     {
      "subtotalCents": 500,
@@ -1734,7 +1690,7 @@
   "collectorsedge": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:34:49.890Z",
+   "measuredAt": "2026-11-30T13:36:43.083Z",
    "points": [
     {
      "subtotalCents": 300,
@@ -1750,10 +1706,10 @@
   "collectorsemporium": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:36:52.909Z",
+   "measuredAt": "2026-11-30T13:37:54.873Z",
    "points": [
     {
-     "subtotalCents": 499,
+     "subtotalCents": 799,
      "rates": {
       "ny": 599,
       "sf": 599,
@@ -1802,10 +1758,10 @@
   "collectorstore": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:38:17.128Z",
+   "measuredAt": "2026-11-30T13:39:49.340Z",
    "points": [
     {
-     "subtotalCents": 2299,
+     "subtotalCents": 1799,
      "rates": {
       "ny": 795,
       "sf": 795,
@@ -1814,21 +1770,12 @@
      }
     },
     {
-     "subtotalCents": 4299,
+     "subtotalCents": 19995,
      "rates": {
-      "ny": 795,
-      "sf": 795,
-      "dal": 695,
-      "chi": 795
-     }
-    },
-    {
-     "subtotalCents": 8995,
-     "rates": {
-      "ny": 795,
-      "sf": 795,
-      "dal": 695,
-      "chi": 795
+      "ny": 0,
+      "sf": 0,
+      "dal": 0,
+      "chi": 0
      }
     }
    ]
@@ -1836,7 +1783,7 @@
   "commonboxgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:31.440Z",
+   "measuredAt": "2026-11-30T13:42:32.374Z",
    "points": [
     {
      "subtotalCents": 2495,
@@ -1861,7 +1808,7 @@
   "crispycards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:35:22.232Z",
+   "measuredAt": "2026-11-30T13:36:38.885Z",
    "points": [
     {
      "subtotalCents": 899,
@@ -1889,13 +1836,22 @@
       "fr": null,
       "nl": null
      }
+    },
+    {
+     "subtotalCents": 16999,
+     "rates": {
+      "es": null,
+      "de": 950,
+      "fr": null,
+      "nl": null
+     }
     }
    ]
   },
   "crystalcollectablestcg": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:39:11.372Z",
+   "measuredAt": "2026-11-30T13:40:22.199Z",
    "points": [
     {
      "subtotalCents": 680,
@@ -1928,7 +1884,7 @@
   "danireon": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:07.299Z",
+   "measuredAt": "2026-11-30T13:36:22.778Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -1971,7 +1927,7 @@
   "deckoutgaming": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:10.046Z",
+   "measuredAt": "2026-11-30T13:36:23.321Z",
    "points": [
     {
      "subtotalCents": 149,
@@ -2023,7 +1979,7 @@
   "deichcards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:34:44.829Z",
+   "measuredAt": "2026-11-30T13:35:55.985Z",
    "points": [
     {
      "subtotalCents": 1800,
@@ -2053,7 +2009,7 @@
      }
     },
     {
-     "subtotalCents": 15000,
+     "subtotalCents": 16000,
      "rates": {
       "es": null,
       "de": 490,
@@ -2062,7 +2018,7 @@
      }
     },
     {
-     "subtotalCents": 45000,
+     "subtotalCents": 42000,
      "rates": {
       "es": null,
       "de": 0,
@@ -2075,10 +2031,10 @@
   "dennistheripper": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:35:44.513Z",
+   "measuredAt": "2026-11-30T13:36:25.024Z",
    "points": [
     {
-     "subtotalCents": 524,
+     "subtotalCents": 548,
      "rates": {
       "es": 1999,
       "de": 699,
@@ -2087,7 +2043,7 @@
      }
     },
     {
-     "subtotalCents": 4188,
+     "subtotalCents": 4383,
      "rates": {
       "es": 1999,
       "de": 699,
@@ -2096,7 +2052,7 @@
      }
     },
     {
-     "subtotalCents": 8114,
+     "subtotalCents": 8765,
      "rates": {
       "es": 1999,
       "de": 699,
@@ -2105,16 +2061,7 @@
      }
     },
     {
-     "subtotalCents": 16228,
-     "rates": {
-      "es": 1999,
-      "de": 699,
-      "fr": 1999,
-      "nl": 1999
-     }
-    },
-    {
-     "subtotalCents": 32457,
+     "subtotalCents": 15590,
      "rates": {
       "es": 1999,
       "de": 699,
@@ -2127,7 +2074,7 @@
   "derpycards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:28.085Z",
+   "measuredAt": "2026-11-30T13:42:26.937Z",
    "points": [
     {
      "subtotalCents": 5000,
@@ -2143,42 +2090,42 @@
   "digitalheroes": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:37:50.843Z",
+   "measuredAt": "2026-11-30T13:38:56.216Z",
    "points": [
     {
      "subtotalCents": 450,
      "rates": {
-      "ny": 950,
-      "sf": 891,
-      "dal": 890,
-      "chi": 930
+      "ny": 943,
+      "sf": 880,
+      "dal": 875,
+      "chi": 922
      }
     },
     {
      "subtotalCents": 4495,
      "rates": {
-      "ny": 1667,
-      "sf": 1276,
-      "dal": 1491,
-      "chi": 1539
+      "ny": 1646,
+      "sf": 1338,
+      "dal": 1461,
+      "chi": 1505
      }
     },
     {
      "subtotalCents": 8495,
      "rates": {
       "ny": 985,
-      "sf": 941,
-      "dal": 961,
+      "sf": 897,
+      "dal": 955,
       "chi": 962
      }
     },
     {
-     "subtotalCents": 18995,
+     "subtotalCents": 17495,
      "rates": {
-      "ny": 1103,
-      "sf": 999,
-      "dal": 1045,
-      "chi": 1070
+      "ny": 1090,
+      "sf": 1002,
+      "dal": 1032,
+      "chi": 1057
      }
     },
     {
@@ -2195,7 +2142,7 @@
   "dynamiccardcollectors": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:38:03.625Z",
+   "measuredAt": "2026-11-30T13:38:55.686Z",
    "points": [
     {
      "subtotalCents": 700,
@@ -2238,24 +2185,24 @@
   "eacollectibles": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:39.418Z",
+   "measuredAt": "2026-11-30T13:42:35.725Z",
    "points": [
     {
      "subtotalCents": 2900,
      "rates": {
-      "tor": 1092,
-      "van": 1241,
-      "mtl": 1158,
-      "cgy": 1207
+      "tor": 1089,
+      "van": 1237,
+      "mtl": 1154,
+      "cgy": 1203
      }
     },
     {
      "subtotalCents": 19000,
      "rates": {
-      "tor": 1092,
-      "van": 1241,
-      "mtl": 1158,
-      "cgy": 1207
+      "tor": 1089,
+      "van": 1237,
+      "mtl": 1154,
+      "cgy": 1203
      }
     }
    ]
@@ -2263,7 +2210,7 @@
   "eclipsegames": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:39:47.736Z",
+   "measuredAt": "2026-11-30T13:41:09.362Z",
    "points": [
     {
      "subtotalCents": 200,
@@ -2296,7 +2243,7 @@
   "elementalarcade": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:40:13.274Z",
+   "measuredAt": "2026-11-30T13:41:21.673Z",
    "points": [
     {
      "subtotalCents": 3500,
@@ -2368,7 +2315,7 @@
   "elitecardstoronto": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:16.902Z",
+   "measuredAt": "2026-11-30T13:36:29.312Z",
    "points": [
     {
      "subtotalCents": 895,
@@ -2407,7 +2354,7 @@
      }
     },
     {
-     "subtotalCents": 30995,
+     "subtotalCents": 32495,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -2420,42 +2367,42 @@
   "emmettstoystop": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:00.344Z",
+   "measuredAt": "2026-11-30T13:43:06.027Z",
    "points": [
     {
      "subtotalCents": 125,
      "rates": {
-      "tor": 960,
-      "van": 1685,
-      "mtl": 1277,
-      "cgy": 1695
+      "tor": 949,
+      "van": 1665,
+      "mtl": 1261,
+      "cgy": 1674
      }
     },
     {
      "subtotalCents": 4999,
      "rates": {
-      "tor": 1080,
-      "van": 1976,
-      "mtl": 1455,
-      "cgy": 1951
+      "tor": 1066,
+      "van": 1952,
+      "mtl": 1437,
+      "cgy": 1928
      }
     },
     {
      "subtotalCents": 8999,
      "rates": {
-      "tor": 1080,
-      "van": 1976,
-      "mtl": 1455,
-      "cgy": 1951
+      "tor": 1066,
+      "van": 1952,
+      "mtl": 1437,
+      "cgy": 1928
      }
     },
     {
      "subtotalCents": 16999,
      "rates": {
-      "tor": 1080,
-      "van": 1976,
-      "mtl": 1455,
-      "cgy": 1951
+      "tor": 1066,
+      "van": 1952,
+      "mtl": 1437,
+      "cgy": 1928
      }
     }
    ]
@@ -2463,10 +2410,10 @@
   "eternacards": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:35:00.668Z",
+   "measuredAt": "2026-11-30T13:36:53.434Z",
    "points": [
     {
-     "subtotalCents": 299,
+     "subtotalCents": 1199,
      "rates": {
       "lon": 399,
       "man": 399,
@@ -2479,10 +2426,10 @@
   "exorgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:36.221Z",
+   "measuredAt": "2026-11-30T13:36:51.440Z",
    "points": [
     {
-     "subtotalCents": 195,
+     "subtotalCents": 176,
      "rates": {
       "tor": 1495,
       "van": 1495,
@@ -2491,7 +2438,7 @@
      }
     },
     {
-     "subtotalCents": 4495,
+     "subtotalCents": 4046,
      "rates": {
       "tor": 1495,
       "van": 1495,
@@ -2500,7 +2447,7 @@
      }
     },
     {
-     "subtotalCents": 10995,
+     "subtotalCents": 9896,
      "rates": {
       "tor": 1495,
       "van": 1495,
@@ -2509,7 +2456,7 @@
      }
     },
     {
-     "subtotalCents": 32995,
+     "subtotalCents": 29696,
      "rates": {
       "tor": 1495,
       "van": 1495,
@@ -2522,7 +2469,7 @@
   "fabledgames": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:34:36.812Z",
+   "measuredAt": "2026-11-30T13:35:49.218Z",
    "points": [
     {
      "subtotalCents": 299,
@@ -2594,7 +2541,7 @@
   "fanofthesport": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:32.873Z",
+   "measuredAt": "2026-11-30T13:36:46.121Z",
    "points": [
     {
      "subtotalCents": 599,
@@ -2628,7 +2575,7 @@
   "fantasiacards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:35:24.043Z",
+   "measuredAt": "2026-11-30T13:36:36.588Z",
    "points": [
     {
      "subtotalCents": 999,
@@ -2680,7 +2627,7 @@
   "fastbreakcollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:34:01.305Z",
+   "measuredAt": "2026-11-30T13:34:59.610Z",
    "points": [
     {
      "subtotalCents": 200,
@@ -2713,7 +2660,7 @@
   "forestcitycollectibles": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:27.943Z",
+   "measuredAt": "2026-11-30T13:36:40.257Z",
    "points": [
     {
      "subtotalCents": 7999,
@@ -2729,7 +2676,7 @@
   "frankscardshopnj": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:38:25.649Z",
+   "measuredAt": "2026-11-30T13:39:30.330Z",
    "points": [
     {
      "subtotalCents": 3000,
@@ -2743,10 +2690,10 @@
     {
      "subtotalCents": 4000,
      "rates": {
-      "ny": 1195,
-      "sf": 1195,
-      "dal": 1195,
-      "chi": 1195
+      "ny": 695,
+      "sf": 695,
+      "dal": 695,
+      "chi": 695
      }
     },
     {
@@ -2768,12 +2715,12 @@
      }
     },
     {
-     "subtotalCents": 30000,
+     "subtotalCents": 36000,
      "rates": {
-      "ny": 695,
-      "sf": 695,
-      "dal": 695,
-      "chi": 695
+      "ny": 1495,
+      "sf": 1495,
+      "dal": 1495,
+      "chi": 1495
      }
     }
    ]
@@ -2781,10 +2728,10 @@
   "game3": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:35:44.646Z",
+   "measuredAt": "2026-11-30T13:36:56.956Z",
    "points": [
     {
-     "subtotalCents": 595,
+     "subtotalCents": 536,
      "rates": {
       "tor": 1295,
       "van": 2000,
@@ -2793,7 +2740,7 @@
      }
     },
     {
-     "subtotalCents": 4995,
+     "subtotalCents": 4496,
      "rates": {
       "tor": 1295,
       "van": 2000,
@@ -2806,7 +2753,7 @@
   "gamebreakers": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:07.035Z",
+   "measuredAt": "2026-11-30T13:37:20.681Z",
    "points": [
     {
      "subtotalCents": 250,
@@ -2849,7 +2796,7 @@
   "gameguru": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:33:25.021Z",
+   "measuredAt": "2026-11-30T13:34:34.138Z",
    "points": [
     {
      "subtotalCents": 100,
@@ -2883,7 +2830,7 @@
   "gameology": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:34:49.839Z",
+   "measuredAt": "2026-11-30T13:35:48.110Z",
    "points": [
     {
      "subtotalCents": 495,
@@ -2912,7 +2859,7 @@
      }
     },
     {
-     "subtotalCents": 8495,
+     "subtotalCents": 8095,
      "rates": {
       "syd": 1200,
       "mel": 1000,
@@ -2955,7 +2902,7 @@
   "gamerholic": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:39:37.411Z",
+   "measuredAt": "2026-11-30T13:41:00.244Z",
    "points": [
     {
      "subtotalCents": 1400,
@@ -2975,7 +2922,7 @@
   "gamesland": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:04.912Z",
+   "measuredAt": "2026-11-30T13:37:19.936Z",
    "points": [
     {
      "subtotalCents": 395,
@@ -3018,7 +2965,7 @@
   "gamezilla": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:19.489Z",
+   "measuredAt": "2026-11-30T13:37:42.078Z",
    "points": [
     {
      "subtotalCents": 2799,
@@ -3070,7 +3017,7 @@
   "gaminggrounds": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:40:01.473Z",
+   "measuredAt": "2026-11-30T13:41:25.151Z",
    "points": [
     {
      "subtotalCents": 999,
@@ -3137,42 +3084,42 @@
   "gatorscardden": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:46:15.034Z",
+   "measuredAt": "2026-11-30T13:47:16.485Z",
    "points": [
     {
-     "subtotalCents": 1500,
+     "subtotalCents": 150,
      "rates": {
-      "ny": 873,
-      "sf": 1554,
-      "dal": 1237,
-      "chi": 1119
+      "ny": 679,
+      "sf": 748,
+      "dal": 654,
+      "chi": 680
      }
     },
     {
      "subtotalCents": 3375,
      "rates": {
-      "ny": 805,
-      "sf": 1372,
-      "dal": 1124,
-      "chi": 1015
+      "ny": 835,
+      "sf": 1326,
+      "dal": 1096,
+      "chi": 1061
      }
     },
     {
      "subtotalCents": 12000,
      "rates": {
-      "ny": 873,
-      "sf": 1554,
-      "dal": 1237,
-      "chi": 1119
+      "ny": 889,
+      "sf": 1529,
+      "dal": 1209,
+      "chi": 1151
      }
     },
     {
      "subtotalCents": 24375,
      "rates": {
-      "ny": 805,
-      "sf": 1372,
-      "dal": 1124,
-      "chi": 1015
+      "ny": 835,
+      "sf": 1326,
+      "dal": 1096,
+      "chi": 1061
      }
     }
    ]
@@ -3180,42 +3127,42 @@
   "geekandco": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:33.838Z",
+   "measuredAt": "2026-11-30T13:37:48.799Z",
    "points": [
     {
      "subtotalCents": 299,
      "rates": {
-      "tor": 1839,
-      "van": 2509,
-      "mtl": 1448,
-      "cgy": 2372
+      "tor": 1820,
+      "van": 2483,
+      "mtl": 1434,
+      "cgy": 2347
      }
     },
     {
      "subtotalCents": 4999,
      "rates": {
-      "tor": 1839,
-      "van": 2509,
-      "mtl": 1448,
-      "cgy": 2372
+      "tor": 1820,
+      "van": 2483,
+      "mtl": 1434,
+      "cgy": 2347
      }
     },
     {
      "subtotalCents": 8999,
      "rates": {
-      "tor": 1839,
-      "van": 2509,
-      "mtl": 1448,
-      "cgy": 2372
+      "tor": 1820,
+      "van": 2483,
+      "mtl": 1434,
+      "cgy": 2347
      }
     },
     {
      "subtotalCents": 16999,
      "rates": {
-      "tor": 1839,
-      "van": 2509,
-      "mtl": 1448,
-      "cgy": 2372
+      "tor": 1820,
+      "van": 2483,
+      "mtl": 1434,
+      "cgy": 2347
      }
     }
    ]
@@ -3223,10 +3170,10 @@
   "geeksheaven": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:37.387Z",
+   "measuredAt": "2026-11-30T13:40:13.679Z",
    "points": [
     {
-     "subtotalCents": 999,
+     "subtotalCents": 699,
      "rates": {
       "es": null,
       "de": 499,
@@ -3235,7 +3182,7 @@
      }
     },
     {
-     "subtotalCents": 4999,
+     "subtotalCents": 4499,
      "rates": {
       "es": null,
       "de": 699,
@@ -3257,10 +3204,10 @@
   "giantsportscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:38:32.929Z",
+   "measuredAt": "2026-11-30T13:39:25.484Z",
    "points": [
     {
-     "subtotalCents": 4495,
+     "subtotalCents": 2995,
      "rates": {
       "ny": 995,
       "sf": 995,
@@ -3300,7 +3247,7 @@
   "goodgames": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:34:36.412Z",
+   "measuredAt": "2026-11-30T13:35:34.844Z",
    "points": [
     {
      "subtotalCents": 400,
@@ -3346,7 +3293,7 @@
   "groovycollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:40:51.650Z",
+   "measuredAt": "2026-11-30T13:42:32.510Z",
    "points": [
     {
      "subtotalCents": 800,
@@ -3435,7 +3382,7 @@
   "guf": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:35:11.125Z",
+   "measuredAt": "2026-11-30T13:36:09.673Z",
    "points": [
     {
      "subtotalCents": 2200,
@@ -3481,15 +3428,15 @@
   "guubuu": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:38:28.524Z",
+   "measuredAt": "2026-11-30T13:39:37.009Z",
    "points": [
     {
      "subtotalCents": 99999,
      "rates": {
-      "ny": 1157,
-      "sf": 1669,
-      "dal": 1031,
-      "chi": 879
+      "ny": 1194,
+      "sf": 1632,
+      "dal": 999,
+      "chi": 906
      }
     }
    ]
@@ -3497,7 +3444,7 @@
   "heartforcards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:36:07.456Z",
+   "measuredAt": "2026-11-30T13:37:09.236Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -3549,7 +3496,7 @@
   "hikarudistribution": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:35:40.958Z",
+   "measuredAt": "2026-11-30T13:36:53.280Z",
    "points": [
     {
      "subtotalCents": 700,
@@ -3574,7 +3521,7 @@
   "hilltopcollectibles": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:45:58.798Z",
+   "measuredAt": "2026-11-30T13:47:10.010Z",
    "points": [
     {
      "subtotalCents": 34999,
@@ -3590,19 +3537,10 @@
   "hobbiesville": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:27.445Z",
+   "measuredAt": "2026-11-30T13:37:34.895Z",
    "points": [
     {
-     "subtotalCents": 4295,
-     "rates": {
-      "tor": 1095,
-      "van": 1499,
-      "mtl": 1095,
-      "cgy": 1499
-     }
-    },
-    {
-     "subtotalCents": 10995,
+     "subtotalCents": 7999,
      "rates": {
       "tor": 1095,
       "van": 1499,
@@ -3615,7 +3553,7 @@
   "hobbycardshop": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:11.521Z",
+   "measuredAt": "2026-11-30T13:40:09.348Z",
    "points": [
     {
      "subtotalCents": 799,
@@ -3667,7 +3605,7 @@
   "hobbycollectorsaustralia": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:34:51.577Z",
+   "measuredAt": "2026-11-30T13:36:03.335Z",
    "points": [
     {
      "subtotalCents": 1395,
@@ -3687,7 +3625,7 @@
   "hobbykitz": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:40:41.334Z",
+   "measuredAt": "2026-11-30T13:42:04.727Z",
    "points": [
     {
      "subtotalCents": 3500,
@@ -3720,15 +3658,15 @@
   "hobbysag": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:08.634Z",
+   "measuredAt": "2026-11-30T13:43:27.979Z",
    "points": [
     {
      "subtotalCents": 110000,
      "rates": {
-      "tor": 1283,
-      "van": 1719,
-      "mtl": 1269,
-      "cgy": 1492
+      "tor": 1245,
+      "van": 1668,
+      "mtl": 1233,
+      "cgy": 1448
      }
     }
    ]
@@ -3736,7 +3674,7 @@
   "hopeclubshop": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:37:03.350Z",
+   "measuredAt": "2026-11-30T13:38:09.500Z",
    "points": [
     {
      "subtotalCents": 749,
@@ -3788,33 +3726,33 @@
   "hpwcards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:55.732Z",
+   "measuredAt": "2026-11-30T13:38:10.956Z",
    "points": [
     {
      "subtotalCents": 2889,
      "rates": {
-      "tor": 2206,
-      "van": 1675,
-      "mtl": 2067,
-      "cgy": 1418
+      "tor": 2185,
+      "van": 1663,
+      "mtl": 2049,
+      "cgy": 1407
      }
     },
     {
      "subtotalCents": 9095,
      "rates": {
-      "tor": 2206,
-      "van": 1675,
-      "mtl": 2067,
-      "cgy": 1418
+      "tor": 2185,
+      "van": 1663,
+      "mtl": 2049,
+      "cgy": 1407
      }
     },
     {
      "subtotalCents": 15000,
      "rates": {
-      "tor": 2206,
-      "van": 1675,
-      "mtl": 2067,
-      "cgy": 1418
+      "tor": 2185,
+      "van": 1663,
+      "mtl": 2049,
+      "cgy": 1407
      }
     }
    ]
@@ -3822,7 +3760,7 @@
   "hypercollectiblestcg": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:03.263Z",
+   "measuredAt": "2026-11-30T13:40:11.849Z",
    "points": [
     {
      "subtotalCents": 500,
@@ -3874,7 +3812,7 @@
   "impulsegames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:36:56.770Z",
+   "measuredAt": "2026-11-30T13:38:11.265Z",
    "points": [
     {
      "subtotalCents": 1499,
@@ -3908,7 +3846,7 @@
   "itstimecards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:30.587Z",
+   "measuredAt": "2026-11-30T13:40:24.111Z",
    "points": [
     {
      "subtotalCents": 300,
@@ -3957,10 +3895,26 @@
     }
    ]
   },
+  "jacstores": {
+   "market": "UK",
+   "currency": "GBP",
+   "measuredAt": "2026-11-30T13:36:53.463Z",
+   "points": [
+    {
+     "subtotalCents": 200,
+     "rates": {
+      "lon": 1000,
+      "man": 1000,
+      "edi": 1000,
+      "bfs": null
+     }
+    }
+   ]
+  },
   "japan2uk": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:33:35.033Z",
+   "measuredAt": "2026-11-30T13:34:43.931Z",
    "points": [
     {
      "subtotalCents": 95,
@@ -3985,7 +3939,7 @@
   "jawbreakers": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:48.405Z",
+   "measuredAt": "2026-11-30T13:40:44.427Z",
    "points": [
     {
      "subtotalCents": 399,
@@ -4015,7 +3969,7 @@
      }
     },
     {
-     "subtotalCents": 18999,
+     "subtotalCents": 16999,
      "rates": {
       "ny": 490,
       "sf": 490,
@@ -4037,24 +3991,24 @@
   "joshscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:57.141Z",
+   "measuredAt": "2026-11-30T13:41:32.764Z",
    "points": [
     {
      "subtotalCents": 695,
      "rates": {
-      "ny": 768,
-      "sf": 780,
-      "dal": 689,
-      "chi": 741
+      "ny": 759,
+      "sf": 772,
+      "dal": 659,
+      "chi": 762
      }
     },
     {
      "subtotalCents": 4495,
      "rates": {
-      "ny": 768,
-      "sf": 780,
-      "dal": 707,
-      "chi": 766
+      "ny": 759,
+      "sf": 772,
+      "dal": 695,
+      "chi": 759
      }
     },
     {
@@ -4074,30 +4028,21 @@
       "dal": 0,
       "chi": 0
      }
-    },
-    {
-     "subtotalCents": 34995,
-     "rates": {
-      "ny": 0,
-      "sf": 0,
-      "dal": 0,
-      "chi": 0
-     }
     }
    ]
   },
   "jrtoycanada": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:00.515Z",
+   "measuredAt": "2026-11-30T13:42:56.584Z",
    "points": [
     {
      "subtotalCents": 3499,
      "rates": {
-      "tor": 959,
-      "van": 1685,
-      "mtl": 1277,
-      "cgy": 1695
+      "tor": 947,
+      "van": 1665,
+      "mtl": 1261,
+      "cgy": 1674
      }
     },
     {
@@ -4123,7 +4068,7 @@
   "justahobby": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:37:24.631Z",
+   "measuredAt": "2026-11-30T13:38:38.182Z",
    "points": [
     {
      "subtotalCents": 1299,
@@ -4135,7 +4080,7 @@
      }
     },
     {
-     "subtotalCents": 4199,
+     "subtotalCents": 4299,
      "rates": {
       "tor": 1199,
       "van": 1499,
@@ -4186,7 +4131,7 @@
   "jwwcards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:39:59.523Z",
+   "measuredAt": "2026-11-30T13:40:52.921Z",
    "points": [
     {
      "subtotalCents": 799,
@@ -4229,7 +4174,7 @@
   "kadoone": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:37:31.420Z",
+   "measuredAt": "2026-11-30T13:38:55.546Z",
    "points": [
     {
      "subtotalCents": 149,
@@ -4241,7 +4186,7 @@
      }
     },
     {
-     "subtotalCents": 4399,
+     "subtotalCents": 4499,
      "rates": {
       "tor": 1490,
       "van": 2590,
@@ -4281,7 +4226,7 @@
   "kanzengames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:37:32.031Z",
+   "measuredAt": "2026-11-30T13:38:40.094Z",
    "points": [
     {
      "subtotalCents": 295,
@@ -4324,7 +4269,7 @@
   "kollecter": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:35:26.596Z",
+   "measuredAt": "2026-11-30T13:36:28.111Z",
    "points": [
     {
      "subtotalCents": 5500,
@@ -4353,16 +4298,16 @@
      }
     },
     {
-     "subtotalCents": 36000,
+     "subtotalCents": 45000,
      "rates": {
-      "syd": 1295,
-      "mel": 1295,
-      "bne": 1295,
-      "adl": 1295,
-      "per": 1295,
-      "hba": 1295,
-      "drw": 1295,
-      "cbr": 1295
+      "syd": 1695,
+      "mel": 1695,
+      "bne": 1695,
+      "adl": 1695,
+      "per": 1695,
+      "hba": 1695,
+      "drw": 1695,
+      "cbr": 1695
      }
     }
    ]
@@ -4370,7 +4315,7 @@
   "kryptonitekollectibles": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:40:23.261Z",
+   "measuredAt": "2026-11-30T13:41:19.412Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -4422,7 +4367,7 @@
   "lakehartwellcollectibles": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:40:19.926Z",
+   "measuredAt": "2026-11-30T13:41:15.746Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -4456,7 +4401,7 @@
   "lasportscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:40:38.661Z",
+   "measuredAt": "2026-11-30T13:41:54.774Z",
    "points": [
     {
      "subtotalCents": 400,
@@ -4468,21 +4413,21 @@
      }
     },
     {
-     "subtotalCents": 5500,
-     "rates": {
-      "ny": 933,
-      "sf": 659,
-      "dal": 773,
-      "chi": 851
-     }
-    },
-    {
-     "subtotalCents": 8000,
+     "subtotalCents": 4500,
      "rates": {
       "ny": 1126,
       "sf": 672,
       "dal": 910,
       "chi": 1022
+     }
+    },
+    {
+     "subtotalCents": 9000,
+     "rates": {
+      "ny": 933,
+      "sf": 659,
+      "dal": 773,
+      "chi": 851
      }
     },
     {
@@ -4508,7 +4453,7 @@
   "lazytradingcards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:08.117Z",
+   "measuredAt": "2026-11-30T13:39:11.707Z",
    "points": [
     {
      "subtotalCents": 1000,
@@ -4560,10 +4505,10 @@
   "legendarycollectables": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:37:42.160Z",
+   "measuredAt": "2026-11-30T13:38:50.712Z",
    "points": [
     {
-     "subtotalCents": 12500,
+     "subtotalCents": 11250,
      "rates": {
       "tor": 1599,
       "van": 1599,
@@ -4576,10 +4521,10 @@
   "leroidescartes": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:06.622Z",
+   "measuredAt": "2026-11-30T13:39:25.260Z",
    "points": [
     {
-     "subtotalCents": 1999,
+     "subtotalCents": 1799,
      "rates": {
       "tor": 1699,
       "van": 2999,
@@ -4588,7 +4533,7 @@
      }
     },
     {
-     "subtotalCents": 4199,
+     "subtotalCents": 4049,
      "rates": {
       "tor": 1699,
       "van": 2999,
@@ -4597,7 +4542,7 @@
      }
     },
     {
-     "subtotalCents": 8999,
+     "subtotalCents": 8099,
      "rates": {
       "tor": 1699,
       "van": 2999,
@@ -4606,7 +4551,7 @@
      }
     },
     {
-     "subtotalCents": 18999,
+     "subtotalCents": 17099,
      "rates": {
       "tor": 1699,
       "van": 2999,
@@ -4615,7 +4560,7 @@
      }
     },
     {
-     "subtotalCents": 44999,
+     "subtotalCents": 34999,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -4628,33 +4573,33 @@
   "lesomerset": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:20.156Z",
+   "measuredAt": "2026-11-30T13:43:16.309Z",
    "points": [
     {
      "subtotalCents": 595,
      "rates": {
-      "tor": 1847,
-      "van": 2511,
-      "mtl": 1751,
-      "cgy": 2511
+      "tor": 1829,
+      "van": 2485,
+      "mtl": 1735,
+      "cgy": 2485
      }
     },
     {
      "subtotalCents": 10995,
      "rates": {
-      "tor": 1847,
-      "van": 2511,
-      "mtl": 1751,
-      "cgy": 2511
+      "tor": 1829,
+      "van": 2485,
+      "mtl": 1735,
+      "cgy": 2485
      }
     },
     {
      "subtotalCents": 22995,
      "rates": {
-      "tor": 1847,
-      "van": 2511,
-      "mtl": 1751,
-      "cgy": 2511
+      "tor": 1829,
+      "van": 2485,
+      "mtl": 1735,
+      "cgy": 2485
      }
     }
    ]
@@ -4662,7 +4607,7 @@
   "lost4toys": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:40:58.595Z",
+   "measuredAt": "2026-11-30T13:41:54.356Z",
    "points": [
     {
      "subtotalCents": 500,
@@ -4674,7 +4619,7 @@
      }
     },
     {
-     "subtotalCents": 4000,
+     "subtotalCents": 3200,
      "rates": {
       "ny": 715,
       "sf": 1105,
@@ -4683,7 +4628,7 @@
      }
     },
     {
-     "subtotalCents": 8500,
+     "subtotalCents": 6800,
      "rates": {
       "ny": 715,
       "sf": 1105,
@@ -4692,7 +4637,7 @@
      }
     },
     {
-     "subtotalCents": 15000,
+     "subtotalCents": 12000,
      "rates": {
       "ny": 715,
       "sf": 1105,
@@ -4701,7 +4646,7 @@
      }
     },
     {
-     "subtotalCents": 33000,
+     "subtotalCents": 26400,
      "rates": {
       "ny": 762,
       "sf": 1329,
@@ -4757,7 +4702,7 @@
   "luckyhits": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:40:50.392Z",
+   "measuredAt": "2026-11-30T13:41:59.486Z",
    "points": [
     {
      "subtotalCents": 2500,
@@ -4791,7 +4736,7 @@
   "magicomens": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:36:14.706Z",
+   "measuredAt": "2026-11-30T13:37:16.476Z",
    "points": [
     {
      "subtotalCents": 2500,
@@ -4843,15 +4788,15 @@
   "manacore": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:11.818Z",
+   "measuredAt": "2026-11-30T13:43:16.904Z",
    "points": [
     {
      "subtotalCents": 499,
      "rates": {
-      "tor": 1405,
-      "van": 1943,
-      "mtl": 1059,
-      "cgy": 1854
+      "tor": 1387,
+      "van": 1918,
+      "mtl": 1046,
+      "cgy": 1832
      }
     }
    ]
@@ -4859,7 +4804,7 @@
   "manamarket": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:35:27.600Z",
+   "measuredAt": "2026-11-30T13:36:38.217Z",
    "points": [
     {
      "subtotalCents": 4500,
@@ -4905,10 +4850,10 @@
   "maziply": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:41:01.697Z",
+   "measuredAt": "2026-11-30T13:42:17.333Z",
    "points": [
     {
-     "subtotalCents": 299,
+     "subtotalCents": 399,
      "rates": {
       "ny": 699,
       "sf": 699,
@@ -4919,19 +4864,19 @@
     {
      "subtotalCents": 4499,
      "rates": {
-      "ny": 756,
-      "sf": 981,
-      "dal": 914,
-      "chi": 861
+      "ny": 771,
+      "sf": 966,
+      "dal": 899,
+      "chi": 865
      }
     },
     {
      "subtotalCents": 8499,
      "rates": {
-      "ny": 887,
-      "sf": 1461,
-      "dal": 1264,
-      "chi": 1081
+      "ny": 920,
+      "sf": 1412,
+      "dal": 1234,
+      "chi": 1129
      }
     }
    ]
@@ -4939,7 +4884,7 @@
   "mcgillicuddystoyshop": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:41.997Z",
+   "measuredAt": "2026-11-30T13:40:11.562Z",
    "points": [
     {
      "subtotalCents": 399,
@@ -4973,7 +4918,7 @@
   "mintcollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:36:19.167Z",
+   "measuredAt": "2026-11-30T13:37:09.220Z",
    "points": [
     {
      "subtotalCents": 2500,
@@ -5002,16 +4947,16 @@
      }
     },
     {
-     "subtotalCents": 8000,
+     "subtotalCents": 8900,
      "rates": {
-      "syd": 1200,
-      "mel": 1200,
-      "bne": 1200,
-      "adl": 1200,
-      "per": 1200,
-      "hba": 1200,
-      "drw": 1200,
-      "cbr": 1200
+      "syd": 1800,
+      "mel": 1800,
+      "bne": 1800,
+      "adl": 1800,
+      "per": 1800,
+      "hba": 1800,
+      "drw": 1800,
+      "cbr": 1800
      }
     },
     {
@@ -5045,19 +4990,19 @@
   "mintedtcg": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:41:40.745Z",
+   "measuredAt": "2026-11-30T13:43:31.759Z",
    "points": [
     {
-     "subtotalCents": 999,
+     "subtotalCents": 900,
      "rates": {
-      "ny": 668,
-      "sf": 700,
-      "dal": 612,
-      "chi": 668
+      "ny": 630,
+      "sf": 693,
+      "dal": 597,
+      "chi": 659
      }
     },
     {
-     "subtotalCents": 4999,
+     "subtotalCents": 4500,
      "rates": {
       "ny": null,
       "sf": null,
@@ -5066,7 +5011,7 @@
      }
     },
     {
-     "subtotalCents": 8899,
+     "subtotalCents": 8010,
      "rates": {
       "ny": 698,
       "sf": 933,
@@ -5075,21 +5020,12 @@
      }
     },
     {
-     "subtotalCents": 15999,
+     "subtotalCents": 14400,
      "rates": {
-      "ny": 668,
-      "sf": 700,
-      "dal": 612,
-      "chi": 668
-     }
-    },
-    {
-     "subtotalCents": 46995,
-     "rates": {
-      "ny": null,
-      "sf": null,
-      "dal": null,
-      "chi": null
+      "ny": 630,
+      "sf": 693,
+      "dal": 597,
+      "chi": 659
      }
     }
    ]
@@ -5097,10 +5033,10 @@
   "mintink": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:32.990Z",
+   "measuredAt": "2026-11-30T13:39:31.905Z",
    "points": [
     {
-     "subtotalCents": 499,
+     "subtotalCents": 299,
      "rates": {
       "tor": 1425,
       "van": 1900,
@@ -5110,15 +5046,6 @@
     },
     {
      "subtotalCents": 4299,
-     "rates": {
-      "tor": 1425,
-      "van": 1900,
-      "mtl": 1425,
-      "cgy": 1900
-     }
-    },
-    {
-     "subtotalCents": 8999,
      "rates": {
       "tor": 1425,
       "van": 1900,
@@ -5138,10 +5065,10 @@
     {
      "subtotalCents": 34999,
      "rates": {
-      "tor": 1425,
-      "van": 1900,
-      "mtl": 1425,
-      "cgy": 1900
+      "tor": 0,
+      "van": 0,
+      "mtl": 0,
+      "cgy": 0
      }
     }
    ]
@@ -5149,42 +5076,42 @@
   "morrisontradingpost": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:35.648Z",
+   "measuredAt": "2026-11-30T13:39:40.507Z",
    "points": [
     {
      "subtotalCents": 1795,
      "rates": {
-      "tor": 1894,
-      "van": 1612,
-      "mtl": 1931,
-      "cgy": 1431
+      "tor": 1873,
+      "van": 1595,
+      "mtl": 1910,
+      "cgy": 1416
      }
     },
     {
      "subtotalCents": 4995,
      "rates": {
-      "tor": 2066,
-      "van": 1619,
-      "mtl": 2104,
-      "cgy": 1436
+      "tor": 2043,
+      "van": 1602,
+      "mtl": 2081,
+      "cgy": 1421
      }
     },
     {
-     "subtotalCents": 8495,
+     "subtotalCents": 8995,
      "rates": {
-      "tor": 2066,
-      "van": 1619,
-      "mtl": 2104,
-      "cgy": 1436
+      "tor": 2043,
+      "van": 1602,
+      "mtl": 2081,
+      "cgy": 1421
      }
     },
     {
      "subtotalCents": 34795,
      "rates": {
-      "tor": 2066,
-      "van": 1619,
-      "mtl": 2104,
-      "cgy": 1436
+      "tor": 2043,
+      "van": 1602,
+      "mtl": 2081,
+      "cgy": 1421
      }
     }
    ]
@@ -5192,51 +5119,51 @@
   "mypops": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:46.858Z",
+   "measuredAt": "2026-11-30T13:40:03.681Z",
    "points": [
     {
      "subtotalCents": 699,
      "rates": {
       "tor": 1199,
-      "van": 2022,
+      "van": 1997,
       "mtl": 1399,
-      "cgy": 2003
+      "cgy": 1978
      }
     },
     {
      "subtotalCents": 5999,
      "rates": {
       "tor": 1799,
-      "van": 2022,
+      "van": 1997,
       "mtl": 1799,
-      "cgy": 2003
+      "cgy": 1978
      }
     },
     {
      "subtotalCents": 8499,
      "rates": {
       "tor": 1799,
-      "van": 2022,
+      "van": 1997,
       "mtl": 1799,
-      "cgy": 2003
+      "cgy": 1978
      }
     },
     {
      "subtotalCents": 18999,
      "rates": {
       "tor": 1799,
-      "van": 2022,
+      "van": 1997,
       "mtl": 1799,
-      "cgy": 2003
+      "cgy": 1978
      }
     },
     {
      "subtotalCents": 33999,
      "rates": {
       "tor": 1799,
-      "van": 2022,
+      "van": 1997,
       "mtl": 1799,
-      "cgy": 2003
+      "cgy": 1978
      }
     }
    ]
@@ -5244,10 +5171,10 @@
   "mysticalsparktcg": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:52.856Z",
+   "measuredAt": "2026-11-30T13:39:45.797Z",
    "points": [
     {
-     "subtotalCents": 135,
+     "subtotalCents": 149,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -5256,16 +5183,7 @@
      }
     },
     {
-     "subtotalCents": 3870,
-     "rates": {
-      "tor": 1500,
-      "van": 1500,
-      "mtl": 1500,
-      "cgy": 1500
-     }
-    },
-    {
-     "subtotalCents": 7650,
+     "subtotalCents": 4299,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -5278,10 +5196,10 @@
   "mysticdragon": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:45.770Z",
+   "measuredAt": "2026-11-30T13:43:52.821Z",
    "points": [
     {
-     "subtotalCents": 395,
+     "subtotalCents": 795,
      "rates": {
       "tor": 395,
       "van": 2295,
@@ -5321,7 +5239,7 @@
   "nabemacollectibles": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:38:56.550Z",
+   "measuredAt": "2026-11-30T13:40:01.413Z",
    "points": [
     {
      "subtotalCents": 1595,
@@ -5355,7 +5273,7 @@
   "nerdbank": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:36:52.636Z",
+   "measuredAt": "2026-11-30T13:38:14.134Z",
    "points": [
     {
      "subtotalCents": 999,
@@ -5371,10 +5289,10 @@
   "newrealmgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:39:09.549Z",
+   "measuredAt": "2026-11-30T13:40:02.485Z",
    "points": [
     {
-     "subtotalCents": 2995,
+     "subtotalCents": 2846,
      "rates": {
       "tor": 1195,
       "van": 1495,
@@ -5383,16 +5301,7 @@
      }
     },
     {
-     "subtotalCents": 5995,
-     "rates": {
-      "tor": 1195,
-      "van": 1495,
-      "mtl": 1195,
-      "cgy": 1495
-     }
-    },
-    {
-     "subtotalCents": 8495,
+     "subtotalCents": 5696,
      "rates": {
       "tor": 1195,
       "van": 1495,
@@ -5405,7 +5314,7 @@
   "npcollectibles": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:26.556Z",
+   "measuredAt": "2026-11-30T13:43:31.651Z",
    "points": [
     {
      "subtotalCents": 13999,
@@ -5430,7 +5339,7 @@
   "oneplacetcs": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:36:21.590Z",
+   "measuredAt": "2026-11-30T13:37:12.798Z",
    "points": [
     {
      "subtotalCents": 63,
@@ -5446,7 +5355,7 @@
      }
     },
     {
-     "subtotalCents": 5500,
+     "subtotalCents": 4200,
      "rates": {
       "syd": 1100,
       "mel": 1100,
@@ -5459,7 +5368,7 @@
      }
     },
     {
-     "subtotalCents": 8495,
+     "subtotalCents": 8900,
      "rates": {
       "syd": 1100,
       "mel": 1100,
@@ -5489,7 +5398,7 @@
   "onestoppokeshop": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:35:52.230Z",
+   "measuredAt": "2026-11-30T13:37:03.308Z",
    "points": [
     {
      "subtotalCents": 300,
@@ -5522,7 +5431,7 @@
   "onlinecoinsandcollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:36:54.124Z",
+   "measuredAt": "2026-11-30T13:38:05.861Z",
    "points": [
     {
      "subtotalCents": 695,
@@ -5594,41 +5503,41 @@
   "orbsportscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:47:01.368Z",
+   "measuredAt": "2026-11-30T13:48:03.085Z",
    "points": [
     {
      "subtotalCents": 995,
      "rates": {
-      "ny": 700,
-      "sf": 641,
-      "dal": 640,
-      "chi": 680
+      "ny": 693,
+      "sf": 662,
+      "dal": 625,
+      "chi": 672
      }
     },
     {
      "subtotalCents": 4995,
      "rates": {
-      "ny": 700,
-      "sf": 668,
-      "dal": 661,
-      "chi": 680
+      "ny": 693,
+      "sf": 659,
+      "dal": 647,
+      "chi": 672
      }
     },
     {
      "subtotalCents": 8995,
      "rates": {
-      "ny": 853,
+      "ny": 840,
       "sf": 697,
-      "dal": 795,
-      "chi": 820
+      "dal": 782,
+      "chi": 807
      }
     },
     {
      "subtotalCents": 19995,
      "rates": {
       "ny": 876,
-      "sf": 666,
-      "dal": 796,
+      "sf": 687,
+      "dal": 783,
       "chi": 833
      }
     },
@@ -5689,51 +5598,51 @@
   "overtimesportscards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:39:27.655Z",
+   "measuredAt": "2026-11-30T13:40:36.148Z",
    "points": [
     {
      "subtotalCents": 299,
      "rates": {
-      "tor": 2486,
-      "van": 1810,
-      "mtl": 2561,
-      "cgy": 1607
+      "tor": 2456,
+      "van": 1787,
+      "mtl": 2530,
+      "cgy": 1586
      }
     },
     {
      "subtotalCents": 4499,
      "rates": {
-      "tor": 2486,
-      "van": 1810,
-      "mtl": 2561,
-      "cgy": 1607
+      "tor": 2456,
+      "van": 1787,
+      "mtl": 2530,
+      "cgy": 1586
      }
     },
     {
      "subtotalCents": 8999,
      "rates": {
-      "tor": 2515,
-      "van": 1810,
-      "mtl": 2486,
-      "cgy": 1358
+      "tor": 2484,
+      "van": 1787,
+      "mtl": 2456,
+      "cgy": 1342
      }
     },
     {
      "subtotalCents": 15999,
      "rates": {
-      "tor": 2515,
-      "van": 1810,
-      "mtl": 2486,
-      "cgy": 1358
+      "tor": 2484,
+      "van": 1787,
+      "mtl": 2456,
+      "cgy": 1342
      }
     },
     {
      "subtotalCents": 39999,
      "rates": {
-      "tor": 2486,
-      "van": 1810,
-      "mtl": 2561,
-      "cgy": 1607
+      "tor": 2456,
+      "van": 1787,
+      "mtl": 2530,
+      "cgy": 1586
      }
     }
    ]
@@ -5741,7 +5650,7 @@
   "ozziecollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:36:34.682Z",
+   "measuredAt": "2026-11-30T13:37:25.087Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -5761,51 +5670,51 @@
   "papajoeys": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:41:45.208Z",
+   "measuredAt": "2026-11-30T13:42:45.188Z",
    "points": [
     {
-     "subtotalCents": 500,
+     "subtotalCents": 400,
      "rates": {
-      "ny": 700,
-      "sf": 668,
-      "dal": 619,
-      "chi": 680
+      "ny": 693,
+      "sf": 659,
+      "dal": 606,
+      "chi": 672
      }
     },
     {
-     "subtotalCents": 4000,
+     "subtotalCents": 3200,
      "rates": {
-      "ny": 700,
-      "sf": 641,
-      "dal": 590,
-      "chi": 680
+      "ny": 693,
+      "sf": 662,
+      "dal": 575,
+      "chi": 672
      }
     },
     {
-     "subtotalCents": 8500,
+     "subtotalCents": 6800,
      "rates": {
-      "ny": 700,
-      "sf": 641,
-      "dal": 590,
-      "chi": 680
+      "ny": 693,
+      "sf": 662,
+      "dal": 575,
+      "chi": 672
      }
     },
     {
-     "subtotalCents": 17500,
+     "subtotalCents": 15750,
      "rates": {
-      "ny": 700,
-      "sf": 641,
-      "dal": 590,
-      "chi": 680
+      "ny": 693,
+      "sf": 662,
+      "dal": 575,
+      "chi": 672
      }
     },
     {
-     "subtotalCents": 38000,
+     "subtotalCents": 34200,
      "rates": {
-      "ny": 700,
-      "sf": 641,
-      "dal": 590,
-      "chi": 680
+      "ny": 693,
+      "sf": 662,
+      "dal": 575,
+      "chi": 672
      }
     }
    ]
@@ -5813,23 +5722,23 @@
   "paradoxtcg": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:34.407Z",
+   "measuredAt": "2026-11-30T13:43:41.866Z",
    "points": [
     {
      "subtotalCents": 2299,
      "rates": {
-      "tor": 1127,
+      "tor": 1113,
       "van": 1660,
-      "mtl": 1489,
+      "mtl": 1470,
       "cgy": 1660
      }
     },
     {
      "subtotalCents": 4999,
      "rates": {
-      "tor": 1127,
+      "tor": 1113,
       "van": 1660,
-      "mtl": 1489,
+      "mtl": 1470,
       "cgy": 1660
      }
     }
@@ -5838,51 +5747,51 @@
   "playerscandc": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:39:41.722Z",
+   "measuredAt": "2026-11-30T13:40:48.247Z",
    "points": [
     {
      "subtotalCents": 99,
      "rates": {
-      "tor": 1351,
-      "van": 1961,
-      "mtl": 1447,
-      "cgy": 1929
+      "tor": 1335,
+      "van": 1937,
+      "mtl": 1429,
+      "cgy": 1906
      }
     },
     {
      "subtotalCents": 4999,
      "rates": {
-      "tor": 1351,
-      "van": 1961,
-      "mtl": 1447,
-      "cgy": 1929
+      "tor": 1335,
+      "van": 1937,
+      "mtl": 1429,
+      "cgy": 1906
      }
     },
     {
      "subtotalCents": 8999,
      "rates": {
-      "tor": 1351,
-      "van": 1961,
-      "mtl": 1447,
-      "cgy": 1929
+      "tor": 1335,
+      "van": 1937,
+      "mtl": 1429,
+      "cgy": 1906
      }
     },
     {
      "subtotalCents": 15999,
      "rates": {
-      "tor": 1351,
-      "van": 1961,
-      "mtl": 1447,
-      "cgy": 1929
+      "tor": 1335,
+      "van": 1937,
+      "mtl": 1429,
+      "cgy": 1906
      }
     },
     {
      "subtotalCents": 34999,
      "rates": {
-      "tor": 1351,
-      "van": 1961,
-      "mtl": 1447,
-      "cgy": 1929
+      "tor": 1335,
+      "van": 1937,
+      "mtl": 1429,
+      "cgy": 1906
      }
     }
    ]
@@ -5890,7 +5799,7 @@
   "pokebox": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:36:36.455Z",
+   "measuredAt": "2026-11-30T13:37:27.816Z",
    "points": [
     {
      "subtotalCents": 29999,
@@ -5910,7 +5819,7 @@
   "pokeboxusa": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:41:12.750Z",
+   "measuredAt": "2026-11-30T13:42:28.557Z",
    "points": [
     {
      "subtotalCents": 2999,
@@ -5926,7 +5835,7 @@
   "pokeca": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:36:28.141Z",
+   "measuredAt": "2026-11-30T13:37:30.161Z",
    "points": [
     {
      "subtotalCents": 199,
@@ -5960,7 +5869,7 @@
   "pokefamily": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:48.306Z",
+   "measuredAt": "2026-11-30T13:40:14.225Z",
    "points": [
     {
      "subtotalCents": 2999,
@@ -5994,24 +5903,24 @@
   "pokejeux": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:46.859Z",
+   "measuredAt": "2026-11-30T13:43:52.581Z",
    "points": [
     {
-     "subtotalCents": 425,
+     "subtotalCents": 499,
      "rates": {
-      "tor": 1865,
-      "van": 2324,
-      "mtl": 1585,
-      "cgy": 2323
+      "tor": 1855,
+      "van": 2311,
+      "mtl": 1576,
+      "cgy": 2309
      }
     },
     {
      "subtotalCents": 5499,
      "rates": {
-      "tor": 1865,
-      "van": 2324,
-      "mtl": 1585,
-      "cgy": 2323
+      "tor": 1855,
+      "van": 2311,
+      "mtl": 1576,
+      "cgy": 2309
      }
     }
    ]
@@ -6019,7 +5928,7 @@
   "pokemillon": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:36:32.244Z",
+   "measuredAt": "2026-11-30T13:37:33.599Z",
    "points": [
     {
      "subtotalCents": 290,
@@ -6044,7 +5953,7 @@
   "portalsshop": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:41:44.076Z",
+   "measuredAt": "2026-11-30T13:42:56.546Z",
    "points": [
     {
      "subtotalCents": 799,
@@ -6087,7 +5996,7 @@
   "progamers": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:37:27.226Z",
+   "measuredAt": "2026-11-30T13:38:17.904Z",
    "points": [
     {
      "subtotalCents": 300,
@@ -6116,7 +6025,7 @@
      }
     },
     {
-     "subtotalCents": 9900,
+     "subtotalCents": 9500,
      "rates": {
       "syd": 900,
       "mel": 900,
@@ -6159,12 +6068,12 @@
   "ptccollectibles": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:42.414Z",
+   "measuredAt": "2026-11-30T13:43:49.884Z",
    "points": [
     {
      "subtotalCents": 14999,
      "rates": {
-      "tor": 1104,
+      "tor": 1091,
       "van": 1299,
       "mtl": 1299,
       "cgy": 1299
@@ -6175,7 +6084,7 @@
   "pucapucagames": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:33:30.213Z",
+   "measuredAt": "2026-11-30T13:34:39.403Z",
    "points": [
     {
      "subtotalCents": 100,
@@ -6191,42 +6100,42 @@
   "pullbighits": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:21.762Z",
+   "measuredAt": "2026-11-30T13:43:19.014Z",
    "points": [
     {
      "subtotalCents": 1200,
      "rates": {
-      "ny": 786,
-      "sf": 850,
-      "dal": 740,
-      "chi": 791
+      "ny": 779,
+      "sf": 843,
+      "dal": 725,
+      "chi": 780
      }
     },
     {
      "subtotalCents": 4000,
      "rates": {
-      "ny": 791,
-      "sf": 1004,
-      "dal": 926,
-      "chi": 900
+      "ny": 797,
+      "sf": 991,
+      "dal": 913,
+      "chi": 903
      }
     },
     {
      "subtotalCents": 17500,
      "rates": {
-      "ny": 786,
-      "sf": 850,
-      "dal": 740,
-      "chi": 791
+      "ny": 779,
+      "sf": 843,
+      "dal": 725,
+      "chi": 780
      }
     },
     {
      "subtotalCents": 31500,
      "rates": {
-      "ny": 791,
-      "sf": 1165,
-      "dal": 967,
-      "chi": 918
+      "ny": 797,
+      "sf": 1152,
+      "dal": 952,
+      "chi": 913
      }
     }
    ]
@@ -6234,23 +6143,10 @@
   "pushas": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:40:36.282Z",
+   "measuredAt": "2026-11-30T13:41:38.674Z",
    "points": [
     {
-     "subtotalCents": 18000,
-     "rates": {
-      "syd": 1900,
-      "mel": 1900,
-      "bne": 1900,
-      "adl": 1900,
-      "per": 1900,
-      "hba": 1900,
-      "drw": 2400,
-      "cbr": 1900
-     }
-    },
-    {
-     "subtotalCents": 47500,
+     "subtotalCents": 18500,
      "rates": {
       "syd": 1900,
       "mel": 1900,
@@ -6267,10 +6163,10 @@
   "pushdichtcg": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:37:06.626Z",
+   "measuredAt": "2026-11-30T13:38:43.591Z",
    "points": [
     {
-     "subtotalCents": 1700,
+     "subtotalCents": 649,
      "rates": {
       "es": 1699,
       "de": 399,
@@ -6288,25 +6184,7 @@
      }
     },
     {
-     "subtotalCents": 8299,
-     "rates": {
-      "es": 1699,
-      "de": 699,
-      "fr": 1699,
-      "nl": 1699
-     }
-    },
-    {
-     "subtotalCents": 15499,
-     "rates": {
-      "es": 1699,
-      "de": 699,
-      "fr": 1699,
-      "nl": 1699
-     }
-    },
-    {
-     "subtotalCents": 31199,
+     "subtotalCents": 8999,
      "rates": {
       "es": 1699,
       "de": 699,
@@ -6319,10 +6197,10 @@
   "pvpshoppe": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:43:24.544Z",
+   "measuredAt": "2026-11-30T13:44:38.157Z",
    "points": [
     {
-     "subtotalCents": 300,
+     "subtotalCents": 270,
      "rates": {
       "tor": 1199,
       "van": 1499,
@@ -6331,7 +6209,7 @@
      }
     },
     {
-     "subtotalCents": 4499,
+     "subtotalCents": 5999,
      "rates": {
       "tor": null,
       "van": null,
@@ -6349,7 +6227,7 @@
      }
     },
     {
-     "subtotalCents": 19999,
+     "subtotalCents": 18000,
      "rates": {
       "tor": 1199,
       "van": 1499,
@@ -6362,7 +6240,7 @@
   "qscards": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:39:20.555Z",
+   "measuredAt": "2026-11-30T13:40:52.541Z",
    "points": [
     {
      "subtotalCents": 900,
@@ -6392,7 +6270,7 @@
      }
     },
     {
-     "subtotalCents": 15900,
+     "subtotalCents": 16900,
      "rates": {
       "es": 999,
       "de": 899,
@@ -6401,7 +6279,7 @@
      }
     },
     {
-     "subtotalCents": 32900,
+     "subtotalCents": 34900,
      "rates": {
       "es": 999,
       "de": 899,
@@ -6457,51 +6335,51 @@
   "razzocards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:26.998Z",
+   "measuredAt": "2026-11-30T13:43:28.865Z",
    "points": [
     {
      "subtotalCents": 500,
      "rates": {
-      "ny": 868,
-      "sf": 900,
-      "dal": 812,
-      "chi": 836
+      "ny": 830,
+      "sf": 893,
+      "dal": 797,
+      "chi": 829
      }
     },
     {
      "subtotalCents": 4000,
      "rates": {
-      "ny": 891,
+      "ny": 847,
       "sf": 935,
-      "dal": 862,
-      "chi": 841
+      "dal": 847,
+      "chi": 845
      }
     },
     {
      "subtotalCents": 8000,
      "rates": {
-      "ny": 949,
-      "sf": 1053,
-      "dal": 946,
-      "chi": 841
+      "ny": 952,
+      "sf": 1040,
+      "dal": 942,
+      "chi": 846
      }
     },
     {
      "subtotalCents": 15000,
      "rates": {
-      "ny": 949,
-      "sf": 1053,
-      "dal": 946,
-      "chi": 841
+      "ny": 952,
+      "sf": 1040,
+      "dal": 942,
+      "chi": 846
      }
     },
     {
      "subtotalCents": 30000,
      "rates": {
-      "ny": 968,
-      "sf": 1215,
-      "dal": 968,
-      "chi": 841
+      "ny": 963,
+      "sf": 1202,
+      "dal": 955,
+      "chi": 847
      }
     }
    ]
@@ -6509,10 +6387,10 @@
   "rbicru7": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:19.997Z",
+   "measuredAt": "2026-11-30T13:44:03.048Z",
    "points": [
     {
-     "subtotalCents": 150,
+     "subtotalCents": 100,
      "rates": {
       "ny": 1000,
       "sf": 1000,
@@ -6561,7 +6439,7 @@
   "redemptioncards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:43:17.840Z",
+   "measuredAt": "2026-11-30T13:44:14.174Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -6613,7 +6491,7 @@
   "remicardtrader": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:08.338Z",
+   "measuredAt": "2026-11-30T13:40:49.195Z",
    "points": [
     {
      "subtotalCents": 225,
@@ -6625,7 +6503,7 @@
      }
     },
     {
-     "subtotalCents": 4095,
+     "subtotalCents": 4195,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -6665,10 +6543,10 @@
   "retronorthgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:39:44.645Z",
+   "measuredAt": "2026-11-30T13:40:53.209Z",
    "points": [
     {
-     "subtotalCents": 21999,
+     "subtotalCents": 16499,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -6677,7 +6555,7 @@
      }
     },
     {
-     "subtotalCents": 43999,
+     "subtotalCents": 32999,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -6690,7 +6568,7 @@
   "rivalcards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:16.302Z",
+   "measuredAt": "2026-11-30T13:41:22.848Z",
    "points": [
     {
      "subtotalCents": 895,
@@ -6742,7 +6620,7 @@
   "roboskillz": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:51.503Z",
+   "measuredAt": "2026-11-30T13:44:01.725Z",
    "points": [
     {
      "subtotalCents": 3999,
@@ -6785,7 +6663,7 @@
   "shopverse": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:24.344Z",
+   "measuredAt": "2026-11-30T13:41:29.166Z",
    "points": [
     {
      "subtotalCents": 245,
@@ -6797,7 +6675,7 @@
      }
     },
     {
-     "subtotalCents": 4495,
+     "subtotalCents": 4046,
      "rates": {
       "tor": 999,
       "van": 999,
@@ -6806,7 +6684,7 @@
      }
     },
     {
-     "subtotalCents": 19995,
+     "subtotalCents": 18995,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -6828,7 +6706,7 @@
   "skafexpress": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:43.293Z",
+   "measuredAt": "2026-11-30T13:41:28.159Z",
    "points": [
     {
      "subtotalCents": 694,
@@ -6880,10 +6758,10 @@
   "skyboxct": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:38.660Z",
+   "measuredAt": "2026-11-30T13:44:14.274Z",
    "points": [
     {
-     "subtotalCents": 10000,
+     "subtotalCents": 9500,
      "rates": {
       "ny": 785,
       "sf": 1068,
@@ -6948,7 +6826,7 @@
   "smokeandmirrorshobby": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:42:55.596Z",
+   "measuredAt": "2026-11-30T13:44:20.009Z",
    "points": [
     {
      "subtotalCents": 1599,
@@ -6989,10 +6867,10 @@
   "sportscardsdirect": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:34:36.368Z",
+   "measuredAt": "2026-11-30T13:36:42.422Z",
    "points": [
     {
-     "subtotalCents": 500,
+     "subtotalCents": 540,
      "rates": {
       "lon": 549,
       "man": 549,
@@ -7001,7 +6879,7 @@
      }
     },
     {
-     "subtotalCents": 4000,
+     "subtotalCents": 3600,
      "rates": {
       "lon": 549,
       "man": 549,
@@ -7010,7 +6888,7 @@
      }
     },
     {
-     "subtotalCents": 8500,
+     "subtotalCents": 7650,
      "rates": {
       "lon": 549,
       "man": 549,
@@ -7019,21 +6897,12 @@
      }
     },
     {
-     "subtotalCents": 15000,
+     "subtotalCents": 13500,
      "rates": {
       "lon": 549,
       "man": 549,
       "edi": 549,
       "bfs": 549
-     }
-    },
-    {
-     "subtotalCents": 30000,
-     "rates": {
-      "lon": 0,
-      "man": 0,
-      "edi": 0,
-      "bfs": 0
      }
     }
    ]
@@ -7041,10 +6910,37 @@
   "sportscardsuk": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:34:40.178Z",
+   "measuredAt": "2026-11-30T13:36:21.895Z",
    "points": [
     {
-     "subtotalCents": 200,
+     "subtotalCents": 300,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 4000,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 8000,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 15000,
      "rates": {
       "lon": 349,
       "man": 349,
@@ -7057,10 +6953,37 @@
   "sportstradingcardsuk": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:34:41.009Z",
+   "measuredAt": "2026-11-30T13:36:23.069Z",
    "points": [
     {
-     "subtotalCents": 200,
+     "subtotalCents": 300,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 4000,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 8000,
+     "rates": {
+      "lon": 349,
+      "man": 349,
+      "edi": 349,
+      "bfs": 349
+     }
+    },
+    {
+     "subtotalCents": 15000,
      "rates": {
       "lon": 349,
       "man": 349,
@@ -7073,10 +6996,10 @@
   "store": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:31.961Z",
+   "measuredAt": "2026-11-30T13:41:38.608Z",
    "points": [
     {
-     "subtotalCents": 63995,
+     "subtotalCents": 60796,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -7089,7 +7012,7 @@
   "superiorsportsinvestments": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:46:35.937Z",
+   "measuredAt": "2026-11-30T13:47:44.177Z",
    "points": [
     {
      "subtotalCents": 1200,
@@ -7132,10 +7055,10 @@
   "svsportscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:43:14.374Z",
+   "measuredAt": "2026-11-30T13:44:36.880Z",
    "points": [
     {
-     "subtotalCents": 14000,
+     "subtotalCents": 8000,
      "rates": {
       "ny": 675,
       "sf": 675,
@@ -7166,10 +7089,10 @@
   "sweetsandgeeks": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:43:30.595Z",
+   "measuredAt": "2026-11-30T13:44:49.198Z",
    "points": [
     {
-     "subtotalCents": 599,
+     "subtotalCents": 400,
      "rates": {
       "ny": 795,
       "sf": 795,
@@ -7218,10 +7141,10 @@
   "tabletcg": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:43:44.501Z",
+   "measuredAt": "2026-11-30T13:44:55.539Z",
    "points": [
     {
-     "subtotalCents": 375,
+     "subtotalCents": 357,
      "rates": {
       "ny": 620,
       "sf": 693,
@@ -7230,7 +7153,7 @@
      }
     },
     {
-     "subtotalCents": 4000,
+     "subtotalCents": 3800,
      "rates": {
       "ny": 620,
       "sf": 693,
@@ -7239,7 +7162,7 @@
      }
     },
     {
-     "subtotalCents": 8000,
+     "subtotalCents": 7600,
      "rates": {
       "ny": 620,
       "sf": 693,
@@ -7248,7 +7171,7 @@
      }
     },
     {
-     "subtotalCents": 20000,
+     "subtotalCents": 19000,
      "rates": {
       "ny": 0,
       "sf": 0,
@@ -7261,10 +7184,10 @@
   "tcgandgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:09.067Z",
+   "measuredAt": "2026-11-30T13:42:13.463Z",
    "points": [
     {
-     "subtotalCents": 1499,
+     "subtotalCents": 1350,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -7273,7 +7196,7 @@
      }
     },
     {
-     "subtotalCents": 4499,
+     "subtotalCents": 4050,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -7282,7 +7205,7 @@
      }
     },
     {
-     "subtotalCents": 9999,
+     "subtotalCents": 9000,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -7291,7 +7214,7 @@
      }
     },
     {
-     "subtotalCents": 21499,
+     "subtotalCents": 19350,
      "rates": {
       "tor": 1500,
       "van": 1500,
@@ -7300,7 +7223,7 @@
      }
     },
     {
-     "subtotalCents": 32499,
+     "subtotalCents": 29250,
      "rates": {
       "tor": 0,
       "van": 0,
@@ -7313,7 +7236,7 @@
   "templarsarena": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:54.051Z",
+   "measuredAt": "2026-11-30T13:40:28.256Z",
    "points": [
     {
      "subtotalCents": 150,
@@ -7338,7 +7261,7 @@
   "theawesomecardshop": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:44:02.717Z",
+   "measuredAt": "2026-11-30T13:45:12.259Z",
    "points": [
     {
      "subtotalCents": 975,
@@ -7390,7 +7313,7 @@
   "thecardcave": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:37:19.001Z",
+   "measuredAt": "2026-11-30T13:38:30.860Z",
    "points": [
     {
      "subtotalCents": 399,
@@ -7423,10 +7346,10 @@
   "thecardiacs": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:45:48.487Z",
+   "measuredAt": "2026-11-30T13:46:50.013Z",
    "points": [
     {
-     "subtotalCents": 150,
+     "subtotalCents": 200,
      "rates": {
       "ny": 773,
       "sf": 785,
@@ -7435,25 +7358,16 @@
      }
     },
     {
-     "subtotalCents": 4000,
+     "subtotalCents": 4295,
      "rates": {
       "ny": 773,
       "sf": 1009,
-      "dal": 827,
+      "dal": 928,
       "chi": 827
      }
     },
     {
      "subtotalCents": 8495,
-     "rates": {
-      "ny": 773,
-      "sf": 1009,
-      "dal": 827,
-      "chi": 827
-     }
-    },
-    {
-     "subtotalCents": 15495,
      "rates": {
       "ny": 852,
       "sf": 1154,
@@ -7466,7 +7380,7 @@
   "thecardvault": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:35:21.445Z",
+   "measuredAt": "2026-11-30T13:37:08.011Z",
    "points": [
     {
      "subtotalCents": 90,
@@ -7496,7 +7410,7 @@
      }
     },
     {
-     "subtotalCents": 20995,
+     "subtotalCents": 22495,
      "rates": {
       "lon": 0,
       "man": 0,
@@ -7518,10 +7432,19 @@
   "thecollectionrealm": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:44:01.157Z",
+   "measuredAt": "2026-11-30T13:45:18.312Z",
    "points": [
     {
      "subtotalCents": 1999,
+     "rates": {
+      "ny": 1495,
+      "sf": 1495,
+      "dal": 1495,
+      "chi": 1495
+     }
+    },
+    {
+     "subtotalCents": 4999,
      "rates": {
       "ny": 1495,
       "sf": 1495,
@@ -7543,36 +7466,10 @@
   "thecollectorsmith": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:37:53.978Z",
+   "measuredAt": "2026-11-30T13:39:28.100Z",
    "points": [
     {
      "subtotalCents": 850,
-     "rates": {
-      "syd": 1500,
-      "mel": 1500,
-      "bne": 1800,
-      "adl": 1500,
-      "per": 1800,
-      "hba": 1500,
-      "drw": 1800,
-      "cbr": 1500
-     }
-    },
-    {
-     "subtotalCents": 5000,
-     "rates": {
-      "syd": 1500,
-      "mel": 1500,
-      "bne": 1800,
-      "adl": 1500,
-      "per": 1800,
-      "hba": 1500,
-      "drw": 1800,
-      "cbr": 1500
-     }
-    },
-    {
-     "subtotalCents": 17900,
      "rates": {
       "syd": 1500,
       "mel": 1500,
@@ -7589,7 +7486,7 @@
   "thegamescapital": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:38:02.067Z",
+   "measuredAt": "2026-11-30T13:39:06.410Z",
    "points": [
     {
      "subtotalCents": 400,
@@ -7635,7 +7532,7 @@
   "thegamescorner": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:41:36.960Z",
+   "measuredAt": "2026-11-30T13:42:29.300Z",
    "points": [
     {
      "subtotalCents": 2200,
@@ -7694,7 +7591,7 @@
   "thehobby": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:38:18.686Z",
+   "measuredAt": "2026-11-30T13:39:27.460Z",
    "points": [
     {
      "subtotalCents": 500,
@@ -7727,32 +7624,32 @@
   "theperkcards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:44:24.669Z",
+   "measuredAt": "2026-11-30T13:45:35.520Z",
    "points": [
     {
      "subtotalCents": 1099,
      "rates": {
-      "ny": 968,
-      "sf": 980,
-      "dal": 889,
-      "chi": 941
+      "ny": 959,
+      "sf": 972,
+      "dal": 859,
+      "chi": 962
      }
     },
     {
      "subtotalCents": 4999,
      "rates": {
-      "ny": 1154,
-      "sf": 1185,
-      "dal": 908,
+      "ny": 1138,
+      "sf": 1158,
+      "dal": 955,
       "chi": 998
      }
     },
     {
      "subtotalCents": 11999,
      "rates": {
-      "ny": 1100,
-      "sf": 1120,
-      "dal": 964,
+      "ny": 1087,
+      "sf": 1107,
+      "dal": 954,
       "chi": 997
      }
     }
@@ -7761,7 +7658,7 @@
   "thevaultsportscards": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:40:42.772Z",
+   "measuredAt": "2026-11-30T13:41:39.920Z",
    "points": [
     {
      "subtotalCents": 31900,
@@ -7777,7 +7674,7 @@
   "timetravelersonline": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:44:49.262Z",
+   "measuredAt": "2026-11-30T13:45:56.723Z",
    "points": [
     {
      "subtotalCents": 125,
@@ -7789,7 +7686,7 @@
      }
     },
     {
-     "subtotalCents": 4999,
+     "subtotalCents": 4199,
      "rates": {
       "ny": 740,
       "sf": 740,
@@ -7829,10 +7726,10 @@
   "tistaminis": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:17.715Z",
+   "measuredAt": "2026-11-30T13:42:13.357Z",
    "points": [
     {
-     "subtotalCents": 1600,
+     "subtotalCents": 1400,
      "rates": {
       "tor": 1300,
       "van": 1300,
@@ -7881,7 +7778,7 @@
   "tobistoys": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:38:25.043Z",
+   "measuredAt": "2026-11-30T13:39:49.731Z",
    "points": [
     {
      "subtotalCents": 2499,
@@ -7915,7 +7812,7 @@
   "toontownhobbies": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:42:55.604Z",
+   "measuredAt": "2026-11-30T13:44:01.382Z",
    "points": [
     {
      "subtotalCents": 8999,
@@ -7931,7 +7828,7 @@
   "topshelfco": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:00.290Z",
+   "measuredAt": "2026-11-30T13:41:56.719Z",
    "points": [
     {
      "subtotalCents": 179,
@@ -7943,7 +7840,7 @@
      }
     },
     {
-     "subtotalCents": 5499,
+     "subtotalCents": 5999,
      "rates": {
       "tor": 1499,
       "van": 1999,
@@ -8008,7 +7905,7 @@
   "toytreasure": {
    "market": "EU",
    "currency": "EUR",
-   "measuredAt": "2026-11-23T12:37:44.700Z",
+   "measuredAt": "2026-11-30T13:39:28.490Z",
    "points": [
     {
      "subtotalCents": 890,
@@ -8042,7 +7939,7 @@
   "trademarksportscards": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:44:59.367Z",
+   "measuredAt": "2026-11-30T13:46:10.284Z",
    "points": [
     {
      "subtotalCents": 995,
@@ -8094,7 +7991,7 @@
   "tradingcardmasters": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:38:17.204Z",
+   "measuredAt": "2026-11-30T13:39:22.060Z",
    "points": [
     {
      "subtotalCents": 500,
@@ -8114,7 +8011,7 @@
   "tradingcardworld": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:45:24.758Z",
+   "measuredAt": "2026-11-30T13:46:38.352Z",
    "points": [
     {
      "subtotalCents": 200,
@@ -8238,7 +8135,7 @@
   "unpluggedgames": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:41:06.134Z",
+   "measuredAt": "2026-11-30T13:42:30.142Z",
    "points": [
     {
      "subtotalCents": 2595,
@@ -8271,7 +8168,7 @@
   "urbanempirecollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:39:07.304Z",
+   "measuredAt": "2026-11-30T13:40:26.725Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -8326,7 +8223,7 @@
      }
     },
     {
-     "subtotalCents": 34995,
+     "subtotalCents": 32900,
      "rates": {
       "syd": 1200,
       "mel": 1200,
@@ -8343,7 +8240,7 @@
   "vaultcollectables": {
    "market": "AU",
    "currency": "AUD",
-   "measuredAt": "2026-11-23T12:39:22.518Z",
+   "measuredAt": "2026-11-30T13:40:45.455Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -8415,7 +8312,7 @@
   "vaultedicons": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:43:18.215Z",
+   "measuredAt": "2026-11-30T13:44:15.466Z",
    "points": [
     {
      "subtotalCents": 4599,
@@ -8449,14 +8346,14 @@
   "vortexgames": {
    "market": "CA",
    "currency": "CAD",
-   "measuredAt": "2026-11-23T12:41:08.465Z",
+   "measuredAt": "2026-11-30T13:42:04.915Z",
    "points": [
     {
      "subtotalCents": 349,
      "rates": {
-      "tor": 1630,
+      "tor": 1610,
       "van": 2357,
-      "mtl": 1853,
+      "mtl": 1830,
       "cgy": 2235
      }
     }
@@ -8465,7 +8362,7 @@
   "wilsontradingcardco": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:45:27.515Z",
+   "measuredAt": "2026-11-30T13:46:38.309Z",
    "points": [
     {
      "subtotalCents": 100,
@@ -8542,7 +8439,7 @@
   "wolfdentcg": {
    "market": "US",
    "currency": "USD",
-   "measuredAt": "2026-11-23T12:46:07.166Z",
+   "measuredAt": "2026-11-30T13:47:15.313Z",
    "points": [
     {
      "subtotalCents": 499,
@@ -8594,7 +8491,7 @@
   "zatu": {
    "market": "UK",
    "currency": "GBP",
-   "measuredAt": "2026-11-23T12:34:50.717Z",
+   "measuredAt": "2026-11-30T13:36:33.701Z",
    "points": [
     {
      "subtotalCents": 889,
