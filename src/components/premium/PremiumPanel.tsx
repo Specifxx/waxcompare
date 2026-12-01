@@ -15,7 +15,6 @@ const FEATURES = [
   "A year of collection value history, and your collection as a spreadsheet",
   "Up to 200 price alerts (free: 25) and one-tap back-in-stock alerts",
   "Your watch list with today's lowest price",
-  "No banner ads, on every page and on your phone",
   "Sign in with Google, Discord or an emailed link",
 ];
 
