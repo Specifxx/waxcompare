@@ -131,10 +131,17 @@ export function isContextString(c: unknown): c is string {
 // Application how much older your displayed item listing is". The owner chose a once-a-day import
 // knowingly (DEPLOY.md, "Why daily"): the bound is configurable, and every strip shows its age.
 // Compliant mode is a cron every 4 h plus EBAY_LISTING_MAX_AGE_HOURS=5.5.
+//
+// Stale display (owner, 2026-12-02): when there is no fresh listing, the last price we have keeps
+// showing, labelled stale with its age, until STALE_MAX_AGE_HOURS — instead of an empty row or a
+// search link. That displays listing info more than 6 h old, against 8.1(c) as written; the owner
+// ordered it knowing that. Nothing is invented: no rows, no row. The fresh bound is unchanged.
 
 export const DEFAULT_MAX_AGE_HOURS = 26;
 export const MIN_MAX_AGE_HOURS = 1;
 export const HARD_MAX_AGE_HOURS = 72;
+/** How old a listing may be and still be shown, stale-labelled, when nothing fresh answers. */
+export const STALE_MAX_AGE_HOURS = 72;
 /** Rows are deleted this long after they stop being shown (the import's purge). */
 export const PURGE_GRACE_HOURS = 4;
 
@@ -150,11 +157,14 @@ export function parseMaxAgeHours(raw: string | undefined | null): number {
 export const hoursToMs = (h: number) => Math.round(h * 3600_000);
 
 /**
- * When stored listings are deleted: the age bound plus PURGE_GRACE_HOURS. ONE helper for every job that purges (the eBay import and the
- * store import both call it with EBAY_LISTING_MAX_AGE_HOURS), so the two can never disagree about how long a row may live.
+ * When stored listings are deleted: the stale horizon plus PURGE_GRACE_HOURS. Rows must live long
+ * enough to be shown stale (to STALE_MAX_AGE_HOURS), so the purge is never sooner than that, whatever
+ * the fresh bound says: a compliant-mode bound of 5.5 h still keeps its rows 76 h. ONE helper for
+ * every job that purges (the eBay import and the store import both call it with
+ * EBAY_LISTING_MAX_AGE_HOURS), so the two can never disagree about how long a row may live.
  */
 export function purgeCutoff(nowMs: number, rawMaxAgeHours: string | undefined | null): Date {
-  return new Date(nowMs - hoursToMs(parseMaxAgeHours(rawMaxAgeHours) + PURGE_GRACE_HOURS));
+  return new Date(nowMs - hoursToMs(Math.max(parseMaxAgeHours(rawMaxAgeHours), STALE_MAX_AGE_HOURS) + PURGE_GRACE_HOURS));
 }
 
 /** How often the listings are imported, in words, read from the age bound the route reports (the cron and the bound are switched together: DEPLOY.md). */
@@ -204,6 +214,8 @@ export interface ListingsResponse {
   fetchedAt: string | null;
   /** The age bound the server applied, ms. The browser re-checks it. */
   maxAgeMs: number;
+  /** True when the rows are past the fresh bound: shown stale, with their age. Absent when fresh. */
+  stale?: boolean;
   /** Why `items` is empty, if it is: a short code, never an error message. */
   reason?: string;
 }
@@ -308,6 +320,8 @@ export interface Accepted {
   /** ms since epoch of the oldest row. */
   fetchedAtMs: number;
   maxAgeMs: number;
+  /** True when the rows are past the fresh bound (maxAgeMs) but inside the 72 h stale horizon. */
+  stale: boolean;
 }
 
 /**
@@ -333,8 +347,10 @@ const FEED_KINDS = new Set<string>(["item", "type", "set", "chase", "sealed"]);
 
 /**
  * The route's response, checked: a bad envelope, a feed kind we do not know, or rows older than the
- * bound (the route's own `maxAgeMs`, clamped) are "no listings" (null). Items that fail validation
- * are dropped; fewer than `min` left is also null. `now` is injectable for tests.
+ * STALE horizon (72 h) are "no listings" (null). Rows past the route's own bound (the fresh bound,
+ * clamped) are accepted as STALE, not dropped: the owner ordered the last price to keep showing
+ * with its age instead of an empty row (2026-12-02). Items that fail validation are dropped; fewer
+ * than `min` left is also null. `now` is injectable for tests.
  */
 export function acceptResponse(raw: unknown, now = Date.now(), min = 1): Accepted | null {
   if (!raw || typeof raw !== "object") return null;
@@ -344,7 +360,8 @@ export function acceptResponse(raw: unknown, now = Date.now(), min = 1): Accepte
   if (!Number.isFinite(t)) return null;
   const bound = clampMaxAgeMs(maxAgeMs);
   const age = now - t;
-  if (age > bound || age < -3600_000) return null; // too old to show, or a clock that cannot be right
+  if (age > hoursToMs(STALE_MAX_AGE_HOURS) || age < -3600_000) return null; // past 72 h even stale rows go, or a clock that cannot be right
+  const stale = age > bound;
   const seen = new Set<string>();
   const out: AcceptedItem[] = [];
   for (const it of items.slice(0, 24)) {
@@ -354,12 +371,17 @@ export function acceptResponse(raw: unknown, now = Date.now(), min = 1): Accepte
       out.push(ok);
     }
   }
-  return out.length >= min ? { feed: feed as FeedKind, items: out, fetchedAtMs: t, maxAgeMs: bound } : null;
+  return out.length >= min ? { feed: feed as FeedKind, items: out, fetchedAtMs: t, maxAgeMs: bound, stale } : null;
 }
 
 /** Is an accepted response still inside its bound at `now`? (The browser re-checks on a timer.) */
 export function isFresh(a: Pick<Accepted, "fetchedAtMs" | "maxAgeMs">, now = Date.now()): boolean {
   return now - a.fetchedAtMs <= a.maxAgeMs;
+}
+
+/** Is an accepted response still showable at `now`? Fresh rows are, and stale rows are until the 72 h stale horizon. */
+export function isShowable(a: Pick<Accepted, "fetchedAtMs">, now = Date.now()): boolean {
+  return now - a.fetchedAtMs <= hoursToMs(STALE_MAX_AGE_HOURS);
 }
 
 /** The request URL for a region and context. */

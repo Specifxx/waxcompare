@@ -15,6 +15,7 @@ import {
   MAX_FEED_ROWS,
   minRowsFor,
   parseMaxAgeHours,
+  STALE_MAX_AGE_HOURS,
   type FeedItem,
   type FeedKind,
   type ListingsResponse,
@@ -122,7 +123,15 @@ export function rowToItem(r: ListingRow): FeedItem {
   };
 }
 
-/** The answer for a parsed context. Never throws: a database error, a missing table or an unknown product is "empty". */
+/**
+ * The answer for a parsed context. Never throws: a database error, a missing table or an unknown product is "empty".
+ *
+ * Fresh first (rows inside the age bound, default 26 h), then stale: when no feed has enough fresh
+ * rows, the most recent rows up to STALE_MAX_AGE_HOURS (72 h) answer instead, flagged `stale: true`
+ * (owner, 2026-12-02: the last price keeps showing with its age instead of an empty row). One read
+ * when fresh rows answer; the second, stale read only when nothing fresh does. Never an invented
+ * offer: no rows inside 72 h is still "empty".
+ */
 export async function listingsFor(ctx: ParsedContext, region: Region, deps: ReadDeps): Promise<ListingsResponse> {
   const maxAgeMs = hoursToMs(parseMaxAgeHours(deps.env.EBAY_LISTING_MAX_AGE_HOURS));
   const empty = (reason: string): ListingsResponse => ({ feed: null, items: [], fetchedAt: null, maxAgeMs, reason });
@@ -132,16 +141,24 @@ export async function listingsFor(ctx: ParsedContext, region: Region, deps: Read
     if (ctx.kind === "item" && !product) return empty("empty"); // an unknown product: no error text, no hint
     const cascade = cascadeFor(ctx, region, product);
     const now = deps.now();
-    const cutoff = new Date(now - maxAgeMs);
-    const rows = await deps.rows(cascade.map((c) => c.key), cutoff, cascade.map((c) => minRowsFor(c.kind)));
-    // The database already picked the winning feed; pick again here so a reader that returns more is still right.
-    for (const c of cascade) {
-      const type = feedType(c.kind, ctx, product);
-      const mine = rows.filter((r) => r.feed === c.key && r.fetchedAt.getTime() >= cutoff.getTime() && rowIsSafe(r, type)).sort((a, b) => a.rank - b.rank).slice(0, MAX_FEED_ROWS);
-      if (mine.length < minRowsFor(c.kind)) continue;
-      const oldest = Math.min(...mine.map((r) => r.fetchedAt.getTime()));
-      return { feed: c.kind, items: mine.map(rowToItem), fetchedAt: new Date(oldest).toISOString(), maxAgeMs };
-    }
+    const pick = async (cutoff: Date, stale: boolean): Promise<ListingsResponse | null> => {
+      const rows = await deps.rows(cascade.map((c) => c.key), cutoff, cascade.map((c) => minRowsFor(c.kind)));
+      // The database already picked the winning feed; pick again here so a reader that returns more is still right.
+      for (const c of cascade) {
+        const type = feedType(c.kind, ctx, product);
+        const mine = rows.filter((r) => r.feed === c.key && r.fetchedAt.getTime() >= cutoff.getTime() && rowIsSafe(r, type)).sort((a, b) => a.rank - b.rank).slice(0, MAX_FEED_ROWS);
+        if (mine.length < minRowsFor(c.kind)) continue;
+        const oldest = Math.min(...mine.map((r) => r.fetchedAt.getTime()));
+        return { feed: c.kind, items: mine.map(rowToItem), fetchedAt: new Date(oldest).toISOString(), maxAgeMs, ...(stale ? { stale: true } : {}) };
+      }
+      return null;
+    };
+    const fresh = await pick(new Date(now - maxAgeMs), false);
+    if (fresh) return fresh;
+    // Nothing fresh: the most recent rows up to 72 h, labelled stale. The same cascade order, so a
+    // product's own stale listings still answer before a generic feed's.
+    const stale = await pick(new Date(now - hoursToMs(STALE_MAX_AGE_HOURS)), true);
+    if (stale) return stale;
     return empty("empty");
   } catch {
     return empty("empty"); // a missing table (before the first import) or a database blip: nothing to show, nothing to say

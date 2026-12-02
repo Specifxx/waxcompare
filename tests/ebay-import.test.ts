@@ -423,8 +423,8 @@ test("caps: daily 1400 (clamped 0..1400), run 1400, sweep 950, and the run's all
   assert.equal(runCap({ daily: 2400, run: 2000 }, 0, 5000), 2000);
   assert.equal(retryAllowance(2000), 105);
   assert.equal(retryAllowance(2500), 130);
-  assert.equal(hoursToMs(30), purgeCutoff(NOW, {}).getTime() === NOW - hoursToMs(30) ? hoursToMs(30) : -1, "purge: 26 h bound + 4 h");
-  assert.equal(purgeCutoff(NOW, { EBAY_LISTING_MAX_AGE_HOURS: "5.5" }).getTime(), NOW - hoursToMs(9.5));
+  assert.equal(hoursToMs(76), purgeCutoff(NOW, {}).getTime() === NOW - hoursToMs(76) ? hoursToMs(76) : -1, "purge: stale horizon 72 h + 4 h");
+  assert.equal(purgeCutoff(NOW, { EBAY_LISTING_MAX_AGE_HOURS: "5.5" }).getTime(), NOW - hoursToMs(76));
 });
 
 // ─── the run ────────────────────────────────────────────────────────────────────
@@ -959,21 +959,21 @@ test("run: a feed's rows are REPLACED (never appended); an empty or failed refre
   assert.equal(s3.buckets.items.failed, 1);
 });
 
-test("run: the purge deletes rows older than the bound + 4 h (26 + 4 by default, 5.5 + 4 in compliant mode), at the start and the end", async () => {
+test("run: the purge deletes rows older than the stale horizon + 4 h (72 + 4, whatever the fresh bound), at the start and the end", async () => {
   const mk = (ageH: number) => ({ items: [{ id: "x", title: "x", imageUrl: "https://i.ebayimg.com/x", price: { value: "1.00", currency: "USD" }, url: "https://www.ebay.com/itm/1" }], fetchedAt: new Date(NOW - ageH * 3600_000) });
   const db = fakeDb([]);
-  db.feeds.set("old", mk(31));
-  db.feeds.set("edge", mk(29));
+  db.feeds.set("old", mk(77));
+  db.feeds.set("edge", mk(75));
   db.feeds.set("fresh", mk(2));
   const s = await runImport(deps(db, harness(ebay().handler)), { dryRun: false, only: ["chase"], maxCalls: 0 });
   assert.ok(!db.feeds.has("old") && db.feeds.has("edge") && db.feeds.has("fresh"));
   assert.equal(s.purged, 1);
   const strict = fakeDb([]);
-  strict.feeds.set("a", mk(10));
-  strict.feeds.set("b", mk(9));
+  strict.feeds.set("a", mk(77));
+  strict.feeds.set("b", mk(75));
   await runImport(deps(strict, harness(ebay().handler), { EBAY_LISTING_MAX_AGE_HOURS: "5.5" }), { maxCalls: 0 });
   assert.ok(!strict.feeds.has("a") && strict.feeds.has("b"));
-  assert.ok(strict.purges.every((c) => c.getTime() === NOW - hoursToMs(9.5)));
+  assert.ok(strict.purges.every((c) => c.getTime() === NOW - hoursToMs(76)));
 });
 
 test("run: a dry run makes no call and writes nothing", async () => {

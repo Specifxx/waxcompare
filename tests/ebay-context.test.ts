@@ -15,6 +15,7 @@ import {
   hoursToMs,
   isContextString,
   isFresh,
+  isShowable,
   listingsUrl,
   MARKETPLACE_OF_REGION,
   marketplaceOf,
@@ -173,28 +174,35 @@ test("feedReference: mtg-<market>-<feed kind>, a safe sub-id of at most 60 chara
   assert.equal(seen.size, 25);
 });
 
-test("purgeCutoff: the bound plus 4 h, one helper for the eBay import and the store import", () => {
-  assert.equal(purgeCutoff(NOW, undefined).getTime(), NOW - hoursToMs(30));
-  assert.equal(purgeCutoff(NOW, "").getTime(), NOW - hoursToMs(30));
-  assert.equal(purgeCutoff(NOW, "5.5").getTime(), NOW - hoursToMs(9.5));
-  assert.equal(purgeCutoff(NOW, "garbage").getTime(), NOW - hoursToMs(30));
+test("purgeCutoff: the stale horizon plus 4 h, one helper for the eBay import and the store import", () => {
+  // Rows must live long enough to be shown stale (to 72 h), so the purge is never sooner than the stale horizon plus
+  // 4 h, whatever the fresh bound says (owner, 2026-12-02).
+  assert.equal(purgeCutoff(NOW, undefined).getTime(), NOW - hoursToMs(76));
+  assert.equal(purgeCutoff(NOW, "").getTime(), NOW - hoursToMs(76));
+  assert.equal(purgeCutoff(NOW, "5.5").getTime(), NOW - hoursToMs(76));
+  assert.equal(purgeCutoff(NOW, "garbage").getTime(), NOW - hoursToMs(76));
   assert.equal(purgeCutoff(NOW, "500").getTime(), NOW - hoursToMs(76), "clamped to the 72 h hard maximum, plus 4");
 });
 
 test("acceptResponse: the age bound the route reported is enforced in the browser (26 h default, 5.5 h compliant mode)", () => {
   const items = [item("1"), item("2"), item("3")];
   assert.ok(acceptResponse(res(items, 9), NOW));
+  assert.equal(acceptResponse(res(items, 9), NOW)!.stale, false);
   assert.ok(acceptResponse(res(items, 25.9), NOW));
-  assert.equal(acceptResponse(res(items, 26.1), NOW), null, "older than 26 h");
+  // Past the fresh bound but inside the 72 h stale horizon the rows are accepted, flagged stale (owner, 2026-12-02):
+  // the last price keeps showing with its age instead of an empty row.
+  assert.equal(acceptResponse(res(items, 26.1), NOW)!.stale, true, "older than 26 h, stale");
+  assert.equal(acceptResponse(res(items, 71), NOW)!.stale, true);
+  assert.equal(acceptResponse(res(items, 73), NOW), null, "past 72 h even stale rows go");
   // compliant mode: the route reports 5.5 h
   const strict = (h: number) => res(items, h, { maxAgeMs: hoursToMs(5.5) });
   assert.ok(acceptResponse(strict(5.4), NOW));
-  assert.equal(acceptResponse(strict(5.6), NOW), null);
+  assert.equal(acceptResponse(strict(5.6), NOW)!.stale, true, "past the 5.5 h bound, stale");
   // the browser clamps what the route says: a huge bound is not believed
   assert.equal(acceptResponse(res(items, 80, { maxAgeMs: 1e15 }), NOW), null);
   assert.ok(acceptResponse(res(items, 70, { maxAgeMs: 1e15 }), NOW), "inside the 72 h hard maximum it is the route's word");
   // a missing or bad bound falls back to 26 h
-  assert.equal(acceptResponse(res(items, 30, { maxAgeMs: undefined }), NOW), null);
+  assert.equal(acceptResponse(res(items, 30, { maxAgeMs: undefined }), NOW)!.stale, true);
   assert.ok(acceptResponse(res(items, 20, { maxAgeMs: "x" }), NOW));
   // a clock that cannot be right
   assert.equal(acceptResponse(res(items, -3), NOW), null);
@@ -213,6 +221,14 @@ test("isFresh: the timer re-check", () => {
   assert.ok(isFresh(a, NOW));
   assert.ok(!isFresh(a, NOW + 2 * 3600_000), "a tab left open crosses the bound");
   assert.ok(!isFresh({ fetchedAtMs: NOW - 6 * 3600_000, maxAgeMs: hoursToMs(5.5) }, NOW));
+});
+
+test("isShowable: stale rows keep showing until the 72 h stale horizon", () => {
+  const a = { fetchedAtMs: NOW - 25 * 3600_000, maxAgeMs: hoursToMs(26) };
+  assert.ok(isShowable(a, NOW), "fresh rows show");
+  assert.ok(isShowable(a, NOW + 2 * 3600_000), "past the fresh bound, still showable");
+  assert.ok(isShowable(a, NOW + 46 * 3600_000), "71 h old, still showable");
+  assert.ok(!isShowable(a, NOW + 48 * 3600_000), "73 h old, no longer showable");
 });
 
 test("contexts: shape and whitelist, and a fuzz that never throws", () => {

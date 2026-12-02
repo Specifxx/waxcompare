@@ -12,6 +12,7 @@ import {
   importCadence,
   isContextString,
   isFresh,
+  isShowable,
   listingsUrl,
   shipLabel,
   type Accepted,
@@ -158,8 +159,10 @@ export function useListings(opts: { region: Region; context: string; placement: 
   }, [region, context, placement, min, eager, round]);
 
   // The age bound, enforced here too. The route says how old a row may be (and never returns older); a tab left open
-  // for hours must not keep showing rows that have since crossed it: check on a timer and when the tab comes back,
-  // drop them for the CTA, and look again (at most every 10 minutes: the daily import may have replaced them).
+  // for hours must not keep showing rows that have since crossed the 72 h stale horizon: check on a timer and when the tab comes back,
+  // drop them for the CTA, and look again (at most every 10 minutes: the daily import may have replaced them). Crossing the
+  // FRESH bound does not drop them (owner, 2026-12-02: stale rows keep showing, labelled): it only looks again, so a fresh
+  // import replaces them when there is one.
   const a = state.status === "ready" ? state.a : null;
   useEffect(() => {
     if (!a) return;
@@ -167,12 +170,15 @@ export function useListings(opts: { region: Region; context: string; placement: 
     const check = () => {
       if (document.visibilityState !== "visible") return;
       setNow(Date.now());
-      if (!isFresh(a)) {
+      if (!isShowable(a)) {
         setState({ status: "none" });
         if (Date.now() - lastTry > REFETCH_MIN_MS) {
           lastTry = Date.now();
           setRound((n) => n + 1);
         }
+      } else if (!isFresh(a) && Date.now() - lastTry > REFETCH_MIN_MS) {
+        lastTry = Date.now();
+        setRound((n) => n + 1);
       }
     };
     const id = setInterval(check, CHECK_MS);
@@ -704,7 +710,10 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
   const cents = item && item.price.currency === REGIONS[region]?.currency ? listingCents(item.price.value) : null;
   // Only a NEW listing, priced in the stores' currency, can be the best price (a used or graded box is not the product the stores sell).
   const bestable = item != null && cents != null && !conditionLabel(item.condition);
-  return { ref, item, cents, bestable, age: a ? formatAge(now - a.fetchedAtMs) : "" };
+  // Stale past the fresh bound (owner, 2026-12-02): the listing still shows, labelled stale. Recomputed
+  // against `now`, so a tab left open labels it stale the hour it crosses the bound.
+  const stale = a ? a.stale || now - a.fetchedAtMs > a.maxAgeMs : false;
+  return { ref, item, cents, bestable, stale, age: a ? formatAge(now - a.fetchedAtMs) : "" };
 }
 
 // The price table's split into visible rows and collapsed groups, and its store rows (imported here, beside the two functions that use
@@ -760,7 +769,7 @@ export function OfferRowsWithEbay({
   preorder?: boolean;
 }) {
   const placement: Placement = "listings-offer-row";
-  const { ref, item, cents, bestable, age } = useEbayPick({ region, slug, floor, packs, placement });
+  const { ref, item, cents, bestable, stale: ebayStale, age } = useEbayPick({ region, slug, floor, packs, placement });
   const { mode, rows } = useRankedRows(given);
   // The best price of the whole table: one shared rule (lib/best-price.ts). "Price": the cheapest price; "Price + shipping": the
   // cheapest delivered total where shipping is known, else the cheapest price — unknown shipping is never treated as free, and a tie
@@ -769,12 +778,12 @@ export function OfferRowsWithEbay({
   const top = pickBestPrice({
     mode,
     store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
-    tcg: tcg && tcg.open && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    tcg: tcg && (tcg.open || tcg.stale) && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
     ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
   });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here. Sports cards have no TCGplayer.
   const hint = bestHint({ ebay: true, tcgplayer: false });
-  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} best={top === "ebay"} />;
+  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
@@ -827,17 +836,18 @@ const EBAY_BUTTON = "btn-soft";
  * it is not new); the stock-pill cell, the listing's shipping (or "Marketplace" before there is a listing); the price cell, the listing's
  * price; the host line, how old the listing is and its title.
  */
-function EbayOfferRow({ region, placement, query, item, cents, age, best }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean }) {
+function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
   const r = REGIONS[region];
   const ship = item ? shipFor(region, item.ship) : null;
   const cond = item ? conditionLabel(item.condition) : "";
   const q = query.trim();
   return (
-    <li data-offer-row="" data-ad={placement} data-state={item ? "listing" : "search"} className={`${ROW_GRID} ${best ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`}>
+    <li data-offer-row="" data-ad={placement} data-state={item ? (stale ? "stale" : "listing") : "search"} className={`${ROW_GRID} ${best ? PIN_OUTLINE.cheapest : PIN_OUTLINE.ebay}`}>
       <div className="or-top min-w-0">
         <span className="or-name">eBay</span>
         <span className="ad-pill">Ad</span>
         {best && <span className="shrink-0 rounded-full bg-open px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-surface">Best price</span>}
+        {stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Stale price</span>}
         {cond && <span className="min-w-0 max-w-[9rem] truncate rounded-full border border-line bg-surface px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">{cond}</span>}
       </div>
       <div className="truncate text-[11px] leading-4 text-faint sm:text-xs" title={item?.title}>
@@ -855,7 +865,7 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best }: { re
       <div className="flex h-5 items-center justify-self-end [grid-area:1/2] sm:[grid-area:1/2/3]">
         {item ? (
           <StockPill state="open" preorder={false}>
-            In stock
+            {stale ? `Stale price as of ${age}` : "In stock"}
           </StockPill>
         ) : (
           <span className="block h-5 whitespace-nowrap rounded-full border border-line bg-surface px-2.5 text-xs font-semibold leading-[18px] text-muted sm:h-6 sm:leading-[22px]">Marketplace</span>

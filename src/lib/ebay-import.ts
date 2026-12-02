@@ -35,6 +35,7 @@ import {
   minRowsFor,
   parseMaxAgeHours,
   purgeCutoff as purgeCutoffFor,
+  STALE_MAX_AGE_HOURS,
   type FeedItem,
   type FeedKind,
   type MarketplaceId,
@@ -817,7 +818,7 @@ export async function runImport(deps: ImportDeps, opts: RunOptions = {}): Promis
   /** The end of every run: the purge and the database summary (not in a dry run), then the hot-set coverage, counted from the feeds read at the start and those written since, less what the end purge removed. */
   async function close(): Promise<RunSummary> {
     if (!dry) await finish(deps, summary);
-    const cutoff = now() - hoursToMs(parseMaxAgeHours(env.EBAY_LISTING_MAX_AGE_HOURS)); // what the site still shows, not what the purge keeps
+    const cutoff = now() - hoursToMs(STALE_MAX_AGE_HOURS); // what the site still shows, stale included, not what the purge keeps
     summary.hot = hotCoverage(rows, (feed) => swept.has(feed) || itemWritten.has(feed) || (ages.get(feed)?.getTime() ?? -Infinity) >= cutoff);
     return summary;
   }
