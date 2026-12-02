@@ -115,19 +115,22 @@ test("the response: whitelisted fields only, rows in rank order, fetchedAt = the
   assert.ok(!JSON.stringify(body).includes(SECRET));
 });
 
-test("the age bound: never a row older than it, server-side; default 26 h, 5.5 h in compliant mode", async () => {
+test("the age bound: never a row older than the 72 h stale horizon, server-side; default 26 h, 5.5 h in compliant mode", async () => {
   const rows = feedRows("EBAY_AU|chase", 6, 20);
   assert.equal((await (await call(fake(rows).deps, "au", "chase")).json()).items.length, 6);
   const strict = fake(rows, { EBAY_LISTING_MAX_AGE_HOURS: "5.5" });
   const body = await (await call(strict.deps, "au", "chase")).json();
-  assert.equal(body.items.length, 0);
-  assert.equal(body.reason, "empty");
+  // 20 h is past the 5.5 h fresh bound but inside 72 h: served stale, flagged, not empty (owner, 2026-12-02).
+  assert.equal(body.items.length, 6);
+  assert.equal(body.stale, true);
   assert.equal(body.maxAgeMs, 19_800_000);
   assert.equal(strict.log[0].cutoff.getTime(), NOW - 19_800_000);
-  assert.equal((await (await call(fake(feedRows("EBAY_AU|chase", 6, 27)).deps, "au", "chase")).json()).items.length, 0, "27 h is over the default");
-  // a reader that returns too much is still held to the bound
+  assert.equal((await (await call(fake(feedRows("EBAY_AU|chase", 6, 27)).deps, "au", "chase")).json()).items.length, 6, "27 h is over the default fresh bound, inside the stale horizon");
+  // a reader that returns too much is still held to the stale horizon
   const leaky: ReadDeps = { ...fake([]).deps, async rows() { return feedRows("EBAY_AU|chase", 6, 30); } };
-  assert.equal((await (await call(leaky, "au", "chase")).json()).items.length, 0);
+  assert.equal((await (await call(leaky, "au", "chase")).json()).items.length, 6);
+  const tooOld: ReadDeps = { ...fake([]).deps, async rows() { return feedRows("EBAY_AU|chase", 6, 80); } };
+  assert.equal((await (await call(tooOld, "au", "chase")).json()).items.length, 0, "80 h is past even the stale horizon");
   // a garbage setting falls back to 26 h
   assert.equal((await (await call(fake(rows, { EBAY_LISTING_MAX_AGE_HOURS: "soon" }).deps, "au", "chase")).json()).maxAgeMs, hoursToMs(26));
 });
@@ -187,14 +190,38 @@ test("headers: public CDN six hours (then stale-while-revalidate) for an answer,
   assert.equal(bad.headers.get("cache-control"), SHORT);
 });
 
-test("every region reads its marketplace's feeds, one query per request", async () => {
+test("every region reads its marketplace's feeds, one query per request when fresh rows answer", async () => {
   for (const r of REGION_LIST) {
     const f = fake([]);
     await call(f.deps, r.region, "type:hobby-boxes");
-    assert.equal(f.log.length, 1, "ONE read");
+    // Nothing fresh anywhere, so the route reads once more for stale rows (up to 72 h, owner 2026-12-02): at most two reads, never
+    // more. The first read is at the fresh bound, the second at the stale horizon.
+    assert.ok(f.log.length <= 2, "at most two reads");
     assert.ok(f.log[0].feeds.every((k) => /^EBAY_(US|AU|GB|CA|DE)\|/.test(k)));
     assert.deepEqual(f.log[0].mins, [2, 2], "a type feed and generic sealed each need two rows");
+    assert.equal(f.log[0].cutoff.getTime(), NOW - hoursToMs(26));
+    if (f.log.length === 2) assert.equal(f.log[1].cutoff.getTime(), NOW - hoursToMs(72));
   }
+  // Fresh rows answer on the first read: exactly one query.
+  const fresh = fake(feedRows("EBAY_AU|type:hobby-boxes", 2, 1));
+  await call(fresh.deps, "au", "type:hobby-boxes");
+  assert.equal(fresh.log.length, 1, "ONE read when fresh rows answer");
+});
+
+test("stale rows answer when nothing fresh does, flagged stale", async () => {
+  // A type feed whose only rows are 30 h old (past the 26 h bound, inside 72 h): the route answers them, flagged stale.
+  const f = fake(feedRows("EBAY_AU|type:hobby-boxes", 2, 30));
+  const body = await (await call(f.deps, "au", "type:hobby-boxes")).json();
+  assert.equal(body.feed, "type");
+  assert.equal(body.items.length, 2);
+  assert.equal(body.stale, true);
+  assert.equal(f.log.length, 2, "fresh read, then the stale read");
+  // Past 72 h even stale rows are gone: empty, and the route still only reads twice.
+  const old = fake(feedRows("EBAY_AU|type:hobby-boxes", 2, 73));
+  const empty = await (await call(old.deps, "au", "type:hobby-boxes")).json();
+  assert.equal(empty.items.length, 0);
+  assert.equal(empty.stale, undefined);
+  assert.equal(old.log.length, 2);
 });
 
 test("listingsFor never throws, whatever the reader does", async () => {
