@@ -76,16 +76,17 @@ const offer = (store: string, priceCents: number, inStock = true, extra: Partial
   ...extra,
 });
 
-test("the server table: the eBay row FIRST as a search (labelled Ad, sponsored, eBay's blue, a store row's layout), then the stores cheapest first, the note under it", () => {
+test("the server table: the stores cheapest first, then the eBay row as a search in the Marketplaces block (labelled Ad, sponsored, eBay's blue, a store row's layout), the note under it", () => {
   const offers = [offer("alpha", 5000), offer("beta", 6000), offer("gamma", 4000, false)];
   const html = render(React.createElement(OfferTable, { offers, region: "us", preorder: false, ebay: { slug: "x-pbb", query: "2025 Topps Chrome Baseball Hobby Box", floor: null, packs: null } }));
   const rows = [...html.matchAll(/<li data-offer-row=""([^>]*)>/g)].map((m) => m[1]);
   assert.equal(rows.length, 4, "three stores and eBay");
-  assert.match(rows[0], /data-ad="listings-offer-row"/, "pinned first (owner, 2026-10-26)");
-  assert.match(rows[0], /data-state="search"/);
-  assert.doesNotMatch(rows[0], /bg-ad|shadow-/, "no sponsored tint: it blends in with the store rows");
-  assert.equal(/class="([^"]*)"/.exec(rows[0])![1].replace(PIN_OUTLINE.ebay, "").trim(), /class="([^"]*)"/.exec(rows[2])![1].trim(), "the same grid as a store row");
-  assert.ok(rows[0].includes(PIN_OUTLINE.ebay), "its green outline (owner, 2026-11-06)");
+  // Stores first, marketplaces below (owner's UX review, 2026-11-23, P1 10, ported 2026-12-02, mobile test report BUG-02).
+  assert.match(rows[3], /data-ad="listings-offer-row"/, "eBay last, in the Marketplaces block below the stores");
+  assert.match(rows[3], /data-state="search"/);
+  assert.doesNotMatch(rows[3], /bg-ad|shadow-/, "no sponsored tint: it blends in with the store rows");
+  assert.equal(/class="([^"]*)"/.exec(rows[3])![1].replace(PIN_OUTLINE.ebay, "").trim(), /class="([^"]*)"/.exec(rows[1])![1].trim(), "the same grid as a store row");
+  assert.ok(rows[3].includes(PIN_OUTLINE.ebay), "its green outline (owner, 2026-11-06)");
   const ebay = html.slice(html.indexOf('data-ad="listings-offer-row"'));
   const a = /<a ([^>]*)>([\s\S]*?)<\/a>/.exec(ebay)!;
   const href = /href="([^"]*)"/.exec(a[1])![1].replace(/&amp;/g, "&");
@@ -100,7 +101,7 @@ test("the server table: the eBay row FIRST as a search (labelled Ad, sponsored, 
   assert.match(html, /Search 2025 Topps Chrome Baseball Hobby Box on ebay\.com/);
   // no listing yet: the cheapest store is the best price (tint, badge, the one red button)
   // a plain store: the small neutral chip, not the marked row (owner, 2026-11-18, tests/best-tag.test.ts)
-  assert.doesNotMatch(rows[1], /or-hl/, "alpha, the cheapest open store, second: no marked row");
+  assert.doesNotMatch(rows[0], /or-hl/, "alpha, the cheapest open store, first: no marked row");
   assert.match(html, />Best price</);
   assert.match(html, /<span class="or-tag">Best price<\/span>/);
   assert.match(html, /aria-label="Prices and stock change: also check eBay"/, "eBay's row is in the list; sports cards have no TCGplayer row");
@@ -115,15 +116,18 @@ test("pinned rows: eBay first, Amazon second (owner, 2026-11-06), then the store
   const offers = [offer("alpha", 5000), offer("beta", 6000)];
   const us = render(React.createElement(OfferTable, { offers, region: "us", preorder: false, ebay: { slug: "x", query: "X", floor: null, packs: null }, pinned: { productName: "X", tcgplayer: null } }));
   const rows = [...us.matchAll(/<li data-offer-row=""([^>]*)>/g)].map((m) => m[1]);
-  assert.equal(rows.length, 4, "eBay, Check on Amazon and two stores");
-  // Owner, 2026-11-17 (final): eBay, then Amazon, then the cheapest store, then the rest.
-  assert.match(rows[0], /data-ad="listings-offer-row"/);
-  assert.match(rows[1], /data-row="amazon"/);
-  assert.doesNotMatch(rows[2], /or-hl/, "the cheapest store is plain: no marked row (owner, 2026-11-18)");
+  assert.equal(rows.length, 4, "two stores, then eBay and Check on Amazon in the Marketplaces block");
+  // Since 2026-11-23 (owner's UX review, P1 10, ported 2026-12-02, mobile test report BUG-02): the two stores first, then the
+  // marketplaces: eBay, then Amazon. No TCGplayer row on SportsCardCompare (its catalogue is card games, 2026-11-07).
+  assert.doesNotMatch(rows[0], /or-hl/, "the cheapest store is plain: no marked row (owner, 2026-11-18)");
   assert.match(us, /or-tag/);
   assert.doesNotMatch(us, /data-row="tcgplayer"|TCGplayer sellers|tcgplayer\.com/);
-  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "the cheapest store keeps the one red button");
-  // outside the US too, whatever match is passed
+  assert.match(rows[2], /data-ad="listings-offer-row"/, "eBay in the Marketplaces block below the stores");
+  assert.match(rows[3], /data-row="amazon"/, "Amazon right under eBay");
+  assert.match(us, /data-marketplaces/, "the labelled Marketplaces block");
+  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "the cheapest store wears the filled button; eBay wears the ink ad button (Fiverr review F7, 2026-11-17)");
+  assert.equal([...us.matchAll(/class="btn-soft/g)].length, 3, "beta, the Check on Amazon row and the eBay search row wear the stores' soft button (mobile test report, 2026-12-02, BUG-02: the yellow Check Amazon row read as an ad; the eBay search row blends in, owner 2026-11-01)");
+  assert.equal([...us.matchAll(/class="btn-ad/g)].length, 0, "no eBay listing here: the eBay search row blends in with the stores' soft button (owner, 2026-11-01); a listing row wears the ink ad button");
   const uk = render(
     React.createElement(OfferTable, {
       offers: [offer("alpha", 5000)],
