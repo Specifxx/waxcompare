@@ -734,7 +734,7 @@ import { CartAddButton } from "./cart/CartAddButton";
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
  * is in the region's currency (the US) and cheaper, else the cheapest store. The cheapest store keeps its red button either way and
- * reads "Best store price" when eBay or TCGplayer is cheaper. Neither eBay nor TCGplayer is counted as a store ("Prices at N stores",
+ * reads "Best store price" only when eBay or TCGplayer holds the best price (owner, 2026-12-03). Neither eBay nor TCGplayer is counted as a store ("Prices at N stores",
  * the median). Under "Price + shipping" the rows re-rank by delivered total, and the best price is the cheapest delivered total where
  * shipping is known (eBay's stated postage — free is $0 — against the cheapest store's delivered total), or the cheapest price where
  * shipping is unknown (TCGplayer's shipping is at checkout, and a store with no measurement): unknown shipping is never treated as
@@ -794,7 +794,7 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={top !== "store" && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={(top === "tcg" || top === "ebay") && d === store} hint={hint} /> })),
   ];
   const { shown, moreOpen, moreClosed } = splitRows(slots);
   const list = (part: Slot[]) => part.map((r) => r.node);
