@@ -20,8 +20,10 @@ import {
 } from "@/lib/ebay-context";
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
 import { listingCents, pickListing, type PriceFloor } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
 import { money } from "@/lib/format";
 import { isRegion, REGIONS, type Region } from "@/lib/regions";
+import { deliveredTotal } from "@/lib/shipping-rank";
 import type { EbayHighlight } from "./Ebay";
 import { EbayMark } from "./EbayMark";
 import { Icon } from "./Icon";
@@ -724,8 +726,10 @@ import { CartAddButton } from "./cart/CartAddButton";
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
  * is in the region's currency (the US) and cheaper, else the cheapest store. The cheapest store keeps its red button either way and
  * reads "Best store price" when eBay or TCGplayer is cheaper. Neither eBay nor TCGplayer is counted as a store ("Prices at N stores",
- * the median). Under "Price + shipping" only the stores re-rank, and only a store can be the best price (eBay's and TCGplayer's
- * shipping are not measured).
+ * the median). Under "Price + shipping" the rows re-rank by delivered total, and the best price is the cheapest delivered total where
+ * shipping is known (eBay's stated postage — free is $0 — against the cheapest store's delivered total), or the cheapest price where
+ * shipping is unknown (TCGplayer's shipping is at checkout, and a store with no measurement): unknown shipping is never treated as
+ * free (owner, 2026-12-02).
  *
  * The server HTML (and a visitor without script) has the eBay row as an eBay SEARCH for the product; the listing is fetched as soon as
  * the page runs (useEbayPick, shared with the best-price card) and replaces it in place: the row never moves.
@@ -758,17 +762,16 @@ export function OfferRowsWithEbay({
   const placement: Placement = "listings-offer-row";
   const { ref, item, cents, bestable, age } = useEbayPick({ region, slug, floor, packs, placement });
   const { mode, rows } = useRankedRows(given);
-  const byPrice = mode === "price";
-  // The best price of the whole table: the cheapest store you can buy from, unless TCGplayer (comparable, open) or then the eBay listing
-  // is strictly cheaper (a tie stays with the store).
+  // The best price of the whole table: one shared rule (lib/best-price.ts). "Price": the cheapest price; "Price + shipping": the
+  // cheapest delivered total where shipping is known, else the cheapest price — unknown shipping is never treated as free, and a tie
+  // stays with the store (then TCGplayer). The eBay candidate only passes when it is bestable and the site lets it be best.
   const store = rows.find((r) => r.open) ?? null;
-  let top: "store" | "tcg" | "ebay" | null = store ? "store" : null;
-  let low = store?.cents ?? Infinity;
-  if (byPrice && tcg && tcg.open && !tcg.search && tcg.comparable !== false && tcg.cents < low) {
-    top = "tcg";
-    low = tcg.cents;
-  }
-  if (EBAY_CAN_BE_BEST && byPrice && allowGiven && bestable && cents != null && cents < low) top = "ebay";
+  const top = pickBestPrice({
+    mode,
+    store: store ? { cents: store.cents, totalCents: deliveredTotal(store) } : null,
+    tcg: tcg && tcg.open && !tcg.search && tcg.comparable !== false ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item ? { cents, totalCents: ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) } : null,
+  });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here. Sports cards have no TCGplayer.
   const hint = bestHint({ ebay: true, tcgplayer: false });
   const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} best={top === "ebay"} />;
@@ -782,7 +785,7 @@ export function OfferRowsWithEbay({
   ];
   const slots: Slot[] = [
     ...pinSlots,
-    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} hint={hint} /> })),
+    ...rows.map((d) => ({ key: d.key, open: d.open, node: <StoreRow key={d.key} d={d} preorder={preorder} top={top === "store" && d === store} bestStore={top !== "store" && d === store} hint={hint} /> })),
   ];
   const { shown, moreOpen, moreClosed } = splitRows(slots);
   const list = (part: Slot[]) => part.map((r) => r.node);

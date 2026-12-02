@@ -175,9 +175,10 @@ export interface StoreRowData {
  * line: the store over the host line, then the pill, the price, the button. The store and host cells take the free cells in order (grid
  * auto-placement) and clip, so `1fr` columns cannot overflow. Rendered on the server (no eBay row) and in the browser (OfferRowsWithEbay).
  */
-export function StoreRow({ d, preorder, top, hint }: { d: StoreRowData; preorder: boolean; top?: boolean; hint?: string | null }) {
+export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowData; preorder: boolean; top?: boolean; /** The cheapest store while another row (eBay or TCGplayer) holds the best price: it reads "Best store price" (owner, 2026-12-02). */ bestStore?: boolean; hint?: string | null }) {
   // `top` (the pinned table, OfferRowsWithEbay): the cheapest row of the whole table, eBay and TCGplayer included: the tint and "Best
-  // price". The cheapest store (`d.best`) keeps the red button either way, and carries no badge when another row is cheaper (owner, 2026-11-13: no "Best store price").
+  // price". The cheapest store (`d.best`) keeps the red button either way, and reads "Best store price" when another row is cheaper
+  // (owner, 2026-12-02, reversing the 2026-11-13 "no Best store price" call).
   // Without `top` (the store-only table) the cheapest store is the best price, as before.
   const pinned = top !== undefined;
   const highlight = pinned ? top : d.best;
@@ -201,7 +202,11 @@ export function StoreRow({ d, preorder, top, hint }: { d: StoreRowData; preorder
           <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Marketplace</span>
         )}
         {pinned ? (
-          top && <span className={badge}>Best price</span>
+          top ? (
+            <span className={badge}>Best price</span>
+          ) : (
+            bestStore && <span className="or-tag">Best store price</span>
+          )
         ) : (
           d.best &&
           (d.badge ? (

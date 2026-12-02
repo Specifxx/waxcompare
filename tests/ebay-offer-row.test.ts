@@ -218,12 +218,12 @@ test("the product page gives the best-price card the same eBay pick as the table
   assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\) \}\}/, "TCGplayer pinned under eBay in the table, Amazon with this build's price");
   const strip = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
   assert.match(strip, /const bestable = item != null && cents != null && !conditionLabel\(item\.condition\);/, "only a new listing can be the best price");
-  assert.match(strip, /if \(EBAY_CAN_BE_BEST && byPrice && allowGiven && bestable && cents != null && cents < low\) top = "ebay";/, "the table's badge: the same rule, switched off while an eBay ad may not be 'Best price' (Fiverr review F1, 2026-11-17)");
+  assert.match(strip, /ebay: EBAY_CAN_BE_BEST && allowGiven && bestable && cents != null && item \? \{ cents, totalCents: ebayDeliveredCents\(cents, ebayShipCents\(item\.ship, item\.price\.currency\)\) \} : null,/, "the table's badge: eBay wins by delivered total where its postage is stated, in either ranking (owner, 2026-12-02)");
   assert.equal(EBAY_CAN_BE_BEST, true, "an eBay listing carries Best price when it is a new listing cheaper than every store (owner, 2026-11-18)");
   assert.ok((PLACEMENTS as readonly string[]).includes("listings-best-price"));
   const card = readFileSync(new URL("../src/components/BestPriceCard.tsx", import.meta.url), "utf8");
   assert.match(card, /useEbayPick\(/, "the table's pick, not a second rule");
-  assert.match(card, /const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < store\.cents;/, "only a new listing strictly cheaper than the cheapest in-stock store");
+  assert.match(card, /const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < priceStore\.cents;/, "only a new listing strictly cheaper than the cheapest in-stock store (or TCGplayer, where it is cheaper)");
   // the note under the table: the best-price clause only where listings are compared
   assert.match(ebayRowNote("us"), /when it is a new listing cheaper than every store, it is the best price/);
   assert.doesNotMatch(ebayRowNote("nz"), /best price/);
