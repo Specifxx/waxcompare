@@ -161,6 +161,12 @@ export interface StoreRowData {
   amazon?: { product: string; region: string; page: string };
   /** False when the price is in another currency than the region's (TCGplayer's US$ outside the US): shown, never the best price. */
   comparable?: boolean;
+  /**
+   * A priced row past the stale horizon (TCGplayer past 72 h): the last price we have, with its
+   * checked time, labelled stale. Best-eligible when cheapest (owner, 2026-12-02). Never invented:
+   * no priced offer, no row.
+   */
+  stale?: boolean;
   /** A few words after the host line's "checked …" (TCGplayer outside the US: "US$, ships from the US"). */
   note?: string;
   /** The cart list (components/cart, owner 2026-11-06): a store row's own product URL and currency. Never on a marketplace row. */
@@ -201,6 +207,7 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
         {d.marketplace && (
           <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Marketplace</span>
         )}
+        {d.stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Stale price</span>}
         {pinned ? (
           top ? (
             <span className={badge}>Best price</span>
@@ -241,6 +248,10 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           </StockPill>
         ) : d.search ? (
           <span className="block h-5 rounded-full border border-line bg-surface px-2.5 text-xs font-semibold leading-[18px] text-muted sm:h-6 sm:leading-[22px]">Search</span>
+        ) : d.stale ? (
+          <StockPill state={d.state} preorder={preorder}>
+            Stale price as of <Ago iso={d.lastSeen} initial={d.ago} />
+          </StockPill>
         ) : (
           <StockPill state={d.state} preorder={preorder}>
             {offerStockLabel(d.state, preorder)}
