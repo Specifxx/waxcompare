@@ -32,7 +32,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
@@ -216,6 +216,20 @@ export default async function ProductPage({ params }: { params: { region: string
   )[0];
   const totalBest = byTotal?.ship ? byTotal : null;
   const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-best") : null;
+  // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
+  // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
+  const tcgOpenOffer = open.find((o) => o.marketplace) ?? null;
+  const tcgCardLink = r.market === "US" && tcgOpenOffer ? offerLink(TCGPLAYER_KEY, tcgOpenOffer.url, r.region, "product-best") : null;
+  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
+  // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
+  // the bar then repeats the price top, as the card does.
+  const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
+  const totalStore =
+    r.market === "US" && tcgOpenOffer && tcgCardLink && (totalDelivered == null || tcgOpenOffer.priceCents < totalDelivered)
+      ? { cents: tcgOpenOffer.priceCents, storeName: tcgOpenOffer.storeName, href: tcgCardLink.href, rel: tcgCardLink.rel, retailer: offerRetailer(tcgOpenOffer.store, tcgOpenOffer.storeName, r.market), marketplace: true }
+      : totalBest && totalLink
+        ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false }
+        : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
@@ -551,6 +565,21 @@ export default async function ProductPage({ params }: { params: { region: string
                   openCount={open.length}
                   highestOpenCents={open[open.length - 1].priceCents}
                   ebay={ebayBest ? { slug: p.slug, floor: ebayFloor, packs: rowPacks(type?.key, packs), query: ebayQ } : null}
+                  tcg={
+                    r.market === "US" && tcgOpenOffer && tcgCardLink
+                      ? {
+                          cents: tcgOpenOffer.priceCents,
+                          where: `on ${tcgOpenOffer.storeName}`,
+                          marketplace: true,
+                          href: tcgCardLink.href,
+                          rel: tcgCardLink.rel,
+                          sponsored: tcgCardLink.sponsored,
+                          retailer: offerRetailer(tcgOpenOffer.store, tcgOpenOffer.storeName, r.market),
+                          button: `Buy on ${tcgOpenOffer.storeName}`,
+                          checked: tcgOpenOffer.lastSeen,
+                        }
+                      : null
+                  }
                   total={
                     totalBest && totalLink
                       ? {
@@ -751,6 +780,7 @@ export default async function ProductPage({ params }: { params: { region: string
           anchor="best"
           preorder={pre}
           store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace }}
+          totalStore={totalStore}
           pick={ebayPick}
         />
       ) : (

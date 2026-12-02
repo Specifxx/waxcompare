@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ebayRetailer, ebayRetailerForHref, REL_SPONSORED, type Placement } from "@/lib/affiliate";
 import { shipLabel } from "@/lib/ebay-context";
 import { EBAY_CAN_BE_BEST, type PriceFloor } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents } from "@/lib/best-price";
+import { useShipMode } from "@/lib/ship-mode";
 import { money } from "@/lib/format";
 import { REGIONS, type Region } from "@/lib/regions";
 import { useEbayPick } from "./EbayStrip";
@@ -31,6 +33,8 @@ export interface BarPick {
 
 export interface BarStore {
   cents: number;
+  /** The store's delivered total (price + cheapest measured shipping) where the card measured one: the bar's "Price + shipping" comparison. Absent: compared by price (a TCGplayer store, whose shipping is at checkout, has none). */
+  totalCents?: number;
   storeName: string;
   href: string;
   rel: string;
@@ -45,6 +49,8 @@ export interface StickyBuyBarProps {
   anchor: "best" | "soldout";
   /** In stock: the card's store action. */
   store?: BarStore | null;
+  /** In stock: the card's "Price + shipping" top (cheapest delivered store, or TCGplayer by its price): the bar repeats it when that ranking is on. Null = the card has no delivered top, so the bar repeats the price top in either ranking. */
+  totalStore?: BarStore | null;
   /** The card's (in stock) or the callout's (sold out) eBay pick, or null where the page shows none (pre-order, NZ, SG). */
   pick?: BarPick | null;
   /** Sold out: the callout's eBay search, and the line the bar says above it ("Sold out at UK stores"). */
@@ -61,9 +67,23 @@ export function StickyBuyBar(props: StickyBuyBarProps) {
 
 function WithPick(props: StickyBuyBarProps & { pick: BarPick }) {
   const { region, pick, store } = props;
+  const mode = useShipMode();
   const { item, cents, bestable, age } = useEbayPick({ region, slug: pick.slug, floor: pick.floor, packs: pick.packs, placement });
-  // In stock: BestPriceCard's rule to the letter (the bar repeats the card). Sold out: the callout's (any new listing of its own).
-  const show = store ? EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < store.cents : bestable && item != null && cents != null;
+  // In stock: BestPriceCard's rule to the letter (the bar repeats the card). Under "Price" the bar repeats the price top and
+  // eBay wins by price; under "Price + shipping" it repeats the delivered top (`totalStore`: the cheapest delivered store, or
+  // TCGplayer by its price) and eBay wins by delivered total — its stated postage (free shipping is a known $0) against that
+  // top's delivered total (a TCGplayer top, whose shipping is at checkout, by its price). Sold out: the callout's (any new
+  // listing of its own).
+  const base = mode === "total" ? (props.totalStore ?? store ?? null) : (store ?? null);
+  const baseValue = base ? (mode === "total" ? (base.totalCents ?? base.cents) : base.cents) : null;
+  const show = store
+    ? EBAY_CAN_BE_BEST &&
+      bestable &&
+      item != null &&
+      cents != null &&
+      baseValue != null &&
+      (mode === "total" ? (ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) ?? cents) < baseValue : cents < store.cents)
+    : bestable && item != null && cents != null;
   // Not cheaper but within PAID_ALTERNATIVE_BAND of a store that pays nothing: the bar's second line names the listing's real price
   // (RiftCompare's paid alternative, ported 2026-11-10; the card already shows it as "Also on eBay"). Never called cheaper, and its
   // own price only, no "+N%" (DEPLOY.md, listings-best-price-alt).
@@ -71,7 +91,7 @@ function WithPick(props: StickyBuyBarProps & { pick: BarPick }) {
     !show && store && !store.marketplace && !store.rel.includes("sponsored") && bestable && item != null && cents != null && cents <= store.cents * PAID_ALTERNATIVE_BAND
       ? { href: item.href, cents }
       : null;
-  const content = show && item && cents != null ? listingContent(region, item, cents, age, !store) : alt ? altContent(props, alt) : staticContent(props);
+  const content = show && item && cents != null ? listingContent(region, item, cents, age, !store) : alt ? altContent(props, alt) : staticContent({ ...props, store: base ?? props.store });
   return <Bar {...props} content={content} />;
 }
 

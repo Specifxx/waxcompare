@@ -22,3 +22,22 @@ export function rankRows<T extends RankableRow>(rows: readonly T[], mode: ShipMo
   known.sort((a, b) => a.cents + a.ship!.min - (b.cents + b.ship!.min) || idx.get(a)! - idx.get(b)!);
   return [...known, ...rows.filter((r) => r.open && !r.ship), ...rows.filter((r) => !r.open)];
 }
+
+/** An open row's cheapest delivered total (price + cheapest measured shipping), or null when its shipping is unknown. */
+export function deliveredTotal<T extends RankableRow>(row: T): number | null {
+  return row.open && row.ship ? row.cents + row.ship.min : null;
+}
+
+/**
+ * The cheapest delivered total among the rows: the row and its total, or null when no open row has measured shipping.
+ * A row without a measurement is never ranked as if it had one.
+ */
+export function cheapestDelivered<T extends RankableRow>(rows: readonly T[]): { row: T; total: number } | null {
+  let best: { row: T; total: number } | null = null;
+  for (const r of rows) {
+    const t = deliveredTotal(r);
+    if (t == null) continue;
+    if (!best || t < best.total) best = { row: r, total: t };
+  }
+  return best;
+}

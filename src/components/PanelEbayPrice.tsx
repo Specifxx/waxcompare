@@ -3,6 +3,8 @@
 import { ebayLabel, ebayRetailer, ebayRetailerForHref, REL_SPONSORED, type Placement } from "@/lib/affiliate";
 import { shipLabel } from "@/lib/ebay-context";
 import type { PriceFloor } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents } from "@/lib/best-price";
+import { useShipMode } from "@/lib/ship-mode";
 import { money } from "@/lib/format";
 import { REGIONS, type Region } from "@/lib/regions";
 import { useEbayPick } from "./EbayStrip";
@@ -30,16 +32,24 @@ export interface PanelPick {
   packs: number | null;
 }
 
-export function PanelEbayPrice({ region, searchHref, pick, storeCents }: { region: Region; searchHref: string; pick: PanelPick | null; storeCents: number }) {
+export function PanelEbayPrice({ region, searchHref, pick, storeCents, storeTotalCents = null }: { region: Region; searchHref: string; pick: PanelPick | null; storeCents: number; /** The cheapest delivered total (price + cheapest measured shipping) where the card measured one: the "Price + shipping" comparison. */ storeTotalCents?: number | null }) {
   if (!pick) return <SearchRow region={region} href={searchHref} />;
-  return <WithListing region={region} searchHref={searchHref} pick={pick} storeCents={storeCents} />;
+  return <WithListing region={region} searchHref={searchHref} pick={pick} storeCents={storeCents} storeTotalCents={storeTotalCents} />;
 }
 
-function WithListing({ region, searchHref, pick, storeCents }: { region: Region; searchHref: string; pick: PanelPick; storeCents: number }) {
+function WithListing({ region, searchHref, pick, storeCents, storeTotalCents }: { region: Region; searchHref: string; pick: PanelPick; storeCents: number; storeTotalCents: number | null }) {
   const placement: Placement = "listings-marketplace";
+  const mode = useShipMode();
   const { ref, item, cents, bestable, age } = useEbayPick({ region, slug: pick.slug, floor: pick.floor, packs: pick.packs, placement });
-  // BestPriceCard's rule, to the letter: when it holds, the card above already shows this listing.
-  const cheaper = bestable && item != null && cents != null && cents < storeCents;
+  // BestPriceCard's rule, to the letter: when it holds, the card above already shows this listing. Under "Price" eBay wins by
+  // price, under "Price + shipping" by delivered total — its stated postage (free is $0) against the cheapest delivered total.
+  // (TCGplayer can also hold the card's top in that ranking; the panel only mirrors the store comparison, so a listing dearer
+  // than TCGplayer but cheaper delivered than the store may hide here — it is still the table's eBay row, one screen down.)
+  const cheaper =
+    bestable &&
+    item != null &&
+    cents != null &&
+    (mode === "total" ? (ebayDeliveredCents(cents, ebayShipCents(item.ship, item.price.currency)) ?? cents) < (storeTotalCents ?? storeCents) : cents < storeCents);
   const listing = bestable && item != null && cents != null && !cheaper ? { item, cents, ship: shipLabel(item.ship) } : null;
   const show = listing != null;
   return (

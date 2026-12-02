@@ -73,6 +73,7 @@ export function MarketplacePanel({
   popular = false,
   pick = null,
   storeCents = null,
+  storeTotalCents = null,
 }: {
   region: Region;
   productName: string;
@@ -93,6 +94,8 @@ export function MarketplacePanel({
   pick?: PanelPick | null;
   /** The best-price card's store price, for its `cheaper` rule. */
   storeCents?: number | null;
+  /** The best-price card's cheapest delivered total, for the "Price + shipping" `cheaper` rule. */
+  storeTotalCents?: number | null;
 }) {
   const r = REGIONS[region];
   const us = r.market === "US";
@@ -140,7 +143,7 @@ export function MarketplacePanel({
       <ul className="divide-y divide-line">
         {/* eBay's row: always eBay's blue button (the growth release); its own new listing's price when the card above is not showing it */}
         <li className="bg-ad">
-          <PanelEbayPrice region={region} searchHref={ebaySearchUrl(ebayQuery(productName, tcgplayer), region, "product-marketplace")} pick={storeCents != null ? pick : null} storeCents={storeCents ?? 0} />
+          <PanelEbayPrice region={region} searchHref={ebaySearchUrl(ebayQuery(productName, tcgplayer), region, "product-marketplace")} pick={storeCents != null ? pick : null} storeCents={storeCents ?? 0} storeTotalCents={storeTotalCents} />
         </li>
         {showTcg && (
           <li>

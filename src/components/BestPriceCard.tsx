@@ -2,8 +2,9 @@
 
 import type { ReactNode } from "react";
 import { ebayRetailerForHref, ebaySearchUrl, REL_SPONSORED, type Placement } from "@/lib/affiliate";
-import { shipLabel } from "@/lib/ebay-context";
+import { shipLabel, type AcceptedItem } from "@/lib/ebay-context";
 import { EBAY_CAN_BE_BEST, type PriceFloor } from "@/lib/ebay-offer-row";
+import { ebayDeliveredCents, ebayShipCents, pickBestPrice } from "@/lib/best-price";
 import { medianSaving, money, msrpBadge, pctOf, plural, timeAgo, type MsrpBadge } from "@/lib/format";
 import { RRP_NOTE } from "@/lib/rrp-note";
 import { Ago } from "./Ago";
@@ -14,12 +15,15 @@ import { OutboundLink } from "./OutboundLink";
 import { StockPill } from "./StockPill";
 import { useShipMode } from "@/lib/ship-mode";
 
-// The product page's best-price card. The best price is the cheapest store you can buy from, OR the product's eBay listing when that is
+// The product page's best-price card. The best price is the cheapest you can buy from, OR the product's eBay listing when that is
 // cheaper (the owner's call, 2026-10-11: "eBay's price counts as the cheapest price if it is the cheapest"). The listing is the one the
 // price table's eBay row shows (EbayStrip.tsx useEbayPick: the same request, the same pick, the same "best" rule: a NEW listing, strictly
 // cheaper), fetched in the browser as the page runs: the server HTML is the store's card, and its top turns to eBay's only when the
 // listing arrives and is cheaper. Never on a pre-order product (the page passes no `ebay`): an eBay listing of an unreleased product is
-// a seller's pre-sale.
+// a seller's pre-sale. In EITHER ranking the top is the table's winner (lib/best-price.ts): under "Price + shipping" (the default) the
+// cheapest DELIVERED offer — a store by its measured shipping, TCGplayer by its price (shipping at checkout), eBay by its stated
+// postage, free shipping included — so the card and the table's badge agree there too (2026-12-02: before this, the "Price +
+// shipping" top was the store's alone even when eBay was cheaper delivered).
 //
 // Nothing moves when it does (the card is in the first screen). Only the TOP of the card swaps: the headline (price, per pack, where,
 // button) and the badges under it (median, MSRP). The store's and eBay's versions are stacked in one grid cell, the one not shown kept
@@ -65,6 +69,13 @@ export interface BestPriceCardProps {
   highestOpenCents: number;
   /** The product's eBay listing, in the stores' currency only (not NZ or SG), never for a pre-order. Null = the stores' card only. */
   ebay: { slug: string; floor: PriceFloor | null; packs: number | null; query?: string } | null;
+  /**
+   * TCGplayer's open offer, in the region's currency (the US only: elsewhere its US$ offer never enters the comparison).
+   * The price-mode top already names it when it is the cheapest open offer (the page's `best`); the card needs it
+   * separately for the "Price + shipping" top, where it is compared by its price (its shipping is at checkout). Null when
+   * there is no comparable TCGplayer offer.
+   */
+  tcg?: BestStore | null;
   /** The best price + cheapest measured shipping (the price table's "Price + shipping" ranking, lib/shipping-rank.ts): shown when the
    *  visitor picks that ranking. Null when no in-stock store has measured shipping. */
   total?: { store: BestStore; shipCents: number; shipText: string; shipTitle: string } | null;
@@ -80,31 +91,90 @@ export function BestPriceCard(props: BestPriceCardProps) {
 /** "Price" or "Price + shipping" (the table's switch): both tops stacked in one grid cell, the other invisible, so nothing moves. */
 function WithTotal({ total, priceTop, ...props }: BestPriceCardProps & { total: NonNullable<BestPriceCardProps["total"]>; priceTop: ReactNode }) {
   const on = useShipMode() === "total";
-  const { market, preorder } = props;
-  const { store } = total;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)]">
       <div className={`col-start-1 row-start-1 ${on ? "invisible" : ""}`} aria-hidden={on || undefined}>
         {priceTop}
       </div>
       <div className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on || undefined}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <div className="truncate text-sm font-medium text-muted">{preorder ? "Cheapest pre-order" : "Best price in stock"} + shipping</div>
-            <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents + total.shipCents, market)}</div>
-            <div className="tabular mt-0.5 truncate text-sm text-muted" title={total.shipTitle}>
-              {money(store.cents, market)} {total.shipText.startsWith("+") ? total.shipText : `+ ${total.shipText.toLowerCase()}`}, cheapest measured
-            </div>
-            <div className="mt-1 truncate text-sm text-muted">
-              {store.where}
-              {store.sponsored && <span> · affiliate link</span>}
-            </div>
-          </div>
-          <OutboundLink href={store.href} rel={store.rel} retailer={store.retailer} placement="product-best" className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
-            {store.button} <span aria-hidden="true">↗</span>
-          </OutboundLink>
+        {props.ebay ? <TotalWinnerWithEbay {...props} total={total} ebay={props.ebay} /> : <TotalWinner {...props} total={total} ebayPick={null} />}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The "Price + shipping" top's winner (lib/best-price.ts pickBestPrice, the table's own rule): the cheapest DELIVERED offer —
+ * the store with the cheapest measured shipping, TCGplayer by its price (its shipping is at checkout), or the eBay listing by
+ * its delivered total where its postage is stated (free shipping counts). Before the fix this top was the store's alone, so a
+ * free-shipping eBay listing cheaper delivered than every store still showed the store here while the table's badge (in price
+ * mode) could name eBay. The winner's own top is shown: the store's delivered layout, TCGplayer's price layout, eBay's layout
+ * with its delivered total as the headline.
+ */
+export type EbayPick = { item: AcceptedItem | null; cents: number | null; bestable: boolean; age: string };
+
+function TotalWinner({
+  total,
+  tcg,
+  ebayPick,
+  ...props
+}: BestPriceCardProps & { total: NonNullable<BestPriceCardProps["total"]>; ebayPick: EbayPick | null }) {
+  const top = pickBestPrice({
+    mode: "total",
+    store: { cents: total.store.cents, totalCents: total.store.cents + total.shipCents },
+    tcg: tcg ? { cents: tcg.cents, totalCents: null } : null,
+    ebay: ebayPick && EBAY_CAN_BE_BEST && ebayPick.bestable && ebayPick.item != null && ebayPick.cents != null ? { cents: ebayPick.cents, totalCents: ebayDeliveredCents(ebayPick.cents, ebayShipCents(ebayPick.item.ship, ebayPick.item.price.currency)) } : null,
+  });
+  if (top === "ebay" && ebayPick?.item && ebayPick.cents != null) {
+    const delivered = ebayDeliveredCents(ebayPick.cents, ebayShipCents(ebayPick.item.ship, ebayPick.item.price.currency));
+    return (
+      <EbayTop
+        {...props}
+        total={total}
+        tcg={tcg}
+        cents={delivered ?? ebayPick.cents}
+        href={ebayPick.item.href}
+        title={ebayPick.item.title}
+        age={ebayPick.age}
+        ship={shipLabel(ebayPick.item.ship).text}
+      />
+    );
+  }
+  if (top === "tcg" && tcg) return <StoreTop {...props} total={total} tcg={tcg} store={tcg} />;
+  return <TotalStoreTop {...props} total={total} tcg={tcg} />;
+}
+
+/** The "Price + shipping" winner when the page has an eBay listing: the same pick, the same request as the table and the price top. */
+function TotalWinnerWithEbay(props: BestPriceCardProps & { total: NonNullable<BestPriceCardProps["total"]>; ebay: NonNullable<BestPriceCardProps["ebay"]> }) {
+  const { region, ebay } = props;
+  const pick = useEbayPick({ region, slug: ebay.slug, floor: ebay.floor, packs: ebay.packs, placement });
+  return (
+    <div ref={pick.ref}>
+      <TotalWinner {...props} total={props.total} ebayPick={pick} />
+    </div>
+  );
+}
+
+/** The "Price + shipping" top when a store holds it: its price, its cheapest measured shipping, and the delivered total. */
+function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNullable<BestPriceCardProps["total"]> }) {
+  const { market, preorder } = props;
+  const { store } = total;
+  return (
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <div className="truncate text-sm font-medium text-muted">{preorder ? "Cheapest pre-order" : "Best price in stock"} + shipping</div>
+        <div className="tabular font-display text-4xl font-extrabold tracking-tight">{money(store.cents + total.shipCents, market)}</div>
+        <div className="tabular mt-0.5 truncate text-sm text-muted" title={total.shipTitle}>
+          {money(store.cents, market)} {total.shipText.startsWith("+") ? total.shipText : `+ ${total.shipText.toLowerCase()}`}, cheapest measured
+        </div>
+        <div className="mt-1 truncate text-sm text-muted">
+          {store.where}
+          {store.sponsored && <span> · affiliate link</span>}
         </div>
       </div>
+      <OutboundLink href={store.href} rel={store.rel} retailer={store.retailer} placement="product-best" className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
+        {store.button} <span aria-hidden="true">↗</span>
+      </OutboundLink>
     </div>
   );
 }
@@ -125,9 +195,11 @@ function MsrpPill({ b }: { b: MsrpBadge }) {
 }
 
 function WithEbay(props: BestPriceCardProps & { ebay: NonNullable<BestPriceCardProps["ebay"]> }) {
-  const { region, ebay, store } = props;
+  const { region, ebay, store, tcg } = props;
   const { ref, item, cents, bestable, age } = useEbayPick({ region, slug: ebay.slug, floor: ebay.floor, packs: ebay.packs, placement });
-  const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < store.cents;
+  // The price top's cheapest store (or TCGplayer, where it is cheaper): eBay only wins against that one.
+  const priceStore = tcg && tcg.cents < store.cents ? tcg : store;
+  const cheaper = EBAY_CAN_BE_BEST && bestable && item != null && cents != null && cents < priceStore.cents;
   // eBay gets one more line under the headline (the owner, 2026-10-28: "promote eBay more"). When a store is the best price, the
   // listing's REAL price ("Also on eBay"); with no listing, or when the listing is already the headline, a labelled search. Never an
   // estimate, never presented as the best. Always one line once the server sent one, so nothing moves when the listing arrives.
