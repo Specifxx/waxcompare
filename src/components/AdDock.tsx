@@ -134,8 +134,8 @@ export function AdDock({ label, sides, placement, minWidth, yieldTo = "[data-ad]
           screen: window.innerHeight,
           blockers: blockers.size,
           buybar: !!document.querySelector(buybar),
-          // An ad-free visitor (Plus/Premium where a site has them) and a native app with its own banner: never.
-          modal: modal() || document.documentElement.matches(stack ? "[data-adfree], .capacitor-native" : "[data-adfree], .capacitor-native, [data-bottomnav]"),
+          // A native app with its own banner: never.
+          modal: modal() || document.documentElement.matches(stack ? ".capacitor-native" : ".capacitor-native, [data-bottomnav]"),
           typing,
           dismissed: false,
         }),
