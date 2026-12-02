@@ -183,7 +183,7 @@ export interface StoreRowData {
  */
 export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowData; preorder: boolean; top?: boolean; /** The cheapest store while another row (eBay or TCGplayer) holds the best price: it reads "Best store price" (owner, 2026-12-02). */ bestStore?: boolean; hint?: string | null }) {
   // `top` (the pinned table, OfferRowsWithEbay): the cheapest row of the whole table, eBay and TCGplayer included: the tint and "Best
-  // price". The cheapest store (`d.best`) keeps the red button either way, and reads "Best store price" when another row is cheaper
+  // price". The cheapest store (`d.best`) keeps the red button either way, and reads "Best store price" only when eBay or TCGplayer holds the best price (owner, 2026-12-03)
   // (owner, 2026-12-02, reversing the 2026-11-13 "no Best store price" call).
   // Without `top` (the store-only table) the cheapest store is the best price, as before.
   const pinned = top !== undefined;
