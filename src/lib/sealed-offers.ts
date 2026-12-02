@@ -31,6 +31,17 @@ export function offerStock(o: SealedOffer, now: number = Date.now()): OfferStock
   return o.inStock ? "open" : "soldout";
 }
 
+/**
+ * A priced offer past the stale horizon: its last read is over OFFER_STALE_H ago. It keeps its row
+ * and its checked time, labelled stale (owner, 2026-12-02: TCGplayer's priced offer past 72 h stays
+ * visible and stays best-eligible when cheapest). No lastSeen, no opinion: the file-backed offers
+ * rebuild it from their store's common read (lib/public-data/store.ts).
+ */
+export function offerIsStale(o: SealedOffer, now: number = Date.now()): boolean {
+  const seen = seenMs(o);
+  return Number.isFinite(seen) && now - seen > OFFER_STALE_MS;
+}
+
 const STATE_RANK: Record<OfferStock, number> = { open: 0, unknown: 1, soldout: 2 };
 
 /** Open offers first (cheapest first), then unknown, then sold out. Non-mutating. */
