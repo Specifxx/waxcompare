@@ -14,6 +14,7 @@ import { openPreorderGuides } from "./preorder-guides";
 import { REGION_LIST, regionOfMarket, type Region, type RegionInfo } from "./regions";
 import { PRODUCT_TYPES } from "./sealed-title";
 import { BRAND_BY_SLUG } from "./facets";
+import { COMPARE_SPORTS } from "./compare-pages";
 import { SPORT_BY_KEY, type Sport } from "./lines";
 import { SETS } from "./sets";
 import { SITE_URL } from "./site";
@@ -73,6 +74,9 @@ export function staticSitemap(
     const m = lastmod[r.market];
     out.push(url(`/${r.region}`, m, "daily", 0.9));
     out.push(url(`/${r.region}/sealed`, m, "daily", 0.8));
+    // The compare landing pages (2026-12-02): the sealed head page and the hobby-box page, in every live region.
+    out.push(url(`/${r.region}/compare-sports-card-prices`, m, "daily", 0.8));
+    out.push(url(`/${r.region}/compare-sports-hobby-box-prices`, m, "daily", 0.7));
     out.push(url(`/${r.region}/releases`, m, "weekly", 0.6));
     out.push(url(`/${r.region}/sets`, m, "weekly", 0.6));
     out.push(url(`/${r.region}/sport`, m, "weekly", 0.7));
@@ -147,6 +151,9 @@ export function regionSitemap(r: RegionInfo, d: RegionSitemapData): MetadataRout
   // Sports, brands and pairs (owner, 2026-11-09): the navigation's pages, listed only with MIN_HUB_PRODUCTS comparable products.
   if (d.facets) {
     for (const k of d.facets.sports) out.push(url(`/${r.region}/sport/${sportSlugOf(k)}`, d.lastmod, "daily", 0.7));
+    // The per-sport compare pages (2026-12-02): only the sports the site carries in depth (lib/compare-pages.ts).
+    for (const k of d.facets.sports)
+      if ((COMPARE_SPORTS as readonly string[]).includes(k)) out.push(url(`/${r.region}/compare-${sportSlugOf(k)}-card-prices`, d.lastmod, "daily", 0.7));
     for (const b of d.facets.brands) if (BRAND_BY_SLUG.has(b)) out.push(url(`/${r.region}/brand/${b}`, d.lastmod, "daily", 0.7));
     for (const c of d.facets.combos) {
       const [sport, brand] = c.split("/");

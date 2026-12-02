@@ -43,7 +43,7 @@ export function footerColumns(region: Region | null, listed?: ReadonlySet<string
     { title: "Latest releases", links: menuSets(6, undefined, listed).map((c) => SET_BY_CODE.get(c)!).map((set) => ({ href: `/${region}/sets/${set.slug}`, label: set.name })) },
     {
       title: "Explore",
-      links: [s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools")],
+      links: [s("deals", "Deals"), s("backInStock", "Back in stock"), s("priceMoves", "Price moves"), s("releases", "Releases"), s("sealed", "All sealed"), s("stores", "Where to buy"), s("guides", "Guides"), s("tools", "Tools"), { href: `/${region}/compare-sports-card-prices`, label: "Compare prices" }],
     },
     // The region's newest six guides (components/seo/HubLinks), not every one (2026-11-19): the rest are on the guides index.
     ...footerSeoSections(region).filter((sec) => sec.title === "Guides").map((sec) => ({ ...sec, links: sec.links.slice(0, 6) })),
