@@ -10,7 +10,7 @@ import { AMAZON_PRICE_DISCLAIMER } from "./AmazonPrice";
 import { DUTIES_NOTE, REGIONS, type Region } from "@/lib/regions";
 import { addressCount, shippingCell } from "@/lib/shipping";
 import { SHIP_UNKNOWN } from "@/lib/shipping-quote";
-import { offerStock } from "@/lib/sealed-offers";
+import { offerIsStale, offerStock } from "@/lib/sealed-offers";
 import { OfferRowsWithEbay } from "./EbayStrip";
 import { usd, type TcgplayerMatch } from "./Marketplaces";
 import { Chevron, ShippingToggle, StoreRows, type StoreRowData } from "./OfferRows";
@@ -250,12 +250,16 @@ function tcgRow(offer: OfferView | null, pin: { productName: string; tcgplayer: 
   }
   const state = offerStock(m, now);
   const link = offerLink(TCGPLAYER_KEY, m.url, region, placement);
+  // Past 72 h the offer is "unknown" stock, but its price stays: the row keeps showing with its checked time, labelled stale, and in
+  // the US it can still be the best price when cheapest (owner, 2026-12-02). Sold out stays sold out: only an in-stock offer is stale.
+  const stale = m.inStock && offerIsStale(m, now);
   return {
     ...base,
     cents: m.priceCents,
     open: state === "open",
     state,
     best: false,
+    ...(stale ? { stale: true } : {}),
     host: offer?.storeHost ?? "tcgplayer.com",
     title: m.title,
     href: link.href,
