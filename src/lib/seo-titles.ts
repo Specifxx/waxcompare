@@ -130,6 +130,26 @@ export const seoCopy = {
       : fitDescription(`Sealed sports card boxes priced 10% or more under the median of 3+ ${r.adjective} card shops today, when there are any.`),
 
   packsTitle: (r: R) => fitFirst(`Sports card boxes in ${r.inName}`),
+
+  // The compare landing pages (2026-12-02): the sealed head page, one per sport and one for hobby boxes.
+  compareHeadTitle: (r: R) => fitFirst(`Compare sports card prices in ${r.inName}`, `Sports card prices in ${r.inName}`),
+  compareHeadDescription: (r: R, stores: number, inStock: number) =>
+    fitDescription(
+      `Compare sealed sports card hobby, jumbo, mega and blaster boxes across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today, in ${r.currency}.`,
+      `Compare sealed sports card boxes across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today.`,
+    ),
+  compareSportTitle: (r: R, sport: string) => fitFirst(`Compare ${sport.toLowerCase()} card prices in ${r.inName}`, `${sport} card prices in ${r.inName}`),
+  compareSportDescription: (r: R, sport: string, stores: number, inStock: number) =>
+    fitDescription(
+      `Compare ${sport.toLowerCase()} hobby boxes, cases and packs across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today, in ${r.currency}.`,
+      `Compare ${sport.toLowerCase()} sealed boxes across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today.`,
+    ),
+  compareHobbyTitle: (r: R) => fitFirst(`Compare sports hobby box prices in ${r.inName}`, `Sports hobby box prices in ${r.inName}`),
+  compareHobbyDescription: (r: R, stores: number, inStock: number) =>
+    fitDescription(
+      `Compare sealed sports hobby boxes across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today, in ${r.currency}.`,
+      `Compare sports hobby boxes across ${plural(stores, `${r.adjective} card shop`)}: ${inStock.toLocaleString("en")} in stock today.`,
+    ),
   packsDescription: (r: R, best: { name: string; perPack: number } | null) => {
     void best;
     return `Sealed sports card boxes in ${r.inName}, cheapest first.`;
