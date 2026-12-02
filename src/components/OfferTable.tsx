@@ -85,7 +85,7 @@ export function OfferTable({
       <div className="card overflow-hidden">
         {top}
         {ebay ? (
-          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} marketplacesBelow />
+          <OfferRowsWithEbay rows={rows} tcg={tcg} amazon={amazon} region={region} slug={ebay.slug} query={ebay.query} floor={ebay.floor} packs={ebay.packs} allowBest={!preorder} preorder={preorder} allRows />
         ) : (
           <StoreRows rows={rows} preorder={preorder} />
         )}
@@ -110,9 +110,9 @@ export function OfferTable({
           Prices are each store&rsquo;s own, in {r.currency}, read from their public product listings about twice a day; each row says when.
           &ldquo;Not checked recently&rdquo; means we couldn&rsquo;t read that store for over three days, so its stock is unknown. No store pays
           to be listed or to rank higher: <Link href="/about" prefetch={false} className="underline underline-offset-2 hover:text-ink">how SportsCardCompare works</Link>.
-          {tcg && " TCGplayer is a US marketplace of many sellers, listed with the other marketplaces below the stores; its link is an affiliate link, and outside the US its price is in US$ and never compared with the stores'."}
-          {amazon && !amazon.live && ` ${amazon.name} is in the Marketplaces block below the stores: with no price from Amazon it is a search, never ranked or the best price, and its link is an affiliate link. ${AMAZON_DISCLOSURE}`}
-          {amazon?.live && ` ${amazon.name} is in the Marketplaces block below the stores with Amazon's own price for this listing, shown with its time and never ranked or the best price; its link is an affiliate link. ${AMAZON_DISCLOSURE} * ${AMAZON_PRICE_DISCLAIMER}`}
+          {tcg && " TCGplayer is a US marketplace of many sellers, pinned at the top of the table, under eBay; its link is an affiliate link, and outside the US its price is in US$ and never compared with the stores'."}
+          {amazon && !amazon.live && ` ${amazon.name} is pinned at the top of the table: with no price from Amazon it is a search, never ranked or the best price, and its link is an affiliate link. ${AMAZON_DISCLOSURE}`}
+          {amazon?.live && ` ${amazon.name} is pinned at the top of the table with Amazon's own price for this listing, shown with its time and never ranked or the best price; its link is an affiliate link. ${AMAZON_DISCLOSURE} * ${AMAZON_PRICE_DISCLAIMER}`}
           {storeOffers.some((o) => o.marketplace) && " TCGplayer is a marketplace of many sellers; it ranks by price and stock like any store, and its link is an affiliate link."}
         </p>
         {ebay && <p>{ebayRowNote(region).trim()}</p>}

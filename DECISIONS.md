@@ -2079,3 +2079,11 @@ A phone test of the Chaos Rising Booster Box page on DexCompare (iPhone 14 Pro M
 - **Same release:** the store rows show the delivered total (item + shipping) as the main price in the default Price + shipping mode, with the item price secondary; stock reads "In stock as of X hours ago" instead of plain "In stock"; the best-price card's empty space under the total-top button is filled with the per-pack, badges and checked lines; the header search expands to the full row while focused; a search on the browse page hides the intro and shrinks the title so results reach the first screen; small labels and tap targets grow (44px where feasible). Premium keeps the ads (2026-12-01): no ad-free checks remain.
 - SportsCardCompare has no MiniSealedAds pair in its quick view (the quick view lists the pinned marketplace rows), so the 56px to 72px quick-view tiles do not apply there; the pair on the product page was already bumped to 72px the same day, and its labels grow with the rest.
 - Already in by the best-price release the same day, so not repeated here: the stale eBay/TCGplayer fallback (eBay rows keep the last price for 72h with its age, a stale TCGplayer offer still renders priced with its last-checked time, neither ever the best price) and the delivered-total best price (the best price is decided on delivered totals, in the ranking the visitor is looking at).
+
+## 2026-12-03: eBay and Amazon are the first rows of the one price table again (owner)
+
+Owner, 2 Dec (all sites): "eBay and TCGplayer should behave exactly like the other store prices … except they have an extra best price tag
+(if they are), are always shown on top, and have coloured buttons." Reverses the 2026-12-02 "Marketplaces block below the stores"
+(`marketplacesBelow`). The product page's table draws eBay and Amazon (the API-only row; no TCGplayer on this site) first, then every store
+cheapest first, in the store rows' layout; eBay wears its own blue button; "Best price" goes on the truly cheapest row and no store says
+"Best store price" while eBay holds it. The page still lists every row in the server HTML. Links, tags and `rel="sponsored"` unchanged.
