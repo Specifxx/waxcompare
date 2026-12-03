@@ -2087,3 +2087,7 @@ Owner, 2 Dec (all sites): "eBay and TCGplayer should behave exactly like the oth
 (`marketplacesBelow`). The product page's table draws eBay and Amazon (the API-only row; no TCGplayer on this site) first, then every store
 cheapest first, in the store rows' layout; eBay wears its own blue button; "Best price" goes on the truly cheapest row and no store says
 "Best store price" while eBay holds it. The page still lists every row in the server HTML. Links, tags and `rel="sponsored"` unchanged.
+
+## 2026-12-03: The Premium trial copy is gone (owner)
+
+Owner, 3 Dec: the Premium card trial converted badly and the free week / 3-day pass already give a taste, so it is off network-wide. RiftCompare's checkout (which this site's Premium panel opens) now charges the plan at once (TCGEmpire, `PREMIUM_TRIAL_DAYS` = 0), so every "14 days free", "Start free trial" and "not charged until day 15" line here is replaced by plain Premium copy (US$4.99 a month or US$39.99 a year, cancel any time). Trials already running are unchanged. Merge with the TCGEmpire change so the copy and the checkout agree.
