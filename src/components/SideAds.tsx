@@ -17,7 +17,15 @@ export const MIN_WIDTH = 1280;
 /** Up to ten dock tiles, popular first. */
 export const MAX_TILES = 10;
 
-export function SideAds({ region }: { region: Region }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const SIDE_ADS_ON = false;
+
+export function SideAds(props: { region: Region }) {
+  if (!SIDE_ADS_ON) return null;
+  return <SideAdsOn {...props} />;
+}
+
+function SideAdsOn({ region }: { region: Region }) {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(`(min-width: ${MIN_WIDTH}px)`);

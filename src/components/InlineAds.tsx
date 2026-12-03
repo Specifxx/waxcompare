@@ -84,7 +84,15 @@ function useAmazonTiles(region: Region, go: boolean): AmazonRail | null | undefi
   return rail;
 }
 
-export function InlineAds({ region, className = "" }: { region: Region; className?: string }) {
+/** OFF since 2026-12-03 (owner: "remove any of the other ads that aren't getting clicks"): under the bar of 2 clicks per 100 viewers or A$20 a week outside a sale. DECISIONS.md, 2026-12-03. */
+export const INLINE_ADS_ON = false;
+
+export function InlineAds(props: { region: Region; className?: string }) {
+  if (!INLINE_ADS_ON) return null;
+  return <InlineAdsOn {...props} />;
+}
+
+function InlineAdsOn({ region, className = "" }: { region: Region; className?: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const { ref, state } = useListings({ region, context: "sealed", placement: EBAY, min: 1 });
