@@ -55,8 +55,8 @@ function AccountHub() {
         <p className="mt-6 text-sm"><a href="/premium" className="font-semibold underline">Premium and billing</a></p>
       ) : (
         <a href="/premium" className="mt-6 block rounded-xl bg-gradient-to-br from-[#7a2ec4] to-[#3b0f6b] p-4 text-white">
-          <span className="block text-xs font-bold uppercase tracking-widest text-amber-300">★ Premium · 14 days free</span>
-          <span className="mt-1 block text-sm">A year of collection history and a spreadsheet export, 200 price alerts. Start the free trial →</span>
+          <span className="block text-xs font-bold uppercase tracking-widest text-amber-300">★ Premium</span>
+          <span className="mt-1 block text-sm">A year of collection history and a spreadsheet export, 200 price alerts. See Premium →</span>
         </a>
       )}
       <button type="button" className="mt-6 text-sm text-muted underline" onClick={() => { writeStored(null); location.reload(); }}>
@@ -138,7 +138,7 @@ function SignInForm() {
       <ul className="mt-3 grid gap-1.5 text-sm">
         <li>✓ My collection: every card and box you own, valued daily</li>
         <li>✓ Price alerts and back-in-stock emails, in one list</li>
-        <li>✓ Premium&rsquo;s 14-day free trial when you want more</li>
+        <li>✓ Premium when you want more</li>
       </ul>
       {signedIn && (
         <p className="mt-4 rounded-lg bg-brand-soft p-3 text-sm">
