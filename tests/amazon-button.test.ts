@@ -8,7 +8,7 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 
 test("the Amazon row's button matches the other rows, priced or not", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.btn-amazon \{[^}]*bg-\[#F5A524\][^}]*text-\[#111\][^}]*hover:bg-\[#DC8A0B\]/s, "the amber class still exists");
+  assert.match(css, /\.btn-amazon \{\s*@apply btn-soft;/, "the Amazon class is the store's soft button, never amber (owner, 2026-12-05)");
   const rows = read("src/components/OfferRows.tsx");
   // one button for the priced "View deal" and the unpriced "Check Amazon" row; the row wears the stores' soft button, not the
   // large yellow one (mobile test report, 2026-12-02, BUG-02: the yellow Check Amazon row read as an ad above the cheapest store)

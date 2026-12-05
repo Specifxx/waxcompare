@@ -263,8 +263,10 @@ body {
      buttons, the price table's eBay row and the hot buttons. It never passes for the site's red actions (.btn-primary) and every
      unit around one carries its "Ad" label. (Until the growth release it was a grey outline.) The transparent border keeps the
      box the size the outline gave it. */
+  /* Owner, 2026-12-05: a paid button is an ordinary store button (the .btn-soft look of an in-stock store row), never eBay's blue or
+     Amazon's amber. The "Ad" tag beside it is the only disclosure. */
   .btn-ad {
-    @apply btn border border-transparent bg-[#3665f3] text-white hover:bg-[#2a50c8];
+    @apply btn-soft;
   }
   /* TCGplayer's button in the price table's pinned TCGplayer row: the site's ink (near-black, white in dark mode), so the table's four
      kinds of row read apart by their button alone: eBay blue, TCGplayer ink, the cheapest store red (.btn-primary), the others soft. */
@@ -274,7 +276,7 @@ body {
   /* Amazon's button (owner, 2026-11-18): calm amber with near-black ink in BOTH themes, so the Amazon row reads apart from the site's
      buy button and from eBay's by its button alone. Ink #111 on #F5A524 is 10:1, on the hover #DC8A0B 8:1. */
   .btn-amazon {
-    @apply btn border border-[#B7791F] bg-[#F5A524] text-[#111] hover:bg-[#DC8A0B];
+    @apply btn-soft;
   }
   /* An ad's chips: outlined and cool-toned, so they never pass for the site's internal navigation chips (.chip). */
   .ad-chip {
