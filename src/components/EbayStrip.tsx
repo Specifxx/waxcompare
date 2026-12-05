@@ -303,7 +303,7 @@ function HotLink({ region, highlight, placement, className = "" }: { region: Reg
       rel={REL_SPONSORED}
       retailer={ebayRetailer(region)}
       placement={hot}
-      className={`inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 rounded-full bg-[#3665f3] px-5 py-2 text-center text-sm font-bold leading-5 text-white shadow-card transition-colors hover:bg-[#2a50c8] ${className}`}
+      className={`btn-soft min-h-11 min-w-0 max-w-full px-5 py-2 text-center font-bold leading-5 ${className}`}
     >
       <span>{highlight.label}</span> <Arrow />
     </OutboundLink>
@@ -681,7 +681,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
           <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>{ship.text}</span>
           <span className="sr-only"> View on eBay (opens in a new tab)</span>
         </OutboundLink>
-        <span aria-hidden="true" className="btn-ad mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs group-hover:bg-[#2a50c8]">
+        <span aria-hidden="true" className="btn-ad mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs">
           View on eBay <Arrow />
         </span>
         <p className="mt-1.5 shrink-0 text-xs leading-[14px] text-muted">
