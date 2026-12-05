@@ -24,10 +24,10 @@ export function QueryEbayBox({ region, q }: { region: Region; q: string }) {
   if (!term) return null;
   const shown = shownQuery(term);
   return (
-    <div data-ad="browse-search" role="group" aria-label="Sponsored: marketplace searches" className="ad-box flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+    <div data-ad="browse-search" role="group" aria-label="Ad: marketplace searches" className="ad-box flex flex-col gap-3 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
       <div className="min-w-0">
         <div className="flex items-center gap-2 text-xs font-medium text-muted">
-          <AdPill /> <span>Sponsored search</span>
+          <AdPill />
         </div>
         <p className="mt-1.5 font-display text-base font-bold leading-snug text-ink sm:text-lg">Also check the marketplaces</p>
         <p className="mt-1 text-xs leading-5 text-muted">{AFFILIATE_NOTE}</p>

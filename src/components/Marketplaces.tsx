@@ -229,7 +229,7 @@ export function SoldOutCallout({
         {marketplacesAbove ? "The marketplaces at the top of the price list may still have it." : "Marketplaces may still have it."}
       </p>
       {!marketplacesAbove && (
-      <div data-ad="soldout-ebay" role="group" aria-label={tcg ? "Sponsored: eBay and TCGplayer" : "Sponsored: eBay"} className="ad-box mt-4 p-3 sm:p-4">
+      <div data-ad="soldout-ebay" role="group" aria-label={tcg ? "Ad: eBay and TCGplayer" : "Ad: eBay"} className="ad-box mt-4 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <EbayMark className="text-lg" />
           <AdPill />
@@ -329,7 +329,7 @@ export function PreorderMarketplaces({ region, productName, tcgplayer }: { regio
  */
 export function MarketplaceSearch({ region, query, placement }: { region: Region; query: string; placement: Placement }) {
   return (
-    <div data-ad={placement} role="group" aria-label="Sponsored: eBay search" className="ad-box mx-auto mt-6 max-w-xl p-5">
+    <div data-ad={placement} role="group" aria-label="Ad: eBay search" className="ad-box mx-auto mt-6 max-w-xl p-5">
       <div className="flex items-center justify-center gap-2 text-xs font-medium text-muted">
         <AdPill /> <span>eBay · sponsored link</span>
       </div>
