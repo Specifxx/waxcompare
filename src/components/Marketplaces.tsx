@@ -183,9 +183,12 @@ export function SoldOutCallout({
   ebayQuery: query,
   pick = null,
   instead = null,
+  marketplacesAbove = false,
 }: {
   region: Region;
   productName: string;
+  /** Owner, 2026-12-05: the price table above already pins eBay and TCGplayer as its top rows, so the box is not repeated below it. */
+  marketplacesAbove?: boolean;
   /** Stores (not marketplaces) in this region that list the product. */
   storesListing: number;
   /** …of which we couldn't read recently, so "sold out" is a guess for them. */
@@ -223,8 +226,9 @@ export function SoldOutCallout({
             {notChecked > 0 && ` (${notChecked} not checked recently)`}.{" "}
           </>
         )}
-        Marketplaces may still have it.
+        {marketplacesAbove ? "The marketplaces at the top of the price list may still have it." : "Marketplaces may still have it."}
       </p>
+      {!marketplacesAbove && (
       <div data-ad="soldout-ebay" role="group" aria-label={tcg ? "Sponsored: eBay and TCGplayer" : "Sponsored: eBay"} className="ad-box mt-4 p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <EbayMark className="text-lg" />
@@ -240,6 +244,7 @@ export function SoldOutCallout({
           {tcg && !us && ` TCGplayer sells in US$ from the US; check it ships to ${r.name} before you buy.`}
         </p>
       </div>
+      )}
       {instead && (
         <Link href={instead.href} prefetch={false} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-strong hover:underline">
           {instead.label} <span aria-hidden="true">→</span>

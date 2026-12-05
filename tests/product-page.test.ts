@@ -395,3 +395,20 @@ test("the page wires it all: one strip, the anchors the buy bar uses, no compare
   assert.equal((src.match(/<h1/g) ?? []).length, 1, "one H1");
   assert.doesNotMatch(src, /unstable_cache|searchParams|headers\(\)|cookies\(\)/);
 });
+
+test("sold out under a price table: the eBay and TCGplayer rows are already at its top, so the callout does not repeat them below", () => {
+  const html = render(
+    React.createElement(SoldOutCallout, {
+      region: "uk",
+      productName: "Aetherdrift Collector Booster Box",
+      storesListing: 6,
+      notChecked: 0,
+      tcgplayer: null,
+      ebayQuery: "Aetherdrift Collector Booster Box",
+      marketplacesAbove: true,
+    }),
+  );
+  assert.doesNotMatch(html, /data-ad="soldout-ebay"/, "no Sponsored box below the stores");
+  assert.doesNotMatch(html, /Sponsored: eBay/);
+  assert.match(html, /marketplaces at the top of the price list/);
+});

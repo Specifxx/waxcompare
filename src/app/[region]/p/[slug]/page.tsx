@@ -686,6 +686,7 @@ export default async function ProductPage({ params }: { params: { region: string
             ebayQuery={ebayQ}
             pick={ebayPick}
             instead={typeLink}
+            marketplacesAbove={p.offers.length > 0}
           />
         </div>
       )}
