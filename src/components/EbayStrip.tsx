@@ -349,7 +349,7 @@ function ctaLabel(s: StripSearch): string {
  */
 export function EbayCta({ region, placement, search, highlight, site, reserveNote = false, className = "" }: { region: Region; placement: Placement; search: StripSearch; highlight?: EbayHighlight; site?: string; reserveNote?: boolean; className?: string }) {
   return (
-    <div data-ad={placement} data-state="cta" role="group" aria-label="Sponsored: eBay search" className={`ad-box px-3 py-2.5 sm:px-4 ${className}`}>
+    <div data-ad={placement} data-state="cta" role="group" aria-label="Ad: eBay search" className={`ad-box px-3 py-2.5 sm:px-4 ${className}`}>
       <div className={`flex items-center gap-x-3 ${highlight ? "flex-wrap gap-y-2" : ""}`}>
         <span className="flex shrink-0 items-center gap-2">
           <EbayMark className="text-lg" />
@@ -611,7 +611,7 @@ export function EbayStrip({ region, context, placement, variant = "full", headin
       data-feed={a.feed}
       data-state="ready"
       role="group"
-      aria-label={`Sponsored: ${label}`}
+      aria-label={`Ad: ${label}`}
       style={partial}
       className={`ad-box p-3 sm:p-4 ${partial ? "lg:max-w-[max(34rem,calc(var(--n)*176px+34px))]" : ""} ${className}`}
     >
@@ -650,7 +650,7 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
   const cond = conditionLabel(item.condition);
   const age = formatAge(now - a.fetchedAtMs);
   return (
-    <div ref={ref} data-ad={placement} data-feed={a.feed} data-state="ready" role="group" aria-label="Sponsored: eBay listing (ad)" className={`relative ${className}`.trim()}>
+    <div ref={ref} data-ad={placement} data-feed={a.feed} data-state="ready" role="group" aria-label="Ad: eBay listing (ad)" className={`relative ${className}`.trim()}>
       <div className="ad-box group absolute inset-0 flex flex-col p-2.5 transition-shadow hover:shadow-lift sm:p-3">
         <div className="flex h-5 shrink-0 items-center gap-1.5">
           <EbayMark className="text-[15px]" />
@@ -978,7 +978,7 @@ export function MiniSealedAds({
   const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
   const searchAll = ebaySearchUrl(ebayQuery, region, ebayPlacement);
   return (
-    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Sponsored: eBay and TCGplayer" className={`ad-box grid gap-2 p-2 lg:grid-cols-2 ${className}`}>
+    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Ad: eBay and TCGplayer" className={`ad-box grid gap-2 p-2 lg:grid-cols-2 ${className}`}>
       <MiniRow
         brand={<EbayMark className="text-base" />}
         all={

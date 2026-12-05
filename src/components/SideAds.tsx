@@ -93,5 +93,5 @@ function DockAds({ region }: { region: Region }) {
       )),
     },
   ];
-  return <AdDock label="Sponsored: sealed sports cards on eBay" sides={sides} placement={placement} minWidth={MIN_WIDTH} />;
+  return <AdDock label="Ad: sealed sports cards on eBay" sides={sides} placement={placement} minWidth={MIN_WIDTH} />;
 }

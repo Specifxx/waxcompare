@@ -79,7 +79,7 @@ export function LandingAds({ tcg, className = "" }: { tcg: TcgplayerTile[]; clas
   const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
   const tiles = tcg.slice(0, TILES);
   return (
-    <div ref={ref} data-ad={EBAY_PLACEMENT} role="group" aria-label="Sponsored: eBay" className={`ad-box grid grid-cols-[minmax(0,1fr)] gap-3 p-3 md:gap-4 md:p-4 ${tiles.length >= 3 ? "md:grid-cols-2" : ""} ${className}`}>
+    <div ref={ref} data-ad={EBAY_PLACEMENT} role="group" aria-label="Ad: eBay" className={`ad-box grid grid-cols-[minmax(0,1fr)] gap-3 p-3 md:gap-4 md:p-4 ${tiles.length >= 3 ? "md:grid-cols-2" : ""} ${className}`}>
       <Panel
         brand={<EbayMark className="text-lg" />}
         title="Sealed sports cards on eBay"

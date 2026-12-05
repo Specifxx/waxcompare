@@ -110,7 +110,7 @@ function InlineAdsOn({ region, className = "" }: { region: Region; className?: s
   return (
     <div ref={ref} data-inline-ad className={className} style={{ minHeight: INLINE_H }}>
       {ready && (
-        <section data-ad={EBAY} role="group" aria-label="Sponsored: sealed sports cards on eBay and Amazon" className="ad-box p-4" style={{ minHeight: INLINE_H }}>
+        <section data-ad={EBAY} role="group" aria-label="Ad: sealed sports cards on eBay and Amazon" className="ad-box p-4" style={{ minHeight: INLINE_H }}>
           <div className="flex items-center gap-2">
             <span className="ad-pill">Ad</span>
             <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">Sealed sports cards on eBay and Amazon</span>
@@ -157,7 +157,7 @@ function InlineAdsOn({ region, className = "" }: { region: Region; className?: s
             ))}
           </ul>
           <p className="mt-3 text-[11px] text-muted">
-            Sponsored. {AFFILIATE_NOTE_SHORT}
+            Ad. {AFFILIATE_NOTE_SHORT}
             {amazonRail && ` ${AMAZON_DISCLOSURE}`}
           </p>
         </section>

@@ -66,6 +66,7 @@ prices into the git-ignored `data/amazon-live/`; `lib/amazon-live.ts` gives the 
   MotorCompare 600), capped at 1,400 calls a day
   (`EBAY_DAILY_CAP`). Never raise it, or point the import at another site's keys, without the owner.
 - eBay rows are labelled ads, pinned above the stores, never counted as a store and never re-ranked into store rows.
+  Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. Ad strips are labelled "Ad", not "Sponsored".
 
 ## Brand and legal copy
 

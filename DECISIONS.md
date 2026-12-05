@@ -2118,3 +2118,7 @@ one: a placement stays only at 2+ clicks per 100 viewers or A$20+ a week outside
 rows with eBay and TCGplayer at the top, the sale bar, the quick view's eBay and TCGplayer pair where it earns (DexCompare: 186
 clicking visitors and about A$100 in 30 days), and the heavy-ad test's own placements until it is read on 10 Dec. Ads that stay are
 shown to everyone, Premium included.
+
+## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
+
+Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. Ad strips and boxes keep their placements, labelled "Ad" instead of "Sponsored" (aria-labels, the search box's visible label and the in-content footnote).
