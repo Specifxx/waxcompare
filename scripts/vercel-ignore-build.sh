@@ -94,7 +94,8 @@ MIN_GAP_HOURS="${MIN_GAP_HOURS:-12}"
 # ago, so a site builds at most three times a day and the whole network (19
 # projects) at most 57, normally about 25. Batch urgent changes into one release.
 URGENT_MIN_GAP_HOURS="${URGENT_MIN_GAP_HOURS:-8}"
-recent_production_build() {
+# PRICE RELEASES IGNORE EVERY LIMIT (owner, 2026-12-04). A data commit always builds.
+DATA_RELEASE_RE='^(data: (daily 
   local gap_hours="$MIN_GAP_HOURS"
   # [owner-now] (owner, 2026-11-28 and 2026-11-30: "have all of them sooner"): the owner's own
   # override for one release that cannot wait for the 8-hour floor. Only when the owner says so.
