@@ -1,3 +1,11 @@
+# PAUSED (owner, 2026-12-09)
+
+SportsCardCompare is paused: "cut the sites that aren't earning us money and pause our spend on them in vercel". It earned A$1.80 (one sale) against A$3.72 of Vercel in the four weeks to 8 Dec 2026.
+Its Vercel project is paused (not deleted), the domain stays registered, and every scheduled workflow here is disabled
+(not deleted). Nothing in `data/` or this repo was removed. TCGEmpire's HQ, eBay quota and live audits no longer read it
+(TCGEmpire DECISIONS.md, 2026-12-09). Do no work here unless the owner unpauses it; to unpause: resume the Vercel project,
+enable the workflows (`gh api -X PUT repos/Specifxx/waxcompare/actions/workflows/<id>/enable`), and put the rows back in TCGEmpire.
+
 # Working in this repo
 
 SportsCardCompare (sportscardcompare.com) is a **sealed-only sports card** price comparison site: hobby, jumbo and FOTL boxes, cases, blasters,
