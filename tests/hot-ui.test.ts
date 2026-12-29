@@ -111,14 +111,11 @@ test("the marketplace panel: eBay's row is always eBay's blue button, and a popu
 test("the pages pass the highlight where the owner asked, and add no unit for it", () => {
   const src = (p: string) => readFileSync(new URL(`../src/app/[region]/${p}`, import.meta.url), "utf8");
   const home = src("page.tsx");
-  assert.match(home, /placement="listings-home-sealed"[^\n]*highlight=\{hotHighlight\}/, "the home page's sealed strip");
-  assert.doesNotMatch(home, /placement="listings-home" [^\n]*highlight=/, "not the high-end (chase) strip under the stats");
-  assert.match(home, /hotSetHighlight\(firstHotSet\(\)\)/);
+  assert.doesNotMatch(home, /<EbayStrip/, "the home page has no strip of its own since the 2026-12-29 rebuild: the shelf under the header is its eBay row");
   assert.match(src("sets/[set]/page.tsx"), /highlight=\{setSealedHighlight\(s\)\}/, "every released set's page: hot sets keep hot-set, the others get set-sealed");
   const product = src("p/[slug]/page.tsx");
   assert.match(product, /const hot = isHotReleased\(p\.setCode\)/);
   assert.doesNotMatch(product, /ebayPrimary/, "the panel's eBay row is a button on every product now");
   assert.match(product, /highlight=\{hot \? hotProductHighlight\(p\.name, ebayQ\) : undefined\}/);
   assert.equal((product.match(/<EbayStrip/g) ?? []).length, 1, "still one strip on a product page");
-  assert.equal((home.match(/<EbayStrip/g) ?? []).length, 2, "still two strips on the home page");
 });

@@ -1,5 +1,5 @@
 import Link from "@/components/Link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
@@ -46,7 +46,9 @@ export function pageNumber(n: string): number {
 /** The store, if this region's: a store belongs to one region, and any other region's URL for it is a duplicate. */
 export function storeInRegion(key: string, r: RegionInfo): StoreConfig {
   const s = storeFor(key);
-  if (!s || regionOfMarket(s.market)?.region !== r.region) notFound();
+  if (!s) notFound();
+  // Another region's shop (the region menu keeps the page you were on): this region's shops, never a 404.
+  if (regionOfMarket(s.market)?.region !== r.region) permanentRedirect(`/${r.region}/stores`);
   return s;
 }
 
@@ -80,7 +82,8 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
   const [offers, st, typeRows] = await Promise.all([storeOffers(s.key, page), getStoreStat(s.key), page === 1 ? storeTypeRows(s.key) : Promise.resolve([])]);
   const listed = Math.max(st?.listed ?? 0, offers.length);
   const pages = Math.max(1, Math.ceil(listed / PAGE_SIZE));
-  if (page > 1 && !offers.length) notFound();
+  // A page past the end: the list got shorter (lib/focus.ts), so its old URL goes to page 1, never a 404.
+  if (page > 1 && !offers.length) permanentRedirect(`/${r.region}/stores/${s.key}`);
   const base = `/${r.region}/stores/${s.key}`;
   const now = Date.now();
   return (

@@ -18,6 +18,7 @@ import {
   type Accepted,
   type AcceptedItem,
   type FeedKind,
+  marketplaceOf,
 } from "@/lib/ebay-context";
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
 import { listingCents, pickListing, type PriceFloor } from "@/lib/ebay-offer-row";
@@ -721,6 +722,7 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
 import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY, moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
 import { PIN_OUTLINE, ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
 import { bestHint } from "@/lib/best-tag";
+import { estimateBelowLowest, estimateTitle, type Estimate } from "@/lib/estimate";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
@@ -786,7 +788,9 @@ export function OfferRowsWithEbay({
   });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here. Sports cards have no TCGplayer.
   const hint = bestHint({ ebay: true, tcgplayer: false });
-  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
+  // With no listing the row carries our labelled estimate (lib/estimate.ts), only where the stores and the eBay site share a currency.
+  const est = marketplaceOf(region).currency === REGIONS[region].currency ? estimateBelowLowest(given) : null;
+  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} est={est} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
@@ -845,7 +849,7 @@ const EBAY_BUTTON = "btn-ad";
  * it is not new); the stock-pill cell, the listing's shipping (or "Marketplace" before there is a listing); the price cell, the listing's
  * price; the host line, how old the listing is and its title.
  */
-function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
+function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false, est = null }: { est?: Estimate | null; region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
   const r = REGIONS[region];
   const ship = item ? shipFor(region, item.ship) : null;
   const cond = item ? conditionLabel(item.condition) : "";
@@ -891,6 +895,11 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
             <span className="tabular font-display text-xl font-bold leading-6">{cents != null ? money(cents, r.market) : formatPrice(item.price)}</span>
             {ship && <span className={`tabular truncate text-xs leading-4 sm:block ${ship.free ? "font-semibold text-ink" : "text-muted"}`}>{ship.text}</span>}
           </>
+        ) : est ? (
+          <span className="block" title={estimateTitle(est)} data-estimate="">
+            <span className="tabular block font-display text-xl font-bold leading-6 text-muted">≈ {money(est.cents, r.market)}</span>
+            <span className="block truncate text-xs leading-4 text-muted">Estimate</span>
+          </span>
         ) : (
           <span className="block truncate text-sm leading-6 text-muted sm:text-xs">eBay sellers&rsquo; prices</span>
         )}
@@ -914,131 +923,5 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
         </OutboundLink>
       </div>
     </li>
-  );
-}
-
-// ─── The small pair near the top of a product page ────────────────────────────
-
-/** A TCGplayer tile for MiniSealedAds: the same rows as TcgplayerStrip (lib/data.ts tcgplayerTiles). */
-export interface MiniTcgTile {
-  slug: string;
-  name: string;
-  imageUrl: string;
-  priceCents: number;
-  /** Already affiliate-tagged (tcgplayerAffiliateUrl), on the server. */
-  href: string;
-}
-
-const MINI_TILE = "flex w-[56px] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-ink/40";
-
-function MiniRow({ brand, all, children }: { brand: ReactNode; all: ReactNode; children: ReactNode }) {
-  return (
-    // min-w-0: the row is a grid item, whose min-width is auto, so without it the row grew to the rail's content width (688px on
-    // a 390px phone), the rail never scrolled and the whole product page laid out 713px wide: tiny text, sideways scroll and half
-    // the paid tiles unreachable (2026-11-03 phone audit).
-    <div className="flex h-[78px] min-w-0 items-stretch gap-2">
-      <div className="flex w-12 shrink-0 flex-col items-center justify-center gap-1 text-center">
-        {brand}
-        {all}
-      </div>
-      <ul role="list" className="flex min-w-0 flex-1 snap-x gap-2 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:thin]">
-        {children}
-      </ul>
-    </div>
-  );
-}
-
-/**
- * The small eBay + TCGplayer pair (owner, 2026-10-29: "much smaller … near the top … not intrusive"): one slim box under a product
- * page's best price, an eBay row (the product's own listings, cascading like its strip: the same request, so no extra fetch) and a
- * TCGplayer row (the set's products, the tiles TcgplayerStrip shows further down), 56px tiles with the price under each. Every height
- * is fixed (CLS 0): an eBay row with nothing to list keeps its height as a search link. Labelled "Ad", the affiliate note inside.
- */
-export function MiniSealedAds({
-  region,
-  context,
-  tcg,
-  ebayPlacement,
-  tcgPlacement,
-  ebayQuery,
-  tcgSearchHref,
-  className = "",
-}: {
-  region: Region;
-  context: string;
-  tcg: MiniTcgTile[];
-  ebayPlacement: Placement;
-  tcgPlacement: Placement;
-  ebayQuery: string;
-  tcgSearchHref: string;
-  className?: string;
-}) {
-  const { ref, state } = useListings({ region, context, placement: ebayPlacement, min: 1 });
-  const items = state.status === "ready" ? state.a.items.slice(0, 10) : null;
-  const usd = (cents: number) => (region === "us" ? money(cents, "US") : `US${money(cents, "US")}`);
-  const searchAll = ebaySearchUrl(ebayQuery, region, ebayPlacement);
-  return (
-    <div ref={ref} data-ad={ebayPlacement} role="group" aria-label="Ad: eBay and TCGplayer" className={`ad-box grid gap-2 p-2 lg:grid-cols-2 ${className}`}>
-      <MiniRow
-        brand={<EbayMark className="text-base" />}
-        all={
-          <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="text-xs font-bold text-muted hover:text-ink">
-            All →
-          </OutboundLink>
-        }
-      >
-        {items && items.length
-          ? items.map((i) => (
-              <li key={i.id}>
-                <OutboundLink href={i.href} rel={REL_SPONSORED} retailer={ebayRetailerForHref(i.href, region)} placement={ebayPlacement} className={MINI_TILE} title={`${i.title} · ${formatPrice(i.price)}`}>
-                  <span className="relative block h-[56px] w-full overflow-hidden bg-raised">
-                    <img src={i.imageUrl} alt={i.title} width={56} height={56} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-contain" />
-                  </span>
-                  <span className="tabular block truncate bg-[#0064d2] px-0.5 text-center text-[10px] font-black leading-4 text-white">{formatPrice(i.price)}</span>
-                  <span className="sr-only">{i.title}, on eBay</span>
-                </OutboundLink>
-              </li>
-            ))
-          : state.status === "idle"
-            ? Array.from({ length: 6 }, (_, n) => <li key={n} aria-hidden="true" className="h-[74px] w-[56px] shrink-0 rounded-md bg-raised" />)
-            : (
-                <li className="flex items-center">
-                  <OutboundLink href={searchAll} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={ebayPlacement} className="btn-ad px-3 py-1.5 text-xs">
-                    Search this on {ebayLabel(region)} <Arrow />
-                  </OutboundLink>
-                </li>
-              )}
-      </MiniRow>
-      {tcg.length >= 3 && (
-        <MiniRow
-          brand={
-            <span className="text-[11px] font-black tracking-tight" aria-label="TCGplayer">
-              TCG<span className="text-[#1f6fe5]">player</span>
-            </span>
-          }
-          all={
-            <OutboundLink href={tcgSearchHref} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className="text-xs font-bold text-muted hover:text-ink">
-              All →
-            </OutboundLink>
-          }
-        >
-          {tcg.slice(0, 10).map((t) => (
-            <li key={t.slug}>
-              <OutboundLink href={t.href} rel={REL_SPONSORED} retailer="TCGplayer" placement={tcgPlacement} className={MINI_TILE} title={`${t.name} · ${usd(t.priceCents)}`}>
-                <span className="plate relative block h-[56px] w-full overflow-hidden">
-                  <img src={t.imageUrl} alt={t.name} width={56} height={56} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain p-0.5 mix-blend-multiply" />
-                </span>
-                <span className="tabular block truncate bg-[#1f6fe5] px-0.5 text-center text-[10px] font-black leading-4 text-white">{usd(t.priceCents)}</span>
-                <span className="sr-only">{t.name}, on TCGplayer</span>
-              </OutboundLink>
-            </li>
-          ))}
-        </MiniRow>
-      )}
-      <p className="flex items-center gap-2 text-xs leading-tight text-muted lg:col-span-2">
-        <span className="rounded bg-raised px-1.5 py-0.5 font-semibold uppercase tracking-wide">Ad</span>
-        <span>{AFFILIATE_NOTE_SHORT}{region !== "us" && tcg.length >= 3 ? " TCGplayer prices are in US$." : ""}</span>
-      </p>
-    </div>
   );
 }

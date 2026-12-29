@@ -376,7 +376,7 @@ export function storeIntro(o: {
   const cheapest = o.rows.reduce((n, x) => n + x.cheapest, 0);
   const out: string[] = [];
   out.push(
-    `${o.name} (${o.host}) is one of the ${plural(o.storesInRegion, `${o.r.adjective} online store`)} SportsCardCompare reads about twice a day for sealed sports cards. ` +
+    `${o.name} (${o.host}) is one of the ${plural(o.storesInRegion, `${o.r.adjective} online store`)} SportsCardCompare reads about once a day for sealed sports cards. ` +
       (listed
         ? `Right now it lists ${plural(listed, "sealed product")}, ${inStock} of them in stock, every price in ${o.r.currency} as the store shows it.`
         : `We haven’t found any sealed sports cards on its site yet.`),

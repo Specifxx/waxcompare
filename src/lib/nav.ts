@@ -42,7 +42,6 @@ export function navGroups(region: Region, today: string = new Date().toISOString
         s("blasterBoxes", "Blaster boxes"),
         type("hanger-boxes", "Hanger boxes"),
         s("hobbyCases", "Hobby cases"),
-        type("packs", "Packs"),
         s("sealed", "All sealed"),
       ],
     },

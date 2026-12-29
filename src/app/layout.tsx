@@ -11,7 +11,7 @@ import { jsonLd, siteJsonLd } from "@/lib/seo";
 import { CHRISTMAS_FESTIVE_LAYER, SEASON_BOOT_SCRIPT } from "@/lib/season";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { REGION_BOOT_SCRIPT } from "@/lib/regions";
-import { SideEbayRails } from "@/components/SideEbayRails";
+import { SuggestedForYou } from "@/components/MoreAds";
 import "./globals.css";
 // The cart list's styles (components/cart): imported here, never from a component, so node tests can load them.
 import "@/components/cart/cart.css";
@@ -83,8 +83,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Each layout under this one (and the 404 and error pages) draws the Header, its <main> and the Footer itself: the
             footer's links depend on the page's region. */}
         {children}
-        {/* Ad cards in the gutters from 1600px (owner, 2026-12-06): fixed, so they never move the page. */}
-        <SideEbayRails />
+        {/* "Suggested for you" (owner, 2026-12-28; lib/suggest-panel.ts): browser only, never for Premium members. */}
+        <SuggestedForYou />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteJsonLd()) }} />
         <QuickView />
         {/* Rate us (owner, 2026-11-03): the corner card, asking only after real use; RiftCompare keeps the ratings. */}

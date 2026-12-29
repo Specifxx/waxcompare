@@ -15,6 +15,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { AccountHeaderLink, PremiumHeaderLink } from "./premium/AccountHeaderLink";
 import { CartHeaderLink } from "./cart/CartHeaderLink";
 import { SearchBox } from "./SearchBox";
+import { TopAds } from "./MoreAds";
 
 /**
  * The desktop nav (lg and up), in order. `also`: other paths (under the region) that count as the section, for its current
@@ -73,6 +74,7 @@ export function Header({ region, listed }: { region: Region | null; listed?: Rea
   const items = headerNavItems(built, undefined, listed);
   const groups = navGroups(built, undefined, listed);
   return (
+    <>
     <header className="sticky top-0 z-40 h-[var(--hdr)] bg-surface/90 backdrop-blur-md">
       {/* The jersey stripe along the header's foot (the sports-card look, 2026-11-08), in place of the hairline. */}
       <span aria-hidden="true" className="wx-stripe pointer-events-none absolute inset-x-0 bottom-0 h-[4px]" />
@@ -103,5 +105,8 @@ export function Header({ region, listed }: { region: Region | null; listed?: Rea
         <MobileMenu region={region} groups={groups} built={built} className="xl:hidden" />
       </div>
     </header>
+    {/* The top shelf: one eBay row under the header (owner, 2026-12-28; components/MoreAds.tsx). Not sticky; its height is reserved. */}
+    <TopAds />
+    </>
   );
 }

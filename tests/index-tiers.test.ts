@@ -71,12 +71,12 @@ test("thin section pages: noindex by the same rule the sitemap leaves them out b
   assert.deepEqual(gone.sort(), ["https://sportscardcompare.com/eu/deals", "https://sportscardcompare.com/uk/deals", "https://sportscardcompare.com/uk/price-moves"]);
 });
 
-test("empty set and type pages are real 404s, never an empty 200", () => {
+test("a known set or type with nothing listed redirects, never a 404 and never an empty 200 (2026-12-29)", () => {
   const set = src("app/[region]/sets/[set]/page.tsx");
-  assert.equal((set.match(/if \(!products\.length\) notFound\(\);/g) ?? []).length, 2, "generateMetadata and the page");
+  assert.equal((set.match(/if \(!products\.length\) permanentRedirect\(`\/\$\{r\.region\}\/sets`\);/g) ?? []).length, 2, "generateMetadata and the page");
   assert.doesNotMatch(set, /noindex: products\.length === 0/);
   const type = src("app/[region]/type/[type]/page.tsx");
-  assert.equal((type.match(/if \(!total\) notFound\(\);/g) ?? []).length, 2);
+  assert.equal((type.match(/if \(!total\) permanentRedirect\(`\/\$\{r\.region\}\/sealed`\);/g) ?? []).length, 2);
   assert.match(type, /listedTypes\.has\(x\.label\)/, "the type row links only types listed here");
 });
 

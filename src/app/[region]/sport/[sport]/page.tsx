@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { FacetView } from "@/components/facets/FacetView";
 import { taggedProducts } from "@/lib/facet-data";
-import { facetMetadata, resolveFacet } from "@/lib/facet-meta";
+import { emptyFacetTarget, facetMetadata, resolveFacet } from "@/lib/facet-meta";
 import { filterTagged } from "@/lib/facets";
 import { lastCheckedAt } from "@/lib/data";
 
@@ -16,6 +16,6 @@ export const generateMetadata = ({ params }: { params: Params }): Promise<Metada
 export default async function SportPage({ params }: { params: Params }) {
   const { r, sport } = resolveFacet(params);
   const [tagged, checked] = await Promise.all([taggedProducts(r.market), lastCheckedAt(r.market)]);
-  if (!filterTagged(tagged, { sport }).length) notFound();
+  if (!filterTagged(tagged, { sport }).length) permanentRedirect(emptyFacetTarget(r, tagged, undefined));
   return <FacetView r={r} tagged={tagged} sport={sport} checked={checked} />;
 }

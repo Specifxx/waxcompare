@@ -68,7 +68,8 @@ test("the Christmas decoration is gated, aria-hidden, never takes a tap, and sto
 
 test("the festive layer (owner, 2026-11-12) is a hairline and two colour tokens behind one off switch", () => {
   const css = read("src/app/globals.css");
-  const block = css.slice(css.indexOf("/* Festive layer (owner, 2026-11-12)")).replace(/\/\*[\s\S]*?\*\//g, "");
+  const from = css.indexOf("/* Festive layer (owner, 2026-11-12)");
+  const block = css.slice(from, css.indexOf("/* A sideways scroller is the containing block", from)).replace(/\/\*[\s\S]*?\*\//g, "");
   assert.match(block, /:root\[data-season="christmas"\]\[data-festive\] body::before \{[^}]*height: 3px;[^}]*linear-gradient\(to right, rgb\(var\(--xmas-red\)\) 50%, rgb\(var\(--xmas-pine\)\) 50%\)/);
   assert.match(block, /\.xmas-pill \{[^}]*--xmas-red/);
   assert.match(block, /\[data-holiday-strip\] \{[^}]*--xmas-pine/);

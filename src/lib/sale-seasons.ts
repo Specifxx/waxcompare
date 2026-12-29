@@ -136,8 +136,8 @@ export const saleCopy = {
   h1: (slug: SaleSlug, r: { inName: string }) => `${SALE_SEASONS[slug].name} sports card box deals in ${r.inName}`,
   description: (slug: SaleSlug, r: { inName: string; adjective: string }, n: number, best: number | null) =>
     n
-      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about twice a day through the ${SALE_SEASONS[slug].searchName}.`
-      : `${SALE_SEASONS[slug].name} sealed sports card deals in ${r.inName}: products under the median store price, checked about twice a day.`,
+      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about once a day through the ${SALE_SEASONS[slug].searchName}.`
+      : `${SALE_SEASONS[slug].name} sealed sports card deals in ${r.inName}: products under the median store price, checked about once a day.`,
 };
 
 // Search-engine-first audit (owner, 2026-11-19, after the November 2026 core update; DECISIONS.md). Google asks whether a

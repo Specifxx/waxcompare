@@ -2122,3 +2122,23 @@ shown to everyone, Premium included.
 ## 2026-12-05, owner (Bill): paid rows blend in as ordinary price rows at the top
 
 Owner: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. Ad strips and boxes keep their placements, labelled "Ad" instead of "Sponsored" (aria-labels, the search box's visible label and the in-content footnote).
+
+## 2026-12-29: Back from the pause, for a four-week trial (owner: "SportsCard first")
+
+Bill asked which paused sites deserved a changed strategy, as DexCompare had, and picked this one. What the November launch showed: 542
+visitors on 9 Nov (346 from Reddit), 92 people clicking to buy, but only about 15% of clicks to eBay and Amazon, 1,395 products nobody
+asked for, and no visits once the Reddit posts stopped. What changed:
+
+- **Only the hottest boxes** (`lib/focus.ts`): five US shops or four Canadian ones with it in stock, current releases, no loose packs:
+  224 of 1,395 products on the 8 Dec data. The rest redirect to their release or type page. A page a region no longer has (a product,
+  shop, sport, brand or release reached through the region menu) redirects too: a crawl of 1,357 local pages found no 404 left to fix but
+  those, now closed.
+- **eBay and Amazon first**: both rows open every price table and quick view as ordinary rows with an Ad tag; the eBay row carries our
+  labelled estimate; `TopShelf` and `SuggestPanel` replace the side rails, the pop-up and the home strips. No keyset has spare calls, so
+  no eBay listing is read; the small pair under a product's best price went, because without listings it was an empty box.
+- **The home page is one comparison table**, not rows of products (owner, 29 Dec: "I want people to know we are a price comparison website
+  not a store").
+- **Daily import and one release a day** again, for the trial.
+
+Read four weeks after the relaunch day: keep it only if it earned its hosting (about A$4) and at least 30% of buy clicks went to eBay
+and Amazon. Otherwise pause it again.

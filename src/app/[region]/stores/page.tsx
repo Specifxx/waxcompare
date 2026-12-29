@@ -50,7 +50,7 @@ export default async function StoresPage({ params }: { params: { region: string 
       <h1 className="page-h1">Where to buy sealed sports cards online in {r.inName}</h1>
       <p className="mt-3 max-w-2xl leading-7 text-muted">
         {/* One text node: a sentence split around {values} moves its later pieces when the web font arrives (a layout shift). */}
-        {`${plural(stores.length, "independent card shop")} that sell sealed sports cards online in ${r.currency}, compared in one place. We read their public product listings about twice a day; every product page ranks them by price and stock, and no store pays to be listed or to rank higher.`}
+        {`${plural(stores.length, "independent card shop")} that sell sealed sports cards online in ${r.currency}, compared in one place. We read their public product listings about once a day; every product page ranks them by price and stock, and no store pays to be listed or to rank higher.`}
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-10">

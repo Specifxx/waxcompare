@@ -13,9 +13,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { prisma } from "../src/lib/db";
 import { buildPublicFiles, type Tables } from "../src/lib/public-data/export";
-import { META_FILE, type PublicDataMeta } from "../src/lib/public-data/format";
+import { FILES } from "../src/lib/public-data/format";
 import { execFileSync } from "node:child_process";
-import { demandSlugs, focusCatalog, type FocusOffer, type FocusProduct } from "../src/lib/focus";
+import { carryCulled, demandSlugs, focusCatalog, type CulledTarget, type FocusOffer, type FocusProduct } from "../src/lib/focus";
 import { dayOf, HISTORY_FILE, isPriceHistory, updatePriceHistory, type PriceHistory } from "../src/lib/price-history";
 
 const BATCH = 5000;
@@ -45,6 +45,18 @@ function readDemand(): Set<string> {
   }
 }
 
+/** The files in the checkout (the last export); empty on the first run. */
+function lastRows(dir: string): { products: FocusProduct[]; offers: FocusOffer[]; culled: Record<string, CulledTarget> } {
+  const read = <T,>(file: string, none: T): T => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as T;
+    } catch {
+      return none;
+    }
+  };
+  return { products: read<FocusProduct[]>(FILES.Product, []), offers: read<FocusOffer[]>(FILES.Offer, []), culled: read<Record<string, CulledTarget>>(CULLED_FILE, {}) };
+}
+
 async function main() {
   const outArg = process.argv.indexOf("--out");
   const dir = path.resolve(outArg > 0 ? process.argv[outArg + 1] : path.join(process.cwd(), "data", "public"));
@@ -53,37 +65,44 @@ async function main() {
     Offer: await all((skip) => prisma.offer.findMany({ orderBy: { id: "asc" }, skip, take: BATCH })),
     ProductStat: await all((skip) => prisma.productStat.findMany({ orderBy: [{ productId: "asc" }, { market: "asc" }], skip, take: BATCH })),
     StoreStat: await all((skip) => prisma.storeStat.findMany({ orderBy: { store: "asc" }, skip, take: BATCH })),
-    EbayListing: await all((skip) => prisma.ebayListing.findMany({ orderBy: [{ feed: "asc" }, { rank: "asc" }], skip, take: BATCH })).catch((e) => {
+    EbayListing: await all((skip) => prisma.ebayListing.findMany({ where: { fetchedAt: { gte: new Date(Date.now() - 72 * 3600_000) } }, orderBy: [{ feed: "asc" }, { rank: "asc" }], skip, take: BATCH })).catch((e) => {
       console.warn(`[export] EbayListing unreadable (${(e as Error).message.slice(0, 120)}); exported empty.`);
       return [];
     }),
   } as unknown as Tables;
 
   // Sanity: never replace good files with a broken snapshot.
-  let previous: PublicDataMeta | null = null;
-  try {
-    previous = JSON.parse(fs.readFileSync(path.join(dir, META_FILE), "utf8")) as PublicDataMeta;
-  } catch {
-    /* first export */
-  }
   const n = { products: tables.Product.length, offers: tables.Offer.length };
   if (!n.products || !n.offers) throw new Error(`refusing to export: ${n.products} products, ${n.offers} offers`);
 
   // The popularity cull (lib/focus.ts, owner 2026-11-08): only listed products, their offers and stats reach the site. The next
   // import reads every store again and the price history keeps every series, so a product that qualifies again comes back.
-  const { keep, culled } = focusCatalog(tables.Product as unknown as FocusProduct[], tables.Offer as unknown as FocusOffer[], readDemand());
+  const demand = readDemand();
+  const last = lastRows(dir);
+  const { keep, culled: culledNow } = focusCatalog(tables.Product as unknown as FocusProduct[], tables.Offer as unknown as FocusOffer[], demand, new Date(), new Set(last.products.map((p) => p.slug)));
   const listed = { ...tables } as Tables;
   listed.Product = tables.Product.filter((r) => keep.has(String((r as unknown as { id: string }).id)));
+  const listedSlugs = new Set((listed.Product as unknown as FocusProduct[]).map((p) => p.slug));
+  const culled = carryCulled(last.culled, culledNow, last.products, listedSlugs);
   listed.Offer = tables.Offer.filter((r) => keep.has(String((r as unknown as { productId: string }).productId)));
   listed.ProductStat = tables.ProductStat.filter((r) => keep.has(String((r as unknown as { productId: string }).productId)));
-  // Never replace good files with a snapshot under half the last one. The last files hold listed rows once a focused export has
-  // run (culled.json is there), the whole tables before that.
-  const focused = fs.existsSync(path.join(dir, CULLED_FILE));
-  const base = focused ? listed : tables;
+  // A store's counts are of what the site lists: the raw ones (943 for a shop with 40 listed products here) gave its page empty pages.
+  const perStore = new Map<string, { listed: number; inStock: number }>();
+  for (const o of listed.Offer as unknown as FocusOffer[]) {
+    const c = perStore.get(o.store) ?? { listed: 0, inStock: 0 };
+    c.listed++;
+    if (o.inStock) c.inStock++;
+    perStore.set(o.store, c);
+  }
+  listed.StoreStat = tables.StoreStat.map((s) => ({ ...(s as object), ...(perStore.get(String((s as unknown as { store: string }).store)) ?? { listed: 0, inStock: 0 }) })) as unknown as Tables["StoreStat"];
+  // Never replace good files with a snapshot under half the last one. Both sides are counted under TODAY's rule: the last files are
+  // put through the same focus first, so tightening the rule (2026-12-29: 1,395 products to about 200) is not read as a broken import,
+  // and a broken import still is.
+  const before = focusCatalog(last.products, last.offers, demand, new Date(), new Set(last.products.map((p) => p.slug))).keep;
+  const was = { Product: before.size, Offer: last.offers.filter((o) => before.has(o.productId)).length };
   for (const model of ["Product", "Offer"] as const) {
-    const before = previous?.counts?.[model] ?? 0;
-    const now = base[model].length;
-    if (before && now < before / 2) throw new Error(`refusing to export: ${model} fell from ${before} to ${now} rows`);
+    const now = listed[model].length;
+    if (!now || now < was[model] / 2) throw new Error(`refusing to export: ${model} fell from ${was[model]} to ${now} rows`);
   }
   console.log(`[export] focus: ${listed.Product.length} of ${tables.Product.length} products listed, ${Object.keys(culled).length} culled`);
 

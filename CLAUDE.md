@@ -1,10 +1,11 @@
-# PAUSED (owner, 2026-12-09)
+# BACK ON, ON TRIAL (owner, 2026-12-29; paused 2026-12-09)
 
-SportsCardCompare is paused: "cut the sites that aren't earning us money and pause our spend on them in vercel". It earned A$1.80 (one sale) against A$3.72 of Vercel in the four weeks to 8 Dec 2026.
-Its Vercel project is paused (not deleted), the domain stays registered, and every scheduled workflow here is disabled
-(not deleted). Nothing in `data/` or this repo was removed. TCGEmpire's HQ, eBay quota and live audits no longer read it
-(TCGEmpire DECISIONS.md, 2026-12-09). Do no work here unless the owner unpauses it; to unpause: resume the Vercel project,
-enable the workflows (`gh api -X PUT repos/Specifxx/waxcompare/actions/workflows/<id>/enable`), and put the rows back in TCGEmpire.
+Bill, 29 Dec 2026: "we can't just like ignore and just like pause websites just like that. They just haven't had the moment yet", then
+picked "SportsCard first": rebuilt around the hottest US boxes, relaunched in January 2027 for four weeks. The read, four weeks after the
+relaunch day: it stays only if it earned its own hosting (about A$4 in four weeks) AND at least 30% of buy clicks went to eBay and Amazon
+(about 15% in the November launch). DECISIONS.md, 2026-12-29. The eBay import stays OFF (`ebay-import.yml` disabled): no keyset has spare
+calls for it; eBay rows are tagged searches with our labelled estimate. To pause again: pause the Vercel project, disable the workflows,
+and put the site back in the paused lists (TCGEmpire, Compare Empire /network, CamCompare, BrickCompare and FigureCompare /our-sites).
 
 # Working in this repo
 
@@ -38,8 +39,8 @@ so. `vercel.json` disables every branch except production (`"**": false`), so no
 Never dispatch a manual release just to ship a merge. DECISIONS.md, 2026-11-02.
 
 Production builds only a commit whose SUBJECT carries `[deploy]` (`scripts/vercel-ignore-build.sh`,
-`tests/vercel-ignore-build.test.ts`). **IDLE since 2026-11-19 (owner):** the sealed and eBay imports run weekly (Mondays) and the scheduled data commit carries NO
-marker, so nothing builds until the owner releases by hand. No agent work here except a fix for something broken live. **Never put `[deploy]`
+`tests/vercel-ignore-build.test.ts`). **Daily releases for the trial
+(2026-12-29):** `sealed-import.yml` reads the shops daily at 20:47 UTC and its data commit carries the marker: the one build a day. **Never put `[deploy]`
 in a code commit's subject on your own initiative**; code rides the next data release. "Ship it" means land on `main`. Use
 `release.yml` (or `[deploy]`) only when the owner says it is urgent, and say so. Previews build only with `[preview]` in the
 subject, only when the owner asks.
@@ -72,9 +73,27 @@ prices into the git-ignored `data/amazon-live/`; `lib/amazon-live.ts` gives the 
 - Only `scripts/ebay-import.ts` (GitHub Actions) calls eBay's Browse API; the website never calls eBay and holds no eBay credential.
 - SportsCardCompare shares Compare Empire's keyset (owner, 2026-11-08: its 5,000 a day split Compare Empire 2,900, this site 1,400,
   MotorCompare 600), capped at 1,400 calls a day
-  (`EBAY_DAILY_CAP`). Never raise it, or point the import at another site's keys, without the owner.
+  (`EBAY_DAILY_CAP`). **0 calls today:** Compare Empire and OP Compare use that keyset's whole day (2026-12-09), so the import stays
+  disabled. Never enable it, raise a cap or use another site's keys without the owner.
+- With no listing, the eBay row shows OUR estimate (`src/lib/estimate.ts`: 2.5% under the cheapest in-stock store), labelled Estimate.
+  Never on Amazon's row, never a sort, best price, deal, alert or feed.
 - eBay rows are labelled ads, pinned above the stores, never counted as a store and never re-ranked into store rows.
   Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. Ad strips are labelled "Ad", not "Sponsored".
+
+## Only the hottest boxes (2026-12-29)
+
+`src/lib/focus.ts`: a box, tin or case of a current release that five US shops (or four Canadian ones) have in stock, or real search
+demand; about 220 products. Never widen it to raise the count. A culled or emptied page redirects, never 404s, and no menu, chip or
+guide links to one (`tests/focus.test.ts`).
+
+## Home, ads and the quick view (2026-12-29)
+
+- Home: the hero with its search, then ONE comparison table, "See what's moving before you buy" (`components/home/HomeBoards.tsx`: hottest,
+  deals, pre-orders, blasters). It reads as a price comparison, not a shop: no product rails, no second ad strip, no site rating.
+- **Louder ads (owner, 2026-12-28: "For our non-TCG websites, I think we need to go hard on the ads"):** `TopShelf` (one eBay row under
+  the header) and `SuggestPanel` ("Suggested for you"), wired in `components/MoreAds.tsx`; `src/lib/suggest-panel.ts` is the same file on
+  every non-card site. The panel never opens itself on a phone's first page, has no timer, is eBay only, never for Premium. `tests/more-ads.test.ts`.
+- Quick view order: photo, name and cheapest price; the eBay search; price history; price rows. `tests/quickview-order.test.ts`.
 
 ## Brand and legal copy
 

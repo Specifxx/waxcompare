@@ -128,7 +128,7 @@ export function preorderFaqs(set: Pick<MtgSet, "code" | "name" | "releaseDate">,
     },
     {
       q: "Are pre-order prices final?",
-      a: "No. A pre-order price is what the store asks today, and stores change them before release, up or down, as their allocation firms up; a store can also cut an allocation. We read the stores about twice a day, and nothing here is a promise from the store or from us. Confirm the price and the store's pre-order terms at checkout.",
+      a: "No. A pre-order price is what the store asks today, and stores change them before release, up or down, as their allocation firms up; a store can also cut an allocation. We read the stores about once a day, and nothing here is a promise from the store or from us. Confirm the price and the store's pre-order terms at checkout.",
     },
     {
       q: "Do these prices include shipping?",

@@ -177,7 +177,7 @@ export function productDescription(o: { name: string; market: string; adjective:
       ? `${name}: ${o.preorder ? "open for pre-order" : "in stock"} ${o.where}, from ${money(o.cheapestCents, o.market)} today.`
       : `${name}: compare price and stock across ${o.adjective} stores.`;
   const value = o.value && !o.value.href ? ` ${o.value.text}.` : "";
-  return `${head}${value} Every store's price and stock, checked about twice a day.`;
+  return `${head}${value} Every store's price and stock, checked about once a day.`;
 }
 
 /**
@@ -218,7 +218,7 @@ export function productIntro(o: {
     if (o.medianCents != null && o.openStores >= 2 && o.medianCents > o.cheapest.cents)
       stock.push(`The median of those stores is ${m(o.medianCents)}, so the cheapest is ${m(o.medianCents - o.cheapest.cents)} under what a typical store asks.`);
   } else if (o.storeCount > 0) {
-    stock.push(`None of the ${plural(o.storeCount, `${o.adjective} store`)} we track that list it has it in stock right now; the table shows each one's last price, and the stores are read about twice a day.`);
+    stock.push(`None of the ${plural(o.storeCount, `${o.adjective} store`)} we track that list it has it in stock right now; the table shows each one's last price, and the stores are read about once a day.`);
   }
   if (o.elsewhere > 0) stock.push(`SportsCardCompare also compares it in ${plural(o.elsewhere, "other region")}, each in its own currency.`);
   stock.push("Prices exclude shipping, so check the store’s delivery cost before you buy.");

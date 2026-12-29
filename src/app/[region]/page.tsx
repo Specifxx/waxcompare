@@ -1,5 +1,4 @@
 import Link from "@/components/Link";
-import { SiteReviews } from "@/components/site-reviews/SiteReviews";
 import { inSeason } from "@/lib/black-friday";
 import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
 import { ComingSoon } from "@/components/ComingSoon";
@@ -8,17 +7,13 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
 import { RecentlyViewed } from "@/components/Recent";
-import { firstHotSet, hotSetHighlight, NoPreFooter } from "@/components/Ebay";
-import { EbayStrip } from "@/components/EbayStrip";
+import { NoPreFooter } from "@/components/Ebay";
 import { Icon, type IconName } from "@/components/Icon";
-import { ProductGrid } from "@/components/ProductGrid";
-import { ProductRail } from "@/components/ProductRail";
 import { SearchBox } from "@/components/SearchBox";
 import { Flag } from "@/components/Flag";
 import { RegionChips } from "@/components/RegionChips";
 import { Empty, Section } from "@/components/Section";
 import { homeRails, regionOverview, type ProductCardData } from "@/lib/data";
-import { InlineAds } from "@/components/InlineAds";
 import { featured as featuredByPrice, featureWorthy, priciestFirst } from "@/lib/feature-floor";
 import { dealsCopy, dealsInMarket, nearestRegion, stockLabel } from "@/lib/deals";
 import { cardOpen } from "@/lib/compact";
@@ -36,11 +31,11 @@ import { fitDescription, seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
 import { SET_BY_CODE, SETS, type MtgSet } from "@/lib/sets";
 import { stockHeadline } from "@/lib/stock";
-import { olderInStockData } from "@/lib/stock-data";
-import { StockRow } from "@/components/StockRow";
 import { storesInMarket } from "@/lib/stores";
 import { emptyHomeReport, loadHomeReport } from "@/lib/home-report";
 import { MarketReport } from "@/components/home/MarketReport";
+import { HomeBoards, type Board } from "@/components/home/HomeBoards";
+import { hotBoxes } from "@/lib/hot-boxes";
 import { HeroCards, heroFromPicks, type HeroCard } from "@/components/home/HeroCards";
 import { regionPicks, type Pick } from "@/lib/picks";
 import { SetIndex } from "@/components/SetIndex";
@@ -73,17 +68,17 @@ export async function generateMetadata({ params }: { params: { region: string } 
   };
 }
 
-const QUICK_TYPES = ["hobby-boxes", "jumbo-boxes", "mega-boxes", "blaster-boxes", "hanger-boxes", "hobby-cases", "packs", "factory-sets"];
+const QUICK_TYPES = ["hobby-boxes", "jumbo-boxes", "mega-boxes", "blaster-boxes", "hanger-boxes", "hobby-cases", "factory-sets"];
 
 export default async function RegionHome({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
-  const [{ boxes, etbs, preorders, latestSets: bySet }, overview, allDeals, report, older, featured, setCounts, listedTypes, picks] = await Promise.all([
+  const [{ preorders, latestSets: bySet, etbs }, hot, overview, allDeals, report, featured, setCounts, listedTypes, picks] = await Promise.all([
     homeRails(r.market),
+    hotBoxes(r.market, 12),
     getOverview(r.market),
     dealsInMarket(r.market, { take: 24 }),
     // The written market report, moved here from the landing page (2026-10-25): this region's figures, after the rails.
     loadHomeReport(r.region).catch(() => emptyHomeReport(r.region)),
-    olderInStockData(r.market).catch(() => []),
     loadFeatured(r.region).catch(() => null),
     setCountsGrouped(r.market),
     typeLabelsInMarket(r.market),
@@ -92,7 +87,7 @@ export default async function RegionHome({ params }: { params: { region: string 
   // The deals rail and the pre-order grid feature the dearer products (lib/feature-floor.ts, owner 2026-11-12): deals by the biggest saving
   // in money; the pre-order grid keeps every pre-order only when none clears the floor.
   // Then each list most likely to earn first (owner, 2026-11-18; lib/home-rank.ts): the saving and the price stay the tie-breaks.
-  const deals = rankCards(priciestFirst(allDeals.filter((p) => featureWorthy(p.lowestPriceCents, r.market)), r.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 8);
+  const deals = rankCards(priciestFirst(allDeals.filter((p) => featureWorthy(p.lowestPriceCents, r.market)), r.market, (p) => (p.medianOpenCents ?? 0) - (p.lowestPriceCents ?? 0))).slice(0, 10);
   const preorderShelf = (() => {
     const top = featuredByPrice(preorders, r.market, (p) => p.lowestPriceCents, 8);
     return rankCards(top.length ? top : preorders, { preorder: true });
@@ -102,13 +97,21 @@ export default async function RegionHome({ params }: { params: { region: string 
   const storeCount = storesInMarket(r.market).length;
   // The newest released set leads, the set on pre-order second (release.ts featureOrder): a pre-order is never the top card.
   const latestSets = featureOrder(SETS.filter((s) => bySet.has(s.code)).slice(0, 4).map((s) => s.code)).map((c) => SET_BY_CODE.get(c)!);
-  // The first hot set that is out, in featuring order (lib/popular.ts hotSetsByFeature: the newest release first), gets the sealed strip's highlighted
-  // eBay button, "Shop 30th Celebration on eBay": inside that strip's own top line, so the page keeps its two units.
-  const hotHighlight = hotSetHighlight(firstHotSet());
   // The hero's two trading cards: the region's most-stocked new boxes (lib/picks.ts, the landing page's own picks), photo first.
   const heroCards: HeroCard[] = heroFromPicks(picks);
   const other = REGIONS[nearestRegion(r.region)];
-  const preorderLink = { href: `/${r.region}/releases`, label: "Pre-orders" };
+  const boards: Board[] = [
+    { key: "hot", label: "Hottest boxes", items: hot, href: `/${r.region}/sealed`, all: "Compare every box" },
+    { key: "deals", label: dealsCopy.rail, items: deals, href: `/${r.region}/deals`, all: "All deals" },
+    {
+      key: "pre",
+      label: "Pre-orders",
+      items: preorderShelf,
+      href: preorderGuide ? `/${r.region}/preorders/${preorderGuide.set.slug}` : `/${r.region}/releases`,
+      all: preorderGuide ? `Compare ${preorderGuide.set.name} pre-orders` : "Release calendar",
+    },
+    { key: "blasters", label: "Blaster boxes", items: etbs, href: `/${r.region}/type/blaster-boxes`, all: "All blaster boxes" },
+  ];
 
   return (
     <div>
@@ -145,7 +148,7 @@ export default async function RegionHome({ params }: { params: { region: string 
               <Link href={`/${r.region}/price-moves`} prefetch={false} className="chip min-h-10">
                 Price moves
               </Link>
-              {QUICK_TYPES.map((slug) => {
+              {QUICK_TYPES.filter((slug) => listedTypes.has(PRODUCT_TYPES.find((x) => x.slug === slug)!.label)).map((slug) => {
                 const t = PRODUCT_TYPES.find((x) => x.slug === slug)!;
                 return (
                   <Link key={slug} href={`/${r.region}/type/${slug}`} prefetch={false} className="chip min-h-10">
@@ -166,7 +169,7 @@ export default async function RegionHome({ params }: { params: { region: string 
                 <b className="tabular">{overview.products.toLocaleString("en")}</b> products
               </span>
               {/* A live <time>: the page is cached for a day, so a fixed "3 hours ago" would freeze. */}
-              <span className="wx-stat">checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "twice a day"}</span>
+              <span className="wx-stat">checked {overview.lastChecked ? <Ago iso={overview.lastChecked.toISOString()} initial={timeAgo(overview.lastChecked)} /> : "once a day"}</span>
             </p>
           </div>
           {heroCards.length > 0 && (
@@ -180,7 +183,6 @@ export default async function RegionHome({ params }: { params: { region: string 
         </div>
       </section>
 
-      {/* The page carries two strips of its own (sealed, chase cards): no third one above the footer. */}
       <NoPreFooter />
       <div className="page">
         {/* The next set, when there is one (lib/coming-soon.ts): its headline pre-orders here and its hub; gone on release day. */}
@@ -214,16 +216,14 @@ export default async function RegionHome({ params }: { params: { region: string 
             </Link>
           ))}
         </div>
-        {deals.length > 0 && (
-          <Section title={dealsCopy.rail} kicker={dealsCopy.railKicker} href={`/${r.region}/deals`} linkLabel="All deals">
-            <ProductRail products={deals} region={r.region} eager={4} label={dealsCopy.rail} />
-          </Section>
-        )}
-
-        {/* The page's first eBay unit, under the deals rail: sealed listings as an image strip (imported from eBay once a day, fetched in the
-            browser once it is near the viewport), with the owner's hot set as its highlighted button; with none to list, the compact CTA row.
-            The chase-card strip follows the booster-box rail, far enough down that the two never share a phone screen. */}
-        <EbayStrip region={r.region} context="sealed" placement="listings-home-sealed" className="mt-14" search={{ kind: "sealed", query: "" }} highlight={hotHighlight} />
+        {/* The one list of products, as a comparison (components/home/HomeBoards.tsx); the eBay row is the shelf under the header. */}
+        <HomeBoards boards={boards} r={r} />
+        <p className="mt-4 text-sm text-muted">
+          How do hobby box prices in {r.inName} compare with other countries?{" "}
+          <Link href={COUNTRY_GUIDE.path} prefetch={false} className="font-semibold text-brand hover:underline">
+            Box prices by country →
+          </Link>
+        </p>
 
         {latestSets.length > 0 && (
           <Section title="Latest releases" kicker="New & upcoming" href={`/${r.region}/sets`} linkLabel="All releases">
@@ -232,64 +232,6 @@ export default async function RegionHome({ params }: { params: { region: string 
                 <SetCard key={s.code} r={r} s={s} items={bySet.get(s.code) ?? []} />
               ))}
             </div>
-          </Section>
-        )}
-
-        {preorders.length > 0 && (
-          <Section
-            title="Open for pre-order"
-            kicker="Upcoming releases"
-            href={preorderGuide ? `/${r.region}/preorders/${preorderGuide.set.slug}` : `/${r.region}/releases`}
-            linkLabel={preorderGuide ? `Compare ${preorderGuide.set.name} pre-orders` : "Release calendar"}
-          >
-            <ProductGrid products={preorderShelf} region={r.region} />
-          </Section>
-        )}
-
-        <Section title="Hobby boxes in stock" kicker="Newest releases first" href={`/${r.region}/type/hobby-boxes`}>
-          {boxes.length ? (
-            <ProductGrid products={boxes} region={r.region} />
-          ) : (
-            <Empty actions={[preorderLink, { href: `/${r.region}/type/hobby-boxes`, label: "All hobby boxes" }, { href: `/${other.region}/type/hobby-boxes`, label: `Hobby boxes in ${other.inName}` }]}>
-              No hobby boxes in stock right now.
-            </Empty>
-          )}
-          <p className="mt-4 text-sm text-muted">
-            How do hobby box prices in {r.inName} compare with other countries?{" "}
-            <Link href={COUNTRY_GUIDE.path} prefetch={false} className="font-semibold text-brand hover:underline">
-              Box prices by country →
-            </Link>
-          </p>
-        </Section>
-
-        {/* The second unit, after the hobby-box rail (a viewport and more below the sealed strip). */}
-        <EbayStrip region={r.region} context="sealed" placement="listings-home" className="mt-14" search={{ kind: "sealed", query: "blaster box" }} />
-
-        <Section title="Blaster boxes in stock" kicker="Newest releases first" href={`/${r.region}/type/blaster-boxes`}>
-          {etbs.length ? (
-            <ProductGrid products={etbs} region={r.region} />
-          ) : (
-            <Empty actions={[preorderLink, { href: `/${r.region}/type/blaster-boxes`, label: "All blaster boxes" }, { href: `/${other.region}/type/blaster-boxes`, label: `Blaster boxes in ${other.inName}` }]}>
-              No blaster boxes in stock right now.
-            </Empty>
-          )}
-        </Section>
-
-        {/* The one in-page ad block (components/InlineAds.tsx), between the sections: eBay and Amazon, browser only. */}
-        <InlineAds region={r.region} className="mt-14" />
-
-        {older.length > 0 && (
-          <Section title="Older releases still in stock" kicker="Released 18+ months ago" href={`/${r.region}/out-of-print`} linkLabel="All older releases in stock">
-            <p className="-mt-2 mb-4 max-w-2xl text-sm text-muted">
-              Hobby and retail boxes from older releases that {r.adjective} card shops still have on the shelf. Today&rsquo;s stock and price only; older product&rsquo;s prices can move.
-            </p>
-            <ol className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))]">
-              {older.slice(0, 4).map((g) => (
-                <li key={g.set.code}>
-                  <StockRow p={g.items[0]} r={r} />
-                </li>
-              ))}
-            </ol>
           </Section>
         )}
 
@@ -306,8 +248,6 @@ export default async function RegionHome({ params }: { params: { region: string 
           </ul>
         </Section>
         <HowItWorks r={r} stores={storeCount} />
-        {/* The site's own star score and approved reviews (owner, 2026-11-03), loaded in the browser; nothing until there is a rating. */}
-        <SiteReviews />
         {/* The visitor's own recently viewed products, from this browser's storage: rendered at the end, so nothing above moves. */}
         <RecentlyViewed region={r.region} />
 
@@ -404,7 +344,7 @@ function HowItWorks({ r, stores }: { r: RegionInfo; stores: number }) {
       t: "We read the stores",
       d: (
         <>
-          Twice a day, the sealed sports card listings of{" "}
+          Once a day, the sealed sports card listings of{" "}
           <Link href={`/${r.region}/stores`} prefetch={false} className="font-medium text-brand-strong underline-offset-2 hover:underline">
             {plural(stores, `${r.adjective} card shop`)}
           </Link>

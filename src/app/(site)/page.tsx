@@ -14,8 +14,6 @@ import { SITE_NAME, SITE_URL, sectionHref } from "@/lib/site";
 import { STORES } from "@/lib/stores";
 import { SoftHeroCards } from "@/components/home/SoftHeroCards";
 import { ChristmasGifts } from "@/components/home/ChristmasGifts";
-import { LandingAds } from "@/components/home/LandingAds";
-import { landingTcgTiles } from "@/lib/landing-ads";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js CDN_PAGES, "/"), like the region pages, never ISR and never
 // prerendered at build (a build reads no data: tests/vercel-ignore-build.test.ts). The region block's default (US) picks come from the
@@ -57,10 +55,9 @@ export default async function Landing() {
   const today = new Date().toISOString().slice(0, 10);
   // The next set's block, every region's (seven small lists): the server HTML has the default region's, the browser the visitor's.
   // The banner's TCGplayer half (the newest sets' sealed products, from the public data files); its eBay half is fetched in the browser.
-  const [initialPicks, featured, tcgTiles] = await Promise.all([
+  const [initialPicks, featured] = await Promise.all([
     regionPicks(X_DEFAULT_REGION).catch(() => []),
     loadFeaturedAll(today).catch(() => ({})),
-    landingTcgTiles().catch(() => []),
   ]);
   const hasFeatured = Object.keys(featured).length > 0;
   return (
@@ -78,7 +75,7 @@ export default async function Landing() {
               Sealed sports card prices, <span className="wx-h1-accent">cheapest first.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-              Hobby, jumbo, mega and blaster boxes from {STORES.length} card shops in {REGION_LIST.length} regions, read about twice a day. Free, no sign-up.
+              Hobby, jumbo, mega and blaster boxes from {STORES.length} card shops in {REGION_LIST.length} regions, read about once a day. Free, no sign-up.
             </p>
             {/* The region row, with flags (owner, 2026-11-02): picks in place, like the header's switcher. */}
             <RegionChips className="mt-6" />
@@ -109,7 +106,7 @@ export default async function Landing() {
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <span className="wx-stat"><b className="tabular">{STORES.length}</b> card shops</span>
               <span className="wx-stat"><b className="tabular">{REGION_LIST.length}</b> regions</span>
-              <span className="wx-stat">Checked twice a day</span>
+              <span className="wx-stat">Checked once a day</span>
               {/* The creators page's one way in from the homepage (owner, 2026-11-03: "just have it as a button on the hero"). */}
               <Link href="/creators" className="wx-stat hover:border-ink/40">
                 <span aria-hidden="true" className="text-[#c13584]">✦</span> Creators
@@ -148,11 +145,6 @@ export default async function Landing() {
 
       <div className="mb-10 mt-10">
         <HomeRegionGrid initial={initialPicks} />
-      </div>
-      {/* The eBay banner, below the products (owner, 2026-11-19: ads that can hurt indexing out, the rest placed lower; it sat straight
-          under the hero from 2026-11-03). Real listings and products, labelled Ad; nothing moves when the eBay half arrives. */}
-      <div className="page mb-10 max-w-5xl">
-        <LandingAds tcg={tcgTiles} />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbJsonLd([{ href: "/", label: SITE_NAME }])) }} />
       {/* The side rails from 1280px, browser-only, in the visitor's region (components/SideAds.tsx; owner 2026-11-06: "the home page must have this as well"). */}

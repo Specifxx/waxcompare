@@ -56,7 +56,7 @@ export function productFaq(o: FaqInput): FaqItem[] {
     } else {
       a = listed ? `Not at our latest check: all ${store(listed)} that list it are sold out. The price table keeps each store's last price.` : `No store we track has it right now.`;
     }
-    out.push({ q: `Is ${o.heading} ${o.preorder ? "available to pre-order" : "in stock"} in ${o.inName}?`, a: `${a} Stores are read about twice a day.` });
+    out.push({ q: `Is ${o.heading} ${o.preorder ? "available to pre-order" : "in stock"} in ${o.inName}?`, a: `${a} Stores are read about once a day.` });
   }
 
   // Per pack.

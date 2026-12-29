@@ -13,7 +13,7 @@ name: IndexNow submit (Bing/Yandex) — SportsCardCompare
 # uses only Node built-ins and src/lib/indexnow.ts.
 on:
   schedule:
-    - cron: "37 22 * * 1" # Mondays only: idle since 2026-11-19
+    - cron: "37 22 * * *" # daily, after the 20:47 UTC import (the trial, 2026-12-29)
   workflow_dispatch:
 
 concurrency:

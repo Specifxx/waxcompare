@@ -8,7 +8,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/Link";
 import type { PriceFloor } from "@/lib/ebay-offer-row";
 import type { Region } from "@/lib/regions";
+import { ebayRetailer, ebaySearchUrl, REL_SPONSORED } from "@/lib/affiliate";
 import { OfferRowsWithEbay } from "./EbayStrip";
+import { OutboundLink } from "./OutboundLink";
+import { QuickHistory, type QuickDay } from "./QuickHistory";
 import type { StoreRowData } from "./OfferRows";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
@@ -31,6 +34,9 @@ interface Data {
   amazon: StoreRowData | null;
   ebay: { slug: string; query: string; floor: PriceFloor | null; packs: number | null };
   preorder: boolean;
+  cheapest: { price: string; store: string } | null;
+  market: string;
+  history: QuickDay[];
   name: string;
   sub: string;
   img: string | null;
@@ -159,42 +165,73 @@ export function QuickView() {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={name}>
       <button type="button" aria-label="Close" tabIndex={-1} className="qv-backdrop absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={close} />
-      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl">
-        <div className="flex items-start gap-4 border-b border-line p-4 sm:p-5">
-          <div className="plate relative h-28 w-28 shrink-0 sm:h-32 sm:w-32">
-            {img ? (
-              <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-1.5 mix-blend-multiply" />
-            ) : (
-              <div className="flex h-full items-center justify-center p-2 text-center text-[11px] font-semibold text-[#5c606c]">{sub}</div>
-            )}
-          </div>
-          <div className="min-w-0 flex-1">
-            {sub && <p className="text-xs font-semibold text-muted">{sub}</p>}
-            <h2 className="mt-0.5 font-display text-xl font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-48 rounded" />}</h2>
-            {data && data !== "loading" && data.stores > 0 && (
-              <p className="mt-1 text-xs text-faint">
-                In stock at {data.inStock} of {data.stores} {data.stores === 1 ? "store" : "stores"}
-              </p>
-            )}
-            {got && <ShareButton title={name} path={head.href} kind="product" text={got.share} className="mt-2" />}
-          </div>
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="-mr-1 -mt-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted hover:bg-raised hover:text-ink">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          <h3 className="mb-3 text-base font-semibold">Every store&rsquo;s price</h3>
-          {data === "loading" ? (
-            <Skeleton />
-          ) : data ? (
-            <div className="card overflow-hidden">
-              <OfferRowsWithEbay rows={data.rows} tcg={data.tcg} amazon={data.amazon} region={head.region} slug={data.ebay.slug} query={data.ebay.query} floor={data.ebay.floor} packs={data.ebay.packs} allowBest={!data.preorder} preorder={data.preorder} />
+      <div className="qv-panel relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-line bg-surface shadow-2xl sm:rounded-2xl">
+        <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-surface text-muted hover:bg-raised hover:text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        {/* The order (owner, 2026-12-28): photo, name and cheapest price on the left; on the right eBay, the price history, the price rows, share. */}
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-start sm:gap-6 sm:p-6">
+          <div className="qv-top flex gap-4 pr-10 sm:sticky sm:top-0 sm:block sm:pr-0">
+            <div className="plate relative h-28 w-28 shrink-0 sm:h-52 sm:w-52">
+              {img ? (
+                <img src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-1.5 mix-blend-multiply" />
+              ) : (
+                <div className="flex h-full items-center justify-center p-2 text-center text-[11px] font-semibold text-[#5c606c]">{sub}</div>
+              )}
             </div>
-          ) : (
-            <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
-          )}
+            <div className="min-w-0 flex-1 sm:mt-4">
+              {sub && <p className="text-xs font-semibold text-muted">{sub}</p>}
+              <h2 className="mt-0.5 font-display text-xl font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-40 rounded" />}</h2>
+              {got?.cheapest && (
+                <p className="mt-2">
+                  <span className="tabular block font-display text-3xl font-bold leading-none">{got.cheapest.price}</span>
+                  <span className="mt-1 block text-sm text-muted">at {got.cheapest.store}</span>
+                </p>
+              )}
+              {got && got.stores > 0 && (
+                <p className="mt-2 text-xs text-muted">
+                  In stock at {got.inStock} of {got.stores} {got.stores === 1 ? "store" : "stores"}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="mt-4 min-w-0 space-y-4 sm:mt-0 sm:pr-10">
+            {name && (
+              <OutboundLink
+                href={ebaySearchUrl(got?.ebay.query || name, head.region, "quickview-ebay")}
+                rel={REL_SPONSORED}
+                retailer={ebayRetailer(head.region)}
+                placement="quickview-ebay"
+                className="qv-ebay flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line bg-raised px-4 py-2.5 transition-colors hover:border-ink/40"
+              >
+                <span className="min-w-0">
+                  <span className="flex items-center gap-2 text-sm font-semibold">
+                    Live listings on eBay <span className="ad-pill">Ad</span>
+                  </span>
+                  <span className="block truncate text-xs text-muted">Sellers&rsquo; prices for this box, Buy It Now</span>
+                </span>
+                <span className="shrink-0 text-sm font-semibold">
+                  See them <span aria-hidden>↗</span>
+                </span>
+              </OutboundLink>
+            )}
+            {got && <QuickHistory values={got.history} market={got.market} />}
+            <div className="qv-rows">
+              <h3 className="mb-2 text-base font-semibold">Every store&rsquo;s price</h3>
+              {data === "loading" ? (
+                <Skeleton />
+              ) : data ? (
+                <div className="card overflow-hidden">
+                  <OfferRowsWithEbay rows={data.rows} tcg={data.tcg} amazon={data.amazon} region={head.region} slug={data.ebay.slug} query={data.ebay.query} floor={data.ebay.floor} packs={data.ebay.packs} allowBest={!data.preorder} preorder={data.preorder} />
+                </div>
+              ) : (
+                <p className="rounded-xl border border-line p-4 text-sm text-muted">Prices did not load. The full page has every store&rsquo;s price.</p>
+              )}
+            </div>
+            {got && <ShareButton title={name} path={head.href} kind="product" text={got.share} />}
+          </div>
         </div>
         <div className="border-t border-line p-4 sm:px-5">
           <Link href={head.href} prefetch={false} onClick={hide} data-see-full-page="" className="btn-primary flex min-h-12 w-full justify-center px-5 py-3 text-base font-bold">

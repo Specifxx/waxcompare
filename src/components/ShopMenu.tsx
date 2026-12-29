@@ -18,7 +18,7 @@ export function shopMenuColumns(region: Region, today: string = new Date().toISO
   const type = (slug: string, label: string): MenuLink => ({ href: `/${region}/type/${slug}`, label });
   const sets = menuSets(7, today, listed)
     .map((c) => SET_BY_CODE.get(c)!)
-    .map((set) => ({ href: `/${region}/sets/${set.slug}`, label: set.releaseDate > today ? `${set.name} (pre-order)` : set.name }));
+    .map((set) => ({ href: `/${region}/sets/${set.slug}`, label: set.dateKnown && set.releaseDate > today ? `${set.name} (pre-order)` : set.name }));
   return [
     {
       title: "By product",
@@ -29,7 +29,6 @@ export function shopMenuColumns(region: Region, today: string = new Date().toISO
         s("blasterBoxes", "Blaster boxes"),
         type("hanger-boxes", "Hanger boxes"),
         s("hobbyCases", "Hobby cases"),
-        type("packs", "Packs"),
       ],
     },
     { title: "By release", links: [...sets, s("sets", "Every release →")] },

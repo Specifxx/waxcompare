@@ -524,7 +524,7 @@ export function BrowseGrid({ rows, total, region, base, page = 1, strip }: { row
             {grid}
           </div>
         ) : !any ? (
-          <div className="card px-6 py-12 text-center text-muted">No products are listed here yet. Stores are read about twice a day.</div>
+          <div className="card px-6 py-12 text-center text-muted">No products are listed here yet. Stores are read about once a day.</div>
         ) : (
           <div className="card px-6 py-12 text-center text-muted">
             <NoPreFooter />
