@@ -5,7 +5,7 @@
 // data/amazon/asins-<region>.json (ASINs may be stored; prices never are) and ride the publish commit; a miss is retried
 // after 30 days. Without credentials it does nothing; a store whose account has no API access yet (403) ends that region
 // quietly and the next still runs. data/amazon/status-<region>.json says what the last run did.
-//   npx tsx scripts/amazon-asins.ts            AMAZON_SEARCH_BUDGET=0 (owner, 2026-11-19: the network's Amazon API allowance is shared, mostly ScentCompare's) a region by default
+//   npx tsx scripts/amazon-asins.ts            SEARCH_BUDGET calls (AMAZON_SEARCH_BUDGET can only lower it) a region by default
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { amazonFor } from "../src/lib/amazon";
@@ -18,6 +18,8 @@ import { regionProducts, type PubProduct } from "./amazon-shared";
 
 const DIR = path.join(process.cwd(), "data", "amazon");
 const RECHECK_MISS_DAYS = 30;
+/** searchItems calls a run (owner, 2026-12-29: each site's share of the network's Amazon calls is its share of buy clicks). */
+const SEARCH_BUDGET = { us: 3, other: 1 };
 export const API_REGIONS: Region[] = ["au", "us", "uk", "ca", "eu"];
 
 /** Whether an Amazon title is this product and no other: the classifier files it under the product's own groupKey. */
@@ -40,7 +42,8 @@ async function region(r: Region) {
     status({ state: "off" });
     return console.log(`Amazon ASINs ${r}: no AMAZON_CREATORS_* credentials yet, skipped.`);
   }
-  const budget = Math.min(0, Number(process.env.AMAZON_SEARCH_BUDGET || 0));
+  const cap = r === "us" ? SEARCH_BUDGET.us : SEARCH_BUDGET.other;
+  const budget = Math.min(cap, Number(process.env.AMAZON_SEARCH_BUDGET || cap));
   const today = new Date().toISOString().slice(0, 10);
   const known: AsinFile = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : {};
   const products = regionProducts(r);

@@ -2142,3 +2142,11 @@ asked for, and no visits once the Reddit posts stopped. What changed:
 
 Read four weeks after the relaunch day: keep it only if it earned its hosting (about A$4) and at least 30% of buy clicks went to eBay
 and Amazon. Otherwise pause it again.
+
+## 2026-12-29 · Amazon's API is shared out by buy clicks (owner)
+
+Bill: "We should give the API based on the ratio of buy clicks a site gets." Every site shares one Amazon allowance per country, and
+since about 8 December Amazon sizes it by what the API's links sell. The 28 days to 28 December set each site's share of about 3,300
+US calls and 1,000 calls in each other country (searches in one import plus price calls in one build). Here: US 3 searches and 7 price calls, 1 and 2 elsewhere (was 0). The product pages can show Amazon's own price again.
+The numbers are ceilings: an environment variable can only lower them, and prices, matching and links work as before. This replaces the
+splits of 2026-11-19 and later. To change it, take fresh buy-click totals for all sites and change every site together.
