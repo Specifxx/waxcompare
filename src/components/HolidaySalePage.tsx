@@ -108,7 +108,7 @@ export async function HolidaySalePage({ event, params }: { event: SaleEvent } & 
         <p className="mt-3 leading-7 text-muted">
           {when} Stores set their own prices, so this page doesn’t guess at sales: it ranks the sealed sports card products whose cheapest in-stock price sits furthest under the median of the{" "}
           {r.adjective} stores that have them, from the prices we checked{" "}
-          {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}. Every listing is read about twice a day through the season. Under the deals, the{" "}
+          {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "once a day"}. Every listing is read about once a day through the season. Under the deals, the{" "}
           <a href="#price-watch" className="font-semibold text-brand hover:underline">price watch</a>: the dearest sealed in stock, the week&rsquo;s moves, older sets still in stock and graded chase cards, each with eBay listings.
         </p>
         {deals.length > 0 && (

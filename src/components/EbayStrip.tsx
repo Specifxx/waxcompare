@@ -18,6 +18,7 @@ import {
   type Accepted,
   type AcceptedItem,
   type FeedKind,
+  marketplaceOf,
 } from "@/lib/ebay-context";
 import { FEED_FIRST_INDEX } from "@/lib/ebay-ads";
 import { listingCents, pickListing, type PriceFloor } from "@/lib/ebay-offer-row";
@@ -721,6 +722,7 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
 import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY, moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
 import { PIN_OUTLINE, ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
 import { bestHint } from "@/lib/best-tag";
+import { estimateBelowLowest, estimateTitle, type Estimate } from "@/lib/estimate";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
 import { CartAddButton } from "./cart/CartAddButton";
@@ -786,7 +788,9 @@ export function OfferRowsWithEbay({
   });
   // The hint beside a plain store's "Best price" chip names the paid rows this list has: eBay's is always here. Sports cards have no TCGplayer.
   const hint = bestHint({ ebay: true, tcgplayer: false });
-  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
+  // With no listing the row carries our labelled estimate (lib/estimate.ts), only where the stores and the eBay site share a currency.
+  const est = marketplaceOf(region).currency === REGIONS[region].currency ? estimateBelowLowest(given) : null;
+  const ebayRow = <EbayOfferRow key={EBAY_ROW_KEY} est={est} region={region} placement={placement} query={query} item={item} cents={cents} age={age} stale={ebayStale} best={top === "ebay"} />;
   type Slot = { key: string; open: boolean; node: ReactNode };
   // Owner, 2026-11-17 (final): eBay first, then TCGplayer, then Amazon (priced, or the unpriced "Check on Amazon" row), all above the
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
@@ -845,7 +849,7 @@ const EBAY_BUTTON = "btn-ad";
  * it is not new); the stock-pill cell, the listing's shipping (or "Marketplace" before there is a listing); the price cell, the listing's
  * price; the host line, how old the listing is and its title.
  */
-function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false }: { region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
+function EbayOfferRow({ region, placement, query, item, cents, age, best, stale = false, est = null }: { est?: Estimate | null; region: Region; placement: Placement; query: string; item: AcceptedItem | null; cents: number | null; age: string; best: boolean; stale?: boolean }) {
   const r = REGIONS[region];
   const ship = item ? shipFor(region, item.ship) : null;
   const cond = item ? conditionLabel(item.condition) : "";
@@ -891,6 +895,11 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
             <span className="tabular font-display text-xl font-bold leading-6">{cents != null ? money(cents, r.market) : formatPrice(item.price)}</span>
             {ship && <span className={`tabular truncate text-xs leading-4 sm:block ${ship.free ? "font-semibold text-ink" : "text-muted"}`}>{ship.text}</span>}
           </>
+        ) : est ? (
+          <span className="block" title={estimateTitle(est)} data-estimate="">
+            <span className="tabular block font-display text-xl font-bold leading-6 text-muted">≈ {money(est.cents, r.market)}</span>
+            <span className="block truncate text-xs leading-4 text-muted">Estimate</span>
+          </span>
         ) : (
           <span className="block truncate text-sm leading-6 text-muted sm:text-xs">eBay sellers&rsquo; prices</span>
         )}

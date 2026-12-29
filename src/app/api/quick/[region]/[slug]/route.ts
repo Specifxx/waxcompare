@@ -10,6 +10,7 @@ import { offerStock } from "@/lib/sealed-offers";
 import { amazonLiveFor } from "@/lib/amazon-live";
 import { priceGap, shareText } from "@/lib/share-link";
 import { money } from "@/lib/format";
+import { dailySeries, daysOfHistory, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
 import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 
 // GET /api/quick/<region>/<slug>: a product card's quick view (components/QuickView.tsx), the product page's price table as data: the same
@@ -43,9 +44,15 @@ export async function GET(_req: Request, { params }: { params: { region: string;
   const amazonLink = found ? { asin: found.asin, url: found.url } : null;
   const { rows, tcg, amazon, storeOffers } = offerRowsData({ offers: p.offers, region, packs, placement: "quickview-table", pinned: { productName: p.name, tcgplayer, amazon: amazonLink } });
   const stores = storeOffers.filter((o) => !o.marketplace);
+  const cheapest = stores.find((o) => offerStock(o) === "open");
+  const history = readPriceHistory();
   return Response.json(
     {
       slug: p.slug,
+      // The cheapest store in stock, beside the photo, and the daily prices of the last 90 days (owner, 2026-12-28: the order of the quick view).
+      cheapest: cheapest ? { price: money(cheapest.priceCents, r.market), store: cheapest.storeName } : null,
+      market: r.market,
+      history: history && daysOfHistory(history, r.market, p.slug) >= MIN_DAYS ? dailySeries(history, r.market, p.slug, 90).map(({ day, cents }) => ({ day, cents })) : [],
       stores: stores.length,
       inStock: stores.filter((o) => offerStock(o) === "open").length,
       rows,

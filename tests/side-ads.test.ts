@@ -37,7 +37,8 @@ test("the block is placed once a page: the layout's copy skips the pages that pl
   const layout = src("app/[region]/layout.tsx");
   assert.equal(layout.match(/<LayoutInlineAds /g)?.length, 1);
   assert.doesNotMatch(layout, /PreFooterStrip|PreFooterTcgplayer/);
-  for (const f of ["app/[region]/page.tsx", "app/[region]/p/[slug]/page.tsx", "app/[region]/sets/[set]/page.tsx"]) {
+  assert.doesNotMatch(src("app/[region]/page.tsx"), /<InlineAds /, "the home page has none since the 2026-12-29 rebuild");
+  for (const f of ["app/[region]/p/[slug]/page.tsx", "app/[region]/sets/[set]/page.tsx"]) {
     const t = src(f);
     assert.equal(t.match(/<InlineAds /g)?.length, 1, `${f}: one block`);
     assert.doesNotMatch(t, /<TcgplayerStrip/);

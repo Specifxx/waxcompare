@@ -58,8 +58,8 @@ export const bfCopy = {
   h1: (r: Pick<RegionInfo, "inName">) => `Black Friday sports card deals in ${r.inName}`,
   description: (r: Pick<RegionInfo, "inName" | "adjective">, n: number, best: number | null) =>
     n
-      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about twice a day through Black Friday and Cyber Monday. Plus a price watch: the dearest sealed in stock, the week's moves, older sets and graded chase cards, each with eBay listings.`
-      : `Black Friday and Cyber Monday sealed sports card deals in ${r.inName}: products under the median store price, checked about twice a day, with a price watch of sealed, older releases and eBay listings.`,
+      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about once a day through Black Friday and Cyber Monday. Plus a price watch: the dearest sealed in stock, the week's moves, older sets and graded chase cards, each with eBay listings.`
+      : `Black Friday and Cyber Monday sealed sports card deals in ${r.inName}: products under the median store price, checked about once a day, with a price watch of sealed, older releases and eBay listings.`,
 };
 
 // /<region>/cyber-monday (2026-11-06): the same page under Cyber Monday's own URL and words, so the Monday query has a page to rank.
@@ -68,8 +68,8 @@ export const cmCopy = {
   h1: (r: Pick<RegionInfo, "inName">) => `Cyber Monday sports card deals in ${r.inName}`,
   description: (r: Pick<RegionInfo, "inName" | "adjective">, n: number, best: number | null) =>
     n
-      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about twice a day through Cyber Monday. Plus a price watch: the dearest sealed in stock, the week's moves, older sets and graded chase cards, each with eBay listings.`
-      : `Cyber Monday sealed sports card deals in ${r.inName}: products under the median store price, checked about twice a day, with a price watch of sealed, older releases and eBay listings.`,
+      ? `${n} sealed sports card products under the median ${r.adjective} store price today, up to ${best}% under, checked about once a day through Cyber Monday. Plus a price watch: the dearest sealed in stock, the week's moves, older sets and graded chase cards, each with eBay listings.`
+      : `Cyber Monday sealed sports card deals in ${r.inName}: products under the median store price, checked about once a day, with a price watch of sealed, older releases and eBay listings.`,
 };
 
 export type SaleEvent = "black-friday" | "cyber-monday";

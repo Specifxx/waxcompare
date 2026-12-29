@@ -20,7 +20,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How often are prices and stock checked?",
-    a: "About twice a day. Every listing says when it was last read, and a store that hasn’t answered for three days is marked as not checked recently, never guessed.",
+    a: "About once a day. Every listing says when it was last read, and a store that hasn’t answered for three days is marked as not checked recently, never guessed.",
   },
   {
     q: "Does SportsCardCompare sell cards?",
@@ -77,7 +77,7 @@ export default function About() {
 
         <h2>Where the prices come from</h2>
         <p>
-          About twice a day we read each store&rsquo;s public product listings (the same catalogue feed their own website uses), in the
+          About once a day we read each store&rsquo;s public product listings (the same catalogue feed their own website uses), in the
           store&rsquo;s own currency. Every price you see is that store&rsquo;s listed price, excluding shipping. We never convert currencies:
           a region only compares stores that charge in its currency.
         </p>
@@ -167,7 +167,7 @@ export default function About() {
 
         <h2 id="freshness">Freshness</h2>
         <p>
-          Every store is read about twice a day, and the site is updated from the latest read once a day: a &ldquo;from&rdquo; price, a stock
+          Every store is read about once a day, and the site is updated from the latest read once a day: a &ldquo;from&rdquo; price, a stock
           status, a store&rsquo;s listing count, the median a region&rsquo;s stores are asking. Each listing shows how long ago its store was
           read. When a store cannot be read for three days its listings are marked &ldquo;not checked recently&rdquo; and drop out of the
           &ldquo;from&rdquo; price; after two weeks they are removed. A store that lists twenty or more products and had none of them in stock
@@ -280,7 +280,7 @@ export default function About() {
           If you sell sealed sports cards online on Shopify or WooCommerce, we can list you for free. Email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your store&rsquo;s address and it goes through the same checks as every
           other store (<a href="#which-stores">above</a>). If you&rsquo;d rather not be listed, email us and we&rsquo;ll remove you within a day.
-          We read a few pages of your catalogue twice a day and respect robots.txt. Listing is free and cannot be bought; nothing changes the
+          We read a few pages of your catalogue once a day and respect robots.txt. Listing is free and cannot be bought; nothing changes the
           ranking except price and stock.
         </p>
         <p>

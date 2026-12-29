@@ -106,7 +106,7 @@ export default async function DealsPage({ params }: { params: { region: string }
         <h1 className="mt-2 page-h1">{dealsCopy.h1(r)}</h1>
         <ShareButton title={dealsCopy.title(r)} path={`/${r.region}/deals`} kind="deals" className="mt-3" />
         <p className="mt-3 leading-7 text-muted">
-          {lede.lead} {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "twice a day"}
+          {lede.lead} {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "once a day"}
           {lede.tail}
         </p>
         {deals.length > 0 && (

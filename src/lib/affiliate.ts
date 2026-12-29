@@ -94,6 +94,10 @@ export const PLACEMENTS = [
   "amazon-deals", // /[region]/deals: the same line
   "amazon-guide", // a guide: a product row's "Check price on Amazon AU" link
   "amazon-inline", // the in-page ad block: its Amazon tiles and links, tagged, no price (components/InlineAds.tsx, owner 2026-11-13); never in the phone dock
+  "takeover", // /api/takeover/<region>'s tiles before they are retagged for the two below; never on a page as it is
+  "top-ebay", // the top shelf: one eBay row under the header (components/TopShelf.tsx, owner 2026-12-28)
+  "suggest-ebay", // the "Suggested for you" panel (components/SuggestPanel.tsx, owner 2026-12-28)
+  "quickview-ebay", // the quick view: the eBay search beside the photo, above the price history and the rows (owner, 2026-12-28)
   "deals-popup-amazon", // the deals card (components/DealsPopup.tsx, owner 2026-11-28): an Amazon item with its live price and time
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];

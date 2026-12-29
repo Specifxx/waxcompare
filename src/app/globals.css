@@ -1435,3 +1435,15 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 @media (prefers-reduced-motion:reduce) {
   :is(.pc-link,.wx-tcard,.btn-primary) { transition: none !important; }
 }
+
+/* The region home's boards (components/home/HomeBoards.tsx): radio tabs, no script. */
+.hb-board { display: none; }
+.hb-in:nth-of-type(1):checked ~ .hb-board:nth-of-type(2),
+.hb-in:nth-of-type(2):checked ~ .hb-board:nth-of-type(3),
+.hb-in:nth-of-type(3):checked ~ .hb-board:nth-of-type(4),
+.hb-in:nth-of-type(4):checked ~ .hb-board:nth-of-type(5) { display: block; }
+.hb-in:nth-of-type(1):checked ~ .hb-tabs label:nth-child(1),
+.hb-in:nth-of-type(2):checked ~ .hb-tabs label:nth-child(2),
+.hb-in:nth-of-type(3):checked ~ .hb-tabs label:nth-child(3),
+.hb-in:nth-of-type(4):checked ~ .hb-tabs label:nth-child(4) { background: rgb(var(--ink)); color: rgb(var(--surface)); border-color: transparent; }
+.hb-in:focus-visible ~ .hb-tabs { outline: 2px solid rgb(var(--brand)); outline-offset: 4px; border-radius: 12px; }

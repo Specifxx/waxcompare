@@ -107,7 +107,9 @@ export function ebayRowNote(region: string): string {
   return (
     " The eBay row, first in the table, is an ad: the lowest-priced eBay listing we have for this product, or an eBay search when there is none" +
     // NZ and SG: A$/US$ listings, never compared, never the best price
-    (SHARED_SITE_NOTE[region] ? "." : "; when it is a new listing cheaper than every store, it is the best price.") +
+    (SHARED_SITE_NOTE[region]
+      ? "."
+      : "; when it is a new listing cheaper than every store, it is the best price. With no listing, the figure marked Estimate is ours, 2.5% under the cheapest store in stock: it is not eBay's price and never the best price.") +
     " Listings are imported from eBay on a schedule (how long ago is on the row) and priced before shipping, so a price or its availability may have changed: eBay's page is final." +
     " Its link is an eBay Partner Network affiliate link: we may earn a commission, at no extra cost to you." +
     (SHARED_SITE_NOTE[region] ?? "")

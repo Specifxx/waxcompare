@@ -234,7 +234,7 @@ export function MarketReport({ report }: { report: HomeReport }) {
               left are spread across fewer shelves, sometimes cheaper, sometimes dearer.
             </p>
             <p className="mt-3">
-              Stores are read about twice a day, so a product that returns to a store’s shelf shows up here at the next read, with the time we read it. For a release that
+              Stores are read about once a day, so a product that returns to a store’s shelf shows up here at the next read, with the time we read it. For a release that
               is not out yet, the{" "}
               <Link href={`/${r.region}/releases`} prefetch={false} className={A}>
                 release calendar

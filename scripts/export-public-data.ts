@@ -65,7 +65,7 @@ async function main() {
     Offer: await all((skip) => prisma.offer.findMany({ orderBy: { id: "asc" }, skip, take: BATCH })),
     ProductStat: await all((skip) => prisma.productStat.findMany({ orderBy: [{ productId: "asc" }, { market: "asc" }], skip, take: BATCH })),
     StoreStat: await all((skip) => prisma.storeStat.findMany({ orderBy: { store: "asc" }, skip, take: BATCH })),
-    EbayListing: await all((skip) => prisma.ebayListing.findMany({ orderBy: [{ feed: "asc" }, { rank: "asc" }], skip, take: BATCH })).catch((e) => {
+    EbayListing: await all((skip) => prisma.ebayListing.findMany({ where: { fetchedAt: { gte: new Date(Date.now() - 72 * 3600_000) } }, orderBy: [{ feed: "asc" }, { rank: "asc" }], skip, take: BATCH })).catch((e) => {
       console.warn(`[export] EbayListing unreadable (${(e as Error).message.slice(0, 120)}); exported empty.`);
       return [];
     }),
