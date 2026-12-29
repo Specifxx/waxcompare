@@ -111,10 +111,10 @@ test("the sealed import's data commit carries the marker; the eBay import's does
   assert.match(pub, /\[ "\$\{2:-\}" = "release" \] && MARK=" \[deploy\]"/);
   assert.match(pub, /git commit -q -m "SportsCardCompare data: [^"]*\$MARK"/);
   const wf = (f: string) => readFileSync(join(ROOT, ".github/workflows", f), "utf8");
-  // Idle (owner, 2026-11-19): the weekly scheduled run never releases; only a manual run (the owner's) and the schema sync do.
+  // Daily for the trial (owner, 2026-12-29): every sealed import's commit is the day's one release.
   const sealed = wf("sealed-import.yml");
-  assert.match(sealed, /RELEASE: \$\{\{ github\.event_name != 'schedule' && 'release' \|\| '' \}\}/);
-  assert.match(sealed, /publish-public-data\.sh "[^"]*" \$RELEASE/);
+  assert.match(sealed, /cron: "47 20 \* \* \*"/);
+  assert.match(sealed, /publish-public-data\.sh "[^"]*" release/);
   assert.doesNotMatch(wf("ebay-import.yml"), /publish-public-data\.sh "[^"]*" release/);
 });
 

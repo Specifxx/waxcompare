@@ -4,7 +4,7 @@ import { PriceHistoryChart } from "@/components/PriceHistoryChart";
 import { PreorderBanner } from "@/components/PreorderBanner";
 import { dailySeries, daysOfHistory, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
 import { preorderPath } from "@/lib/preorder-guides";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { culledTarget } from "@/lib/culled";
 import { cache } from "react";
 import type { Metadata } from "next";
@@ -12,7 +12,7 @@ import { Ago } from "@/components/Ago";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Icon } from "@/components/Icon";
 import { hotProductHighlight, isHotReleased, NoPreFooter } from "@/components/Ebay";
-import { EbayStrip, MiniSealedAds } from "@/components/EbayStrip";
+import { EbayStrip } from "@/components/EbayStrip";
 import { marketplaceOf } from "@/lib/ebay-context";
 import { ebayQuery, SoldOutCallout } from "@/components/Marketplaces";
 import { OfferTable } from "@/components/OfferTable";
@@ -32,10 +32,10 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer, tcgplayerAffiliateUrl, tcgplayerSearchUrl } from "@/lib/affiliate";
+import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { rowPacks, tableShape } from "@/lib/ebay-offer-row";
-import { productPage, setTcgplayerTiles, type ProductCardData } from "@/lib/data";
+import { productPage, type ProductCardData } from "@/lib/data";
 import { InlineAds } from "@/components/InlineAds";
 import { money, plural, timeAgo } from "@/lib/format";
 import { thumb } from "@/lib/images";
@@ -71,8 +71,8 @@ const getPage = cache((slug: string, market: Market) => productPage(slug, market
 const getRelated = cache((market: Market, setCode: string, slug: string) => relatedWithFormats(market, setCode, slug));
 
 /**
- * The product in this region, or a 404: unknown slug, or a product nothing in
- * this region lists (no ProductStat row and no offers). The old thin "Not
+ * The product in this region, or a 404 for an unknown slug; a product nothing in
+ * this region lists (no ProductStat row and no offers) goes to its release here. The old thin "Not
  * listed here yet" page is gone; the region chips on a real page still lead
  * to wherever it is listed. The stats are already fetched, so this costs nothing.
  */
@@ -85,7 +85,13 @@ async function load(slug: string, r: RegionInfo) {
     notFound();
   }
   const here = p.stats.find((s) => s.market === r.market) ?? null;
-  if (!here && !p.offers.length) notFound();
+  if (!here && !p.offers.length) {
+    // Listed, but by no shop in this region today: its release's page here, else every sealed product. Temporary (307), because a shop
+    // here can stock it tomorrow; never a 404 from the region menu, which keeps the page you were on.
+    const set = p.setCode ? SET_BY_CODE.get(p.setCode) : undefined;
+    const listed = set ? ((await setCountsGrouped(r.market)).get(set.code)?.products ?? 0) > 0 : false;
+    redirect(set && listed ? `/${r.region}/sets/${set.slug}` : `/${r.region}/sealed`);
+  }
   return { p, here };
 }
 
@@ -246,8 +252,6 @@ export default async function ProductPage({ params }: { params: { region: string
   // The same-set read, all of it (take 40): the value check reads every format, the grid shows eight.
   const related = p.setCode ? await getRelated(r.market, p.setCode, p.slug) : [];
   const grid = set ? related.slice(0, 8) : [];
-  // The TCGplayer strip's tiles (2026-10-28): this set's products on TCGplayer, topped up with the newest sets', never this product.
-  const tcgTiles = await setTcgplayerTiles(p.setCode, p.slug).catch(() => []);
   // In-stock products of the type: "In stock instead" on a sold-out page, "More <type> in <region>" on an in-stock one with no set.
   // The page's one new read (LIMIT 4; the headline types' cheapest when the type has none open).
   const alternatives = !best || !p.setCode ? await inStockAlternatives(r.market, p.productType, p.setCode, p.slug) : [];
@@ -618,18 +622,6 @@ export default async function ProductPage({ params }: { params: { region: string
               </p>
             </div>
           )}
-          {/* The small eBay + TCGplayer pair under the best price (owner, 2026-10-29: "much smaller … near the top … not
-              intrusive"): the product's own eBay listings (the strip's request) and the set's TCGplayer products. */}
-          <MiniSealedAds
-            region={r.region}
-            context={stripContext}
-            tcg={tcgTiles.map((t) => ({ slug: t.slug, name: t.name, imageUrl: thumb(t.imageUrl, 120) ?? t.imageUrl, priceCents: t.priceCents, href: tcgplayerAffiliateUrl(t.url, r.region, "tcgplayer-strip-mini") }))}
-            ebayPlacement="listings-product-mini"
-            tcgPlacement="tcgplayer-strip-mini"
-            ebayQuery={ebayQ}
-            tcgSearchHref={tcgplayerSearchUrl(set?.name ?? "", r.region, "tcgplayer-strip-mini")}
-            className="mt-4"
-          />
         </div>
       </div>
 

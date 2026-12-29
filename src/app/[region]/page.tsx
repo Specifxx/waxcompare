@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: { params: { region: string } 
   };
 }
 
-const QUICK_TYPES = ["hobby-boxes", "jumbo-boxes", "mega-boxes", "blaster-boxes", "hanger-boxes", "hobby-cases", "packs", "factory-sets"];
+const QUICK_TYPES = ["hobby-boxes", "jumbo-boxes", "mega-boxes", "blaster-boxes", "hanger-boxes", "hobby-cases", "factory-sets"];
 
 export default async function RegionHome({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
@@ -148,7 +148,7 @@ export default async function RegionHome({ params }: { params: { region: string 
               <Link href={`/${r.region}/price-moves`} prefetch={false} className="chip min-h-10">
                 Price moves
               </Link>
-              {QUICK_TYPES.map((slug) => {
+              {QUICK_TYPES.filter((slug) => listedTypes.has(PRODUCT_TYPES.find((x) => x.slug === slug)!.label)).map((slug) => {
                 const t = PRODUCT_TYPES.find((x) => x.slug === slug)!;
                 return (
                   <Link key={slug} href={`/${r.region}/type/${slug}`} prefetch={false} className="chip min-h-10">

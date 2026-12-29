@@ -29,7 +29,6 @@ export function shopMenuColumns(region: Region, today: string = new Date().toISO
         s("blasterBoxes", "Blaster boxes"),
         type("hanger-boxes", "Hanger boxes"),
         s("hobbyCases", "Hobby cases"),
-        type("packs", "Packs"),
       ],
     },
     { title: "By release", links: [...sets, s("sets", "Every release →")] },

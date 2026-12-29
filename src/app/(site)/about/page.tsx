@@ -11,6 +11,9 @@ import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
 import { faqJsonLd, jsonLd } from "@/lib/seo";
 
+// The kinds of box every market lists (the hot rule, lib/focus.ts, leaves out loose packs and rare editions): a link here never redirects.
+const MENU_TYPES: ReadonlySet<string> = new Set(["hobby-boxes", "jumbo-boxes", "mega-boxes", "blaster-boxes", "hanger-boxes", "hobby-cases"]);
+
 // The questions a first-time visitor (and a crawler) asks, answered from the facts this page states. Moved here from the landing
 // page when it was cut short (2026-10-25), with its FAQPage JSON-LD: the markup goes only where the answers are shown.
 const FAQ: { q: string; a: string }[] = [
@@ -303,7 +306,7 @@ export default function About() {
         <h2 id="compare-h" className="mb-3 art-h2">
           What we compare
         </h2>
-        <SuggestedTypeLinks types={PRODUCT_TYPES.slice(0, 13).map((t) => ({ slug: t.slug, label: t.plural }))} align="start" />
+        <SuggestedTypeLinks types={PRODUCT_TYPES.filter((t) => MENU_TYPES.has(t.slug)).map((t) => ({ slug: t.slug, label: t.plural }))} align="start" />
         <p className="mt-3 text-sm leading-6 text-muted">
           Factory-sealed sports cards only; <a href="#refuse" className="font-medium text-brand underline underline-offset-2">what we refuse</a> is above.
         </p>

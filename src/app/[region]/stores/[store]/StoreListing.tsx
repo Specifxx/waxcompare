@@ -46,7 +46,9 @@ export function pageNumber(n: string): number {
 /** The store, if this region's: a store belongs to one region, and any other region's URL for it is a duplicate. */
 export function storeInRegion(key: string, r: RegionInfo): StoreConfig {
   const s = storeFor(key);
-  if (!s || regionOfMarket(s.market)?.region !== r.region) notFound();
+  if (!s) notFound();
+  // Another region's shop (the region menu keeps the page you were on): this region's shops, never a 404.
+  if (regionOfMarket(s.market)?.region !== r.region) permanentRedirect(`/${r.region}/stores`);
   return s;
 }
 

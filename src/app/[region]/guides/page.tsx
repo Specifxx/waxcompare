@@ -7,6 +7,7 @@ import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { GuideCard, guideHref } from "@/content/guides/kit";
 import { POSTS, postPath } from "@/lib/blog";
 import { SETS } from "@/lib/sets";
+import { setCountsGrouped } from "@/lib/hub-data";
 import { regionOrNotFound } from "@/lib/regions";
 import { jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { fitDescription, seoCopy, seoTitleText } from "@/lib/seo-titles";
@@ -27,11 +28,12 @@ export function generateMetadata({ params }: { params: { region: string } }): Me
   });
 }
 
-export default function GuidesIndex({ params }: { params: { region: string } }) {
+export default async function GuidesIndex({ params }: { params: { region: string } }) {
   const r = regionOrNotFound(params.region);
   const list = guidesFor(r.region);
   const today = new Date().toISOString().slice(0, 10);
-  const sets = SETS.filter((x) => x.releaseDate <= today).slice(0, 6);
+  const counts = await setCountsGrouped(r.market);
+  const sets = SETS.filter((x) => x.releaseDate <= today && (counts.get(x.code)?.products ?? 0) > 0).slice(0, 6);
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",

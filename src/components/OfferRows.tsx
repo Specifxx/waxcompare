@@ -213,7 +213,8 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           </span>
         )}
         <span className="or-name">{d.name}</span>
-        {d.marketplace && (
+        {d.kind === "amazon" && <span className="ad-pill">Ad</span>}
+        {d.marketplace && d.kind !== "amazon" && (
           <span className="hidden shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 sm:inline text-[11px] font-bold uppercase leading-3 tracking-wide text-muted">Marketplace</span>
         )}
         {d.stale && <span className="shrink-0 rounded-full border border-line bg-raised px-2 py-0.5 text-[10px] font-bold uppercase leading-3 tracking-wide text-muted">Stale price</span>}

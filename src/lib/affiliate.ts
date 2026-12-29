@@ -39,7 +39,6 @@ export const PLACEMENTS = [
   "tcgplayer-strip-home", // region home: after the Collector Booster Box rail
   "tcgplayer-strip-set", // set page: after the set's product grid
   "tcgplayer-strip-product", // product page: after "More from <set>"
-  "tcgplayer-strip-mini", // product page: the small eBay + TCGplayer pair's TCGplayer row, under the best price (owner, 2026-10-29)
   "tcgplayer-strip-footer", // every other region page: the TCGplayer strip above the footer (owner, 2026-10-29)
   "tcgplayer-strip-dock", // every page with the rails, narrow screens only: the phone dock's TCGplayer half (components/AdDock.tsx, owner, 2026-11-06)
   "tcgplayer-strip-landing", // the root landing page: the TCGplayer half of the eBay + TCGplayer banner under the hero (owner, 2026-11-03)
@@ -72,7 +71,6 @@ export const PLACEMENTS = [
   "listings-store", // store directory and store page
   "listings-releases", // release calendar: the closing strip
   "listings-footer", // every content page: the slim four-tile strip above the footer
-  "listings-product-mini", // product page: the small eBay + TCGplayer pair's eBay row, under the best price (owner, 2026-10-29)
   "listings-notfound", // the 404 page
   "listings-dock", // every page with the rails, narrow screens only: the phone dock's eBay half (components/AdDock.tsx, owner, 2026-11-06)
   "listings-inline", // the in-page ad block (components/InlineAds.tsx, owner 2026-11-13): its eBay tiles and links
@@ -98,7 +96,6 @@ export const PLACEMENTS = [
   "top-ebay", // the top shelf: one eBay row under the header (components/TopShelf.tsx, owner 2026-12-28)
   "suggest-ebay", // the "Suggested for you" panel (components/SuggestPanel.tsx, owner 2026-12-28)
   "quickview-ebay", // the quick view: the eBay search beside the photo, above the price history and the rows (owner, 2026-12-28)
-  "deals-popup-amazon", // the deals card (components/DealsPopup.tsx, owner 2026-11-28): an Amazon item with its live price and time
 ] as const;
 export type Placement = (typeof PLACEMENTS)[number];
 
