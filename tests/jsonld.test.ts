@@ -105,9 +105,15 @@ test("real product pages: valid JSON-LD, and every price, count and currency it 
 
 test("one real page of each kind: type, set, deals and guide pages carry valid BreadcrumbList / ItemList / Article / FAQPage", { skip: NO_DATA }, async () => {
   await setup();
+  // The US release with the most products in stock today: a fixed one leaves the hot list, and its page then redirects.
+  const { setCountsGrouped } = await import("../src/lib/hub-data");
+  const { SET_BY_CODE } = await import("../src/lib/sets");
+  const top = [...(await setCountsGrouped("US")).entries()].filter(([code]) => SET_BY_CODE.has(code)).sort((a, b) => b[1].inStock - a[1].inStock)[0];
+  assert.ok(top, "a US release with products");
+  const setSlug = SET_BY_CODE.get(top[0])!.slug;
   const pages: [string, () => Promise<React.ReactElement>][] = [
     ["type", async () => (await import("../src/app/[region]/type/[type]/page")).default({ params: { region: "us", type: "hobby-boxes" } } as never)],
-    ["set", async () => (await import("../src/app/[region]/sets/[set]/page")).default({ params: { region: "au", set: "2024-25-panini-prizm-basketball" } } as never)],
+    ["set", async () => (await import("../src/app/[region]/sets/[set]/page")).default({ params: { region: "us", set: setSlug } } as never)],
     ["deals", async () => (await import("../src/app/[region]/deals/page")).default({ params: { region: "uk" } } as never)],
     ["guide", async () => (await import("../src/app/[region]/guides/[slug]/page")).default({ params: { region: "us", slug: "hobby-vs-blaster-vs-mega-box" } } as never)],
   ];
