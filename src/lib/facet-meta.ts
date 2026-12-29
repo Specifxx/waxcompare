@@ -1,6 +1,6 @@
 // The sport, brand and sport-and-brand pages' metadata and 404 rule, one place for the three routes.
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { taggedProducts } from "./facet-data";
 import { facetIndexable } from "./facet-rules";
 import { BRAND_BY_SLUG, brandHref, comboHref, filterTagged, sportHref, sportNavLabel, sportOfSlug, type Brand } from "./facets";
@@ -25,12 +25,20 @@ export function resolveFacet(p: FacetParams): { r: RegionInfo; sport?: Sport; br
   return { r, sport, brand };
 }
 
-/** Metadata for a facet page; a market with nothing under this sport and brand is a real 404 (never an empty 200). */
+/**
+ * Where a known sport or brand with nothing listed in this market goes (URL freeze: an old URL never 404s): a sport-and-brand page to its
+ * sport where that still lists something, everything else to every sealed product.
+ */
+export function emptyFacetTarget(r: RegionInfo, tagged: Awaited<ReturnType<typeof taggedProducts>>, sport?: Sport): string {
+  return sport && filterTagged(tagged, { sport }).length ? sportHref(r.region, sport) : `/${r.region}/sealed`;
+}
+
+/** Metadata for a facet page; a market with nothing under this sport and brand redirects (emptyFacetTarget), never an empty 200. */
 export async function facetMetadata(p: FacetParams): Promise<Metadata> {
   const { r, sport, brand } = resolveFacet(p);
   const tagged = await taggedProducts(r.market);
   const mine = filterTagged(tagged, { sport, brand });
-  if (!mine.length) notFound();
+  if (!mine.length) permanentRedirect(emptyFacetTarget(r, tagged, sport && brand ? sport : undefined));
   const open = mine.filter((t) => cardOpen(t.card));
   const from = open.reduce<number | null>((m, t) => (t.card.lowestPriceCents != null && (m == null || t.card.lowestPriceCents < m) ? t.card.lowestPriceCents : m), null);
   const name = facetName(sport, brand);

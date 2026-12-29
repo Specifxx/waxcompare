@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Ago } from "@/components/Ago";
 import { BrowseGrid } from "@/components/BrowseGrid";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -48,9 +48,10 @@ export function browseMeta(r: RegionInfo, page: number): Metadata {
 }
 
 export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
-  // Past page 1, the COUNT comes first: /us/sealed/page/9999 is a 404 that costs a count, not a page read.
+  // Past page 1, the COUNT comes first: /us/sealed/page/9999 costs a count, not a page read. It goes to page 1: the list got
+  // shorter (lib/focus.ts), and an old page URL never 404s.
   const counting = marketProductCount(r.market);
-  if (page > 1 && page > Math.ceil((await counting) / PAGE_SIZE)) notFound();
+  if (page > 1 && page > Math.ceil((await counting) / PAGE_SIZE)) permanentRedirect(`/${r.region}/sealed`);
   const [total, cards, checked] = await Promise.all([counting, marketPage(r.market, page), lastCheckedAt(r.market)]);
   const base = `/${r.region}/sealed`;
   return (
@@ -58,8 +59,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, page > 1 ? { href: base, label: "All sealed" } : { label: "All sealed" }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
       <h1 className="page-title browse-h1">All sealed sports cards in {r.inName}</h1>
       <p className="page-lead browse-intro mt-2">
-        {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores
-        {r.market === "US" && " and TCGplayer"}. Prices are in {r.currency} and exclude shipping.
+        {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores. Prices are in {r.currency} and exclude shipping.
       </p>
       {/* A line of its own that never wraps: <Ago> corrects the cached "3 hours ago" in the browser, and a longer or shorter phrase
           inside the paragraph above could change its line count and move the whole page. */}

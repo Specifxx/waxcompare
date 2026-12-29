@@ -1,25 +1,28 @@
 /**
- * What SportsCardCompare lists: the more popular products only (owner, 2026-11-08: "cull it a bit so it only features the more popular
- * products"; MTG Compare's low-traction cull, mtgcompare #96, is the pattern). DECISIONS.md, 2026-11-08.
+ * What SportsCardCompare lists: the HOTTEST boxes of the current releases (owner, 2026-12-29: "SportsCard first", "I rebuild it around
+ * the hottest US boxes and relaunch in January"). DECISIONS.md, 2026-12-29. It replaces the wider popularity cull of 2026-11-08, which
+ * kept anything two stores had in stock (1,395 products, most of them old or carried by a couple of shops).
  *
  * PURE, so the exporter (scripts/export-public-data.ts), which decides what reaches data/public/, and tests/focus.test.ts read the
- * same rule. Price history keeps every series, and the next import reads every store again, so a product that qualifies again
+ * same rule. Price history keeps every series, and the next import reads every store again, so a product that turns hot again
  * comes back by itself at the same URL, with its chart.
  *
- * A product is listed when any of these holds:
+ * Shops stock what sells, so "hot" is how many shops have it in stock today. A product is listed when either holds:
  *   - Search Console shows people finding its page (a click, or DEMAND_MIN_IMPRESSIONS in 56 days, any region);
- *   - two or more stores have it in stock in one market (it is a comparison);
- *   - it is a CORE box (hobby, jumbo, FOTL, Breaker's Delight, choice, mega, blaster, value box, hobby case) of a CURRENT release
- *     (this year's or next, or a season that ends this year or later; makers publish no dates, so the year is what we have) that
- *     at least one store has in stock.
- * Everything else is culled: an older release's single-store box, loose packs, tins, albums, display boxes nobody else sells. Its
- * URL 301s to its release's page in a region where the release still has a listed product, else to its type page (culled.json).
+ *   - it is a box, tin or case (never loose packs or albums) of a CURRENT release and HOT_MIN stores have it in stock: five in the US,
+ *     or four in Canada, where half the first launch's buyers were and hockey sells. One already listed stays until it is a store
+ *     short of that, so a page does not come and go with one shop's stock.
+ * Everything else is culled. Its URL 301s to its release's page in a region where the release still has a listed product, else to its
+ * type page (culled.json).
  */
 import { SET_BY_CODE } from "./sets";
 import { TYPE_BY_LABEL } from "./sealed-title";
 
 export const DEMAND_MIN_IMPRESSIONS = 10;
-export const CORE_TYPES = new Set(["Hobby Box", "Jumbo Box", "FOTL Hobby Box", "Breaker's Delight Box", "Choice Box", "Mega Box", "Blaster Box", "Value Box", "Hobby Case"]);
+/** Stores with it in stock that make a product hot, by market. Any other market lists what these two make hot. */
+export const HOT_MIN: Readonly<Record<string, number>> = { US: 5, CA: 4 };
+/** Never listed for being widely stocked: not a box. */
+export const NOT_BOXES: ReadonlySet<string> = new Set(["Pack", "Hobby Pack", "Value Pack", "Album"]);
 /** A release is current when its (last) year is no older than the year this many days ago. */
 export const CURRENT_DAYS = 300;
 
@@ -61,8 +64,11 @@ export function currentRelease(code: string | null, now = new Date()): boolean {
   return last >= cutoff;
 }
 
-/** The ids of the products to list, and every culled product's slug → where its URL goes. */
-export function focusCatalog(products: readonly FocusProduct[], offers: readonly FocusOffer[], demand: ReadonlySet<string>, now = new Date()) {
+/**
+ * The ids of the products to list, and every culled product's slug → where its URL goes. `listed`: the slugs the last export listed,
+ * which stay with one store fewer.
+ */
+export function focusCatalog(products: readonly FocusProduct[], offers: readonly FocusOffer[], demand: ReadonlySet<string>, now = new Date(), listed: ReadonlySet<string> = new Set()) {
   const inStock = new Map<string, Map<string, Set<string>>>();
   for (const o of offers) {
     if (!o.inStock) continue;
@@ -74,9 +80,10 @@ export function focusCatalog(products: readonly FocusProduct[], offers: readonly
   }
   const keep = new Set<string>();
   for (const p of products) {
-    const markets = [...(inStock.get(p.id)?.values() ?? [])];
-    const most = Math.max(0, ...markets.map((s) => s.size));
-    const ok = demand.has(p.slug) || most >= 2 || (CORE_TYPES.has(p.productType) && most >= 1 && currentRelease(p.setCode, now));
+    const by = inStock.get(p.id);
+    const slack = listed.has(p.slug) ? 1 : 0;
+    const hot = Object.entries(HOT_MIN).some(([market, min]) => (by?.get(market)?.size ?? 0) >= min - slack);
+    const ok = demand.has(p.slug) || (hot && !NOT_BOXES.has(p.productType) && currentRelease(p.setCode, now));
     if (ok) keep.add(p.id);
   }
   // The markets where each release still lists a product (any offer of a kept product), for the culled pages' redirects.
@@ -100,4 +107,19 @@ export function focusCatalog(products: readonly FocusProduct[], offers: readonly
     };
   }
   return { keep, culled };
+}
+
+/**
+ * The culled file with the last one's entries carried over: a product no store lists any more has no row to cull, and its old URL must
+ * still redirect (URL freeze). `gone`: products the last export listed that no store lists now. A product listed again leaves the file.
+ */
+export function carryCulled(last: Readonly<Record<string, CulledTarget>>, now: Readonly<Record<string, CulledTarget>>, gone: readonly FocusProduct[], listed: ReadonlySet<string>): Record<string, CulledTarget> {
+  const marketsOf = new Map(Object.values(now).map((c) => [c.s, c.m]));
+  const out: Record<string, CulledTarget> = { ...now };
+  const add = (slug: string, s: string, t: string) => {
+    if (!out[slug] && !listed.has(slug)) out[slug] = { s, m: (s && marketsOf.get(s)) || [], t };
+  };
+  for (const p of gone) add(p.slug, (p.setCode && SET_BY_CODE.get(p.setCode)?.slug) || "", TYPE_BY_LABEL.get(p.productType)?.slug ?? "");
+  for (const [slug, c] of Object.entries(last)) add(slug, c.s, c.t);
+  return out;
 }

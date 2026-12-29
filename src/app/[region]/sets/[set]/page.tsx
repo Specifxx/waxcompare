@@ -1,5 +1,5 @@
 import Link from "@/components/Link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { AddToCalendar } from "@/components/AddToCalendar";
@@ -49,9 +49,9 @@ export async function generateMetadata({ params }: { params: { region: string; s
   const s = SET_BY_SLUG.get(params.set);
   if (!s) return {};
   const products = await getProducts(r.market, s.code);
-  // Nothing listed here: a real 404 (it was an empty 200 with noindex, which Search Console reports as a soft 404). Otherwise
-  // advertise only the regions that list the set (their copies are the indexable ones).
-  if (!products.length) notFound();
+  // A known release with nothing listed here: its old URL goes to the list of releases, never a 404 (URL freeze; the list is short
+  // since 2026-12-29, lib/focus.ts). Otherwise advertise only the regions that list the set (their copies are the indexable ones).
+  if (!products.length) permanentRedirect(`/${r.region}/sets`);
   const regions = (await marketsWithSet(s.code)).map(regionOfMarket).filter((x): x is RegionInfo => !!x);
   // The title follows the release state (pre-order wording and the date until the set is out; never "booster box" for a set sold
   // without one), and the description is built from the products loaded above. Its own share card, a chart (og:image).
@@ -75,7 +75,7 @@ export default async function SetPage({ params }: { params: { region: string; se
   const s = SET_BY_SLUG.get(params.set);
   if (!s) notFound();
   const [products, checked, listedSets] = await Promise.all([getProducts(r.market, s.code), lastCheckedAt(r.market), setCountsGrouped(r.market)]);
-  if (!products.length) notFound();
+  if (!products.length) permanentRedirect(`/${r.region}/sets`);
   const pre = isPreorderSet(s.code);
   const open = products.filter(cardOpen);
   const perPack = cheapestPerPackByType(products);

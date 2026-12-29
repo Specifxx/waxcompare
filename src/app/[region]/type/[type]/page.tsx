@@ -1,5 +1,5 @@
 import Link from "@/components/Link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import type { Metadata } from "next";
 import { Ago } from "@/components/Ago";
@@ -41,9 +41,9 @@ export async function generateMetadata({ params }: { params: { region: string; t
   const d = await getData(r.market, t.label);
   const total = d.openCount + d.soldCount;
   const from = d.open[0]?.lowestPriceCents ?? null;
-  // Nothing of the type here: a real 404 (it was an empty 200 with noindex, a soft 404 to Search Console). Otherwise advertise only
+  // A known type with nothing here: its old URL goes to every sealed product, never a 404 (URL freeze). Otherwise advertise only
   // the regions that list the type (their copies are the indexable ones).
-  if (!total) notFound();
+  if (!total) permanentRedirect(`/${r.region}/sealed`);
   const regions = (await marketsWithType(t.label)).map(regionOfMarket).filter((x): x is RegionInfo => !!x);
   const title = seoCopy.typeTitle(t, r, d.openCount, from);
   const meta = pageMeta({
@@ -66,7 +66,7 @@ export default async function TypePage({ params }: { params: { region: string; t
   if (!t) notFound();
   const [{ open, sold, openCount, soldCount, tcgOnly: noStore }, checked] = await Promise.all([getData(r.market, t.label), lastCheckedAt(r.market)]);
   const total = openCount + soldCount;
-  if (!total) notFound();
+  if (!total) permanentRedirect(`/${r.region}/sealed`);
   // Store counts never include TCGplayer: in the US it is named separately.
   // Outside the US nothing is TCGplayer-only: listedStores is 0 there only when
   // no store but a dormant one lists the product (importer.ts, dormantStores).
