@@ -1,6 +1,7 @@
 // The quick view's short price history (owner, 2026-12-28: the price history sits above the price rows): the product page's own daily
-// series (lib/price-history.ts), the last 90 days, sent by /api/quick. A gap in the line is a day with nothing in stock.
+// series (lib/price-history.ts), drawn for the range pressed (PriceHistory.tsx). A gap in the line is a day with nothing in stock.
 import { money } from "@/lib/format";
+import { changeText } from "./HistoryRanges";
 
 export interface QuickDay {
   day: number;
@@ -34,7 +35,7 @@ export function QuickHistory({ values, market }: { values: QuickDay[]; market: s
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-muted">
         <span className="text-sm font-semibold text-ink">Price history</span>
         <span className="tabular">
-          Low {money(lo, market)} · High {money(hi, market)}
+          {changeText(priced[0], priced[priced.length - 1], span)} · Low {money(lo, market)} · High {money(hi, market)}
         </span>
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 h-14 w-full" role="img" aria-label={`Cheapest in-stock price each day: from ${money(lo, market)} to ${money(hi, market)}`} preserveAspectRatio="none">

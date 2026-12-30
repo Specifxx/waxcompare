@@ -1,8 +1,8 @@
 import { Flag } from "@/components/Flag";
 import Link from "@/components/Link";
-import { PriceHistoryChart } from "@/components/PriceHistoryChart";
+import { PriceHistory } from "@/components/PriceHistory";
 import { PreorderBanner } from "@/components/PreorderBanner";
-import { dailySeries, daysOfHistory, MIN_DAYS, readPriceHistory } from "@/lib/price-history";
+import { dailySeries, daysOfHistory, MIN_DAYS, readPriceHistory, weekOfHistory } from "@/lib/price-history";
 import { preorderPath } from "@/lib/preorder-guides";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { culledTarget } from "@/lib/culled";
@@ -363,6 +363,7 @@ export default async function ProductPage({ params }: { params: { region: string
   // The daily price history (lib/price-history.ts): a chart once the product has MIN_DAYS of snapshots here, nothing before.
   const history = readPriceHistory();
   const historyDays = history && daysOfHistory(history, r.market, p.slug) >= MIN_DAYS ? dailySeries(history, r.market, p.slug, 90) : [];
+  const historyWeek = weekOfHistory(history, r.market, p.slug);
   // Questions answered from the page's own data (lib/product-faq.ts): stock here, per pack, the last 30 days of snapshots, the other regions.
   const faq = productFaq({
     heading,
@@ -581,9 +582,9 @@ export default async function ProductPage({ params }: { params: { region: string
             </OutboundLink>
           </div>
           <div data-item="history" className="order-3 min-w-0 empty:hidden">
-      {historyDays.length >= MIN_DAYS && (
+      {historyWeek && (
         <Section id="history" title="Price history" kicker={`Cheapest in-stock price in ${r.inName}`}>
-          <PriceHistoryChart values={historyDays} market={r.market} />
+          <PriceHistory history={historyWeek} slug={p.slug} region={r.region} market={r.market} />
         </Section>
       )}
           </div>

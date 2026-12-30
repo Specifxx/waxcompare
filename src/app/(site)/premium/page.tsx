@@ -6,7 +6,7 @@ import { PREMIUM_PRICE_LINE } from "@/lib/premium-member";
 
 // SportsCardCompare Premium (owner, 2026-11-19: accounts and Premium on every compare site; ported from MTG Compare). Static; the
 // browser asks the shared account service. Freemium: every price, the cheapest row and the collection stay free. Premium never hides a price row or a buy button. Only what really ships is listed here.
-const DESCRIPTION = `Premium for ${SITE_NAME}: a year of collection value history and a spreadsheet export, up to 200 price alerts, a watch list. ${PREMIUM_PRICE_LINE}. Prices and your collection stay free.`;
+const DESCRIPTION = `Premium for ${SITE_NAME}: full price history, a year of collection value history and a spreadsheet export, up to 200 price alerts, a watch list. ${PREMIUM_PRICE_LINE}. Prices and your collection stay free.`;
 export const metadata: Metadata = {
   title: `${SITE_NAME} Premium`,
   description: DESCRIPTION,
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const TILES: { icon: string; title: string; body: string; free?: boolean }[] = [
+  { icon: "↗", title: "Full price history", body: "Every day we have recorded for a box, on its own page and in the quick view. Everyone sees the last 7 days." },
   { icon: "▦", title: "Your collection, valued daily", body: "Tap I own this on any box, blaster or pack. Premium keeps a year of value history and exports it to a spreadsheet.", free: false },
   { icon: "🔔", title: "200 price alerts", body: "An email when a box drops to your price or a sold-out product is back. Free accounts get 25; Premium gets 200 and sets each with one tap." },
   { icon: "👁", title: "A watch list", body: "Every alert you've set in one place, with today's lowest in-stock price beside it and a button to stop each." },
@@ -26,6 +27,7 @@ const ROWS: [string, string, string][] = [
   ["My collection, valued today", "✓", "✓"],
   ["Back-in-stock emails", "✓", "✓ one tap"],
   ["Price alerts", "25", "200"],
+  ["Price history", "7 days", "Every day recorded"],
   ["Collection value history", "Since your last look", "A year, with a chart"],
   ["Collection spreadsheet export", "—", "✓"],
   ["Watch list", "—", "✓"],

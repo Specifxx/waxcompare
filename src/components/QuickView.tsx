@@ -11,7 +11,8 @@ import type { Region } from "@/lib/regions";
 import { ebayRetailer, ebaySearchUrl, REL_SPONSORED } from "@/lib/affiliate";
 import { OfferRowsWithEbay } from "./EbayStrip";
 import { OutboundLink } from "./OutboundLink";
-import { QuickHistory, type QuickDay } from "./QuickHistory";
+import type { WeekOfHistory } from "@/lib/price-days";
+import { PriceHistory } from "./PriceHistory";
 import type { StoreRowData } from "./OfferRows";
 import { ShareButton } from "./ShareButton";
 import { closeQuickViewUrl, onQuickViewHistory, openQuickViewUrl } from "@/lib/quick-view-url";
@@ -36,7 +37,7 @@ interface Data {
   preorder: boolean;
   cheapest: { price: string; store: string } | null;
   market: string;
-  history: QuickDay[];
+  history: WeekOfHistory | null;
   name: string;
   sub: string;
   img: string | null;
@@ -217,7 +218,7 @@ export function QuickView() {
                 </span>
               </OutboundLink>
             )}
-            {got && <QuickHistory values={got.history} market={got.market} />}
+            {got?.history && <PriceHistory history={got.history} slug={got.ebay.slug} region={head.region} market={got.market} compact />}
             <div className="qv-rows">
               <h3 className="mb-2 text-base font-semibold">Every store&rsquo;s price</h3>
               {data === "loading" ? (
