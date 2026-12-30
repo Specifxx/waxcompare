@@ -1447,3 +1447,7 @@ html[data-bottomnav] [data-dock-stack] { translate: 0 calc(-1 * var(--bn-space) 
 .hb-in:nth-of-type(3):checked ~ .hb-tabs label:nth-child(3),
 .hb-in:nth-of-type(4):checked ~ .hb-tabs label:nth-child(4) { background: rgb(var(--ink)); color: rgb(var(--surface)); border-color: transparent; }
 .hb-in:focus-visible ~ .hb-tabs { outline: 2px solid rgb(var(--brand)); outline-offset: 4px; border-radius: 12px; }
+
+/* The item page's columns (owner, 2026-12-30): the gap sets the blocks apart, headings one size down. */
+[data-item-page] section { margin-top: 0; }
+[data-item-page] .wx-h2 { font-size: 1.25rem; line-height: 1.75rem; }

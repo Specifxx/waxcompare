@@ -24,7 +24,7 @@ import { RestockAlert } from "@/components/premium/RestockAlert";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductRail } from "@/components/ProductRail";
 import { Section } from "@/components/Section";
-import { BestPriceCard } from "@/components/BestPriceCard";
+import { OutboundLink } from "@/components/OutboundLink";
 import { StockPill } from "@/components/StockPill";
 import { stockHeadline } from "@/lib/stock";
 import { priceGap, shareText } from "@/lib/share-link";
@@ -32,7 +32,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { TCGPLAYER_KEY, ebaySearchUrl, offerLink, offerRetailer } from "@/lib/affiliate";
+import { TCGPLAYER_KEY, ebayRetailer, ebaySearchUrl, offerLink, offerRetailer, REL_SPONSORED } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, type ProductCardData } from "@/lib/data";
@@ -213,7 +213,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const now = Date.now();
   const open = p.offers.filter((o) => offerStock(o, now) === "open");
   const best = open[0] ?? null;
-  const bestLink = best ? offerLink(best.store, best.url, r.region, "product-best") : null;
+  const bestLink = best ? offerLink(best.store, best.url, r.region, "product-sticky") : null;
   // "Price + shipping" (the table's switch): the in-stock offer cheapest with its cheapest measured shipping, for the best-price card.
   // Null when no in-stock store has a measurement (the card then stays the price card in either ranking).
   const byTotal = rankRows(
@@ -221,11 +221,11 @@ export default async function ProductPage({ params }: { params: { region: string
     "total",
   )[0];
   const totalBest = byTotal?.ship ? byTotal : null;
-  const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-best") : null;
+  const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-sticky") : null;
   // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
   // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
   const tcgOpenOffer = open.find((o) => o.marketplace) ?? null;
-  const tcgCardLink = r.market === "US" && tcgOpenOffer ? offerLink(TCGPLAYER_KEY, tcgOpenOffer.url, r.region, "product-best") : null;
+  const tcgCardLink = r.market === "US" && tcgOpenOffer ? offerLink(TCGPLAYER_KEY, tcgOpenOffer.url, r.region, "product-sticky") : null;
   // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
   // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
   // the bar then repeats the price top, as the card does.
@@ -236,9 +236,6 @@ export default async function ProductPage({ params }: { params: { region: string
       : totalBest && totalLink
         ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false }
         : null;
-  // The cheapest store's measured shipping, for the best-price card's own shipping line (BUG-06: the stacked tops must
-  // carry the same lines, or the cell keeps the taller one's height as blank space under the shorter one's button).
-  const bestShip = best && !best.marketplace ? shippingCell(best.store, r.market, best.priceCents, (c) => money(c, r.market)) : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
@@ -281,7 +278,7 @@ export default async function ProductPage({ params }: { params: { region: string
   const cheapestCents = best?.priceCents ?? p.offers.reduce<number | null>((m, o) => (m == null || o.priceCents < m ? o.priceCents : m), null);
   // NZ and SG are served the AU and US sites, in A$ and US$: their eBay listings are never compared with the stores' prices.
   const ebayComparable = marketplaceOf(r.region).currency === r.currency;
-  // The eBay listing may be the best price (BestPriceCard, the table's badge) where it is comparable and the product is not a pre-order:
+  // The eBay listing may be the best price (the table's badge) where it is comparable and the product is not a pre-order:
   // an eBay listing of an unreleased product is a seller's pre-sale. The same rule decides where an eBay PRICE may show at all (the
   // panel's row, the sold-out box, the buy bar): elsewhere they stay eBay searches.
   const ebayBest = ebayComparable && !pre;
@@ -494,9 +491,13 @@ export default async function ProductPage({ params }: { params: { region: string
         ]}
       />
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-        {/* The big photo: desktops only (a phone gets the thumbnail beside the name, so the price is in the first screen). */}
-        <div className="card relative hidden aspect-square items-center justify-center overflow-hidden bg-raised lg:sticky lg:top-[calc(var(--hdr)+1.5rem)] lg:flex">
+      {/* The quick view's order (owner, 2026-12-30): the box, its name and the alert on the left; eBay, the price history, then the price rows on
+          the right; no best-price box. A phone keeps the order in one column. tests/item-page-order.test.ts. */}
+      <div data-item-page="" className="flex flex-col gap-6 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+          <div id="product-head" data-item="head" className="order-1 min-w-0">
+        {/* The big photo: desktops only (a phone gets the thumbnail beside the name, so eBay and the prices come sooner). */}
+        <div className="card relative mb-4 hidden aspect-square items-center justify-center overflow-hidden bg-raised lg:flex">
           {img ? (
             <picture>
               <source media="(max-width: 1023.98px)" srcSet={NOTHING} />
@@ -506,8 +507,6 @@ export default async function ProductPage({ params }: { params: { region: string
             <span className="font-display text-2xl font-bold text-faint">{p.productType}</span>
           )}
         </div>
-
-        <div className="min-w-0">
           <div className="flex items-start gap-4">
             {img && (
               <div className="plate flex h-24 w-24 shrink-0 items-center justify-center p-1.5 lg:hidden">
@@ -537,94 +536,58 @@ export default async function ProductPage({ params }: { params: { region: string
                 <ShareButton title={heading} path={`/${r.region}/p/${p.slug}`} kind="product" deal={`/${r.region}/deals`} text={shareText(heading, priceGap(open.filter((o) => !o.marketplace).map((o) => ({ priceCents: o.priceCents, storeName: o.storeName }))), (c) => money(c, r.market))} className="float-right -mt-1 ml-2" />
                 <h1 className="page-h1 page-h1-sm">{heading}</h1>
               </div>
-              {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. */}
-              <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
             </div>
           </div>
-
-          {best && bestLink ? (
-            <>
-              {/* The best price: the cheapest store's, or the product's eBay listing when that is cheaper (BestPriceCard, in the browser). */}
-              <div id="best" className="mt-4">
-                <BestPriceCard
-                  region={r.region}
-                  market={r.market}
-                  adjective={r.adjective}
-                  preorder={pre}
-                  store={{
-                    cents: best.priceCents,
-                    where: `${best.marketplace ? "on" : "at"} ${best.storeName}`,
-                    marketplace: best.marketplace,
-                    href: bestLink.href,
-                    rel: bestLink.rel,
-                    sponsored: bestLink.sponsored,
-                    retailer: offerRetailer(best.store, best.storeName, r.market),
-                    button: best.marketplace ? `Buy on ${best.storeName}` : `Buy at ${best.storeName}`,
-                    checked: best.lastSeen,
-                  }}
-                  packs={packs}
-                  median={median}
-                  medianStores={medianStores}
-                  msrp={msrp}
-                  openStores={openStores}
-                  storeCount={stores.length}
-                  tcgOpen={tcgOpen}
-                  openCount={open.length}
-                  highestOpenCents={open[open.length - 1].priceCents}
-                  ebay={ebayBest ? { slug: p.slug, floor: ebayFloor, packs: rowPacks(type?.key, packs), query: ebayQ } : null}
-                  tcg={
-                    r.market === "US" && tcgOpenOffer && tcgCardLink
-                      ? {
-                          cents: tcgOpenOffer.priceCents,
-                          where: `on ${tcgOpenOffer.storeName}`,
-                          marketplace: true,
-                          href: tcgCardLink.href,
-                          rel: tcgCardLink.rel,
-                          sponsored: tcgCardLink.sponsored,
-                          retailer: offerRetailer(tcgOpenOffer.store, tcgOpenOffer.storeName, r.market),
-                          button: `Buy on ${tcgOpenOffer.storeName}`,
-                          checked: tcgOpenOffer.lastSeen,
-                        }
-                      : null
-                  }
-                  ship={bestShip ? { text: bestShip.text, title: bestShip.title } : null}
-                  total={
-                    totalBest && totalLink
-                      ? {
-                          store: {
-                            cents: totalBest.o.priceCents,
-                            where: `at ${totalBest.o.storeName}`,
-                            marketplace: false,
-                            href: totalLink.href,
-                            rel: totalLink.rel,
-                            sponsored: totalLink.sponsored,
-                            retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market),
-                            button: `Buy at ${totalBest.o.storeName}`,
-                            checked: totalBest.o.lastSeen,
-                          },
-                          shipCents: totalBest.ship!.min,
-                          shipText: totalBest.ship!.text,
-                          shipTitle: totalBest.ship!.title,
-                        }
-                      : null
-                  }
-                />
+            {!best && (
+              // Sold out everywhere: said plainly under the name (stock first), the stores that list it counted.
+              <div className="card mt-4 p-4" data-stock-first="">
+                <StockPill state="soldout">{stockHeadline({ inStockStores: 0, listedStores: stores.length, marketplaceOpen: false }, pre).text}</StockPill>
+                <p className="mt-3 text-sm text-muted">
+                  {stores.length
+                    ? `No ${r.adjective} card shop we track has it ${pre ? "open for pre-order" : "in stock"} right now. The stores that list it are below.`
+                    : `None of the ${r.adjective} stores we track list it right now.`}
+                </p>
               </div>
-            </>
-          ) : (
-            // Sold out everywhere: said plainly where the price would be (stock first), the stores that list it counted.
-            <div id="best" className="card mt-4 p-5" data-stock-first="">
-              <StockPill state="soldout">{stockHeadline({ inStockStores: 0, listedStores: stores.length, marketplaceOpen: false }, pre).text}</StockPill>
-              <p className="mt-3 text-sm text-muted">
-                {stores.length
-                  ? `No ${r.adjective} card shop we track has it ${pre ? "open for pre-order" : "in stock"} right now. The stores that list it are below.`
-                  : `None of the ${r.adjective} stores we track list it right now.`}
-              </p>
-            </div>
-          )}
+            )}
+          </div>
+          <div data-item="alert" className="order-4 min-w-0">
+        {/* RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02). */}
+        <PriceAlertForm site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} buttonClassName="btn-ghost" />
+        {/* Back in stock (accounts, 2026-11-19, as MTG Compare): members tap once, everyone else gives an email. */}
+        {here?.lowestPriceCents == null && <RestockAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} />}
+              {/* My collection (lib/vault.ts): valued in this region from /prices.json, kept in the browser only. */}
+              <VaultAddButton id={p.id} name={heading} href={`/${r.region}/p/${p.slug}`} image={img?.small ?? null} market={r.market} currency={r.currency} addedCents={here?.lowestPriceCents ?? 0} className="mt-3" />
+          </div>
         </div>
-      </div>
 
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-8">
+          <div data-item="ebay" className="order-2 min-w-0">
+            <OutboundLink
+              href={ebaySearchUrl(ebayQ, r.region, "item-ebay")}
+              rel={REL_SPONSORED}
+              retailer={ebayRetailer(r.region)}
+              placement="item-ebay"
+              className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-line bg-raised px-4 py-2.5 transition-colors hover:border-ink/40"
+            >
+              <span className="min-w-0">
+                <span className="flex items-center gap-2 text-sm font-semibold">
+                  Live listings on eBay <span className="ad-pill">Ad</span>
+                </span>
+                <span className="block truncate text-xs text-muted">Sellers&rsquo; prices for this box, Buy It Now</span>
+              </span>
+              <span className="shrink-0 text-sm font-semibold">
+                See them <span aria-hidden="true">↗</span>
+              </span>
+            </OutboundLink>
+          </div>
+          <div data-item="history" className="order-3 min-w-0 empty:hidden">
+      {historyDays.length >= MIN_DAYS && (
+        <Section id="history" title="Price history" kicker={`Cheapest in-stock price in ${r.inName}`}>
+          <PriceHistoryChart values={historyDays} market={r.market} />
+        </Section>
+      )}
+          </div>
+          <div data-item="rows" className="order-5 min-w-0">
       <Section id="prices" title={tableTitle}>
         {p.offers.length ? (
           // eBay and TCGplayer are pinned at the top of the table, eBay first, TCGplayer second, then the stores cheapest first; each is an
@@ -649,10 +612,6 @@ export default async function ProductPage({ params }: { params: { region: string
           buttonClassName="btn-ghost"
           stores={p.offers.filter((o) => !o.marketplace).map((o) => ({ name: o.storeName, price: money(o.priceCents, r.market) }))}
         />
-        {/* RiftCompare's shared alert service emails when it drops (lib/alert-feed.ts, DECISIONS.md 2026-11-02). */}
-        <PriceAlertForm site={ALERT_SITE_KEY} productId={p.id} region={r.market} priceCents={here?.lowestPriceCents ?? null} className="mt-3" buttonClassName="btn-ghost" />
-        {/* Back in stock (accounts, 2026-11-19, as MTG Compare): members tap once, everyone else gives an email. */}
-        {here?.lowestPriceCents == null && <RestockAlert site={ALERT_SITE_KEY} productId={p.id} region={r.market} />}
         {riftHref && (
           // The owner's other Pokémon site keeps what this one does not: TCGplayer's market price over time (lib/riftcompare.ts).
           <p className="mt-4 text-sm text-muted">
@@ -664,6 +623,9 @@ export default async function ProductPage({ params }: { params: { region: string
           </p>
         )}
       </Section>
+          </div>
+        </div>
+      </div>
 
       {/* eBay and TCGplayer are rows of the table now (pinned at its top), so an in-stock page has no separate marketplaces panel. Sold out
           everywhere, the callout still says so plainly and leads to the marketplaces and to what is in stock instead. */}
@@ -698,12 +660,6 @@ export default async function ProductPage({ params }: { params: { region: string
           {stripAt === "table" && strip}
           {factsCard}
         </>
-      )}
-
-      {historyDays.length >= MIN_DAYS && (
-        <Section id="history" title="Price history" kicker={`Cheapest in-stock price in ${r.inName}`}>
-          <PriceHistoryChart values={historyDays} market={r.market} />
-        </Section>
       )}
 
       {/* The next set on pre-order, when there is one (components/PreorderBanner: gone on its release day). */}
@@ -775,7 +731,7 @@ export default async function ProductPage({ params }: { params: { region: string
       {best && bestLink ? (
         <StickyBuyBar
           region={r.region}
-          anchor="best"
+          anchor="product-head"
           preorder={pre}
           store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace }}
           totalStore={totalStore}

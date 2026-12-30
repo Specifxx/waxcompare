@@ -94,6 +94,8 @@ guide links to one (`tests/focus.test.ts`).
   the header) and `SuggestPanel` ("Suggested for you"), wired in `components/MoreAds.tsx`; `src/lib/suggest-panel.ts` is the same file on
   every non-card site. The panel never opens itself on a phone's first page, has no timer, is eBay only, never for Premium. `tests/more-ads.test.ts`.
 - Quick view order: photo, name and cheapest price; the eBay search; price history; price rows. `tests/quickview-order.test.ts`.
+- Product page (owner, 2026-12-30): the quick view's order. Left photo and name, the alert; right the eBay search, price history, the price rows. No best-price box, no jump
+  links. `tests/item-page-order.test.ts`.
 
 ## Brand and legal copy
 

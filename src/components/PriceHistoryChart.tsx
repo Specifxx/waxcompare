@@ -75,7 +75,7 @@ export function PriceHistoryChart({ values, market }: { values: DayValue[]; mark
       </dl>
       <p className="mt-3 text-xs leading-5 text-muted">
         One snapshot a day of the cheapest in-stock price at the stores we compare, excluding shipping.
-        {gaps > 0 && ` ${plural(gaps, "day")} with nothing in stock ${gaps === 1 ? "is a gap" : "are gaps"} in the line.`} Today’s prices are in the table above.
+        {gaps > 0 && ` ${plural(gaps, "day")} with nothing in stock ${gaps === 1 ? "is a gap" : "are gaps"} in the line.`} Today’s prices are in the table below.
       </p>
     </figure>
   );

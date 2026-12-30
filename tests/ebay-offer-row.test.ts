@@ -214,9 +214,9 @@ test("the best-price card's server HTML is the store's: eBay's top only an invis
   assert.match(plain, /\$129\.90/);
 });
 
-test("the product page gives the best-price card the same eBay pick as the table (same floor and pack count), and none where prices are not comparable", () => {
+test("the product page has no best-price card (owner, 2026-12-30); the buy bar reads the table's eBay pick, and none where prices are not comparable", () => {
   const product = readFileSync(new URL("../src/app/[region]/p/[slug]/page.tsx", import.meta.url), "utf8");
-  assert.match(product, /<BestPriceCard[\s\S]*ebay=\{ebayBest \? \{ slug: p\.slug, floor: ebayFloor, packs: rowPacks\(type\?\.key, packs\), query: ebayQ \} : null\}/);
+  assert.doesNotMatch(product, /<BestPriceCard/);
   assert.match(product, /const ebayComparable = marketplaceOf\(r\.region\)\.currency === r\.currency;/);
   assert.match(product, /const ebayBest = ebayComparable && !pre;/, "never on a pre-order");
   assert.match(product, /pinned=\{\{ productName: p\.name, tcgplayer, amazon: amazonLiveFor\(p\.slug, r\.region\) \}\}/, "TCGplayer pinned under eBay in the table, Amazon with this build's price");
