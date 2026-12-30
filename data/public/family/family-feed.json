@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wax",
- "generatedAt": "2026-12-29T09:21:09.457Z",
+ "generatedAt": "2026-12-30T01:50:22.020Z",
  "links": {
   "AU": {
    "deals": "https://sportscardcompare.com/au/deals"
@@ -184,15 +184,15 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "US",
-   "title": "2026 Topps Series 1 Baseball Tin",
-   "url": "https://sportscardcompare.com/us/p/2026-topps-series-1-baseball-tin",
-   "cents": 1199,
+   "title": "2026 Topps Series 2 Baseball Value Box",
+   "url": "https://sportscardcompare.com/us/p/2026-topps-series-2-baseball-value-pack",
+   "cents": 2494,
    "currency": "USD",
-   "store": "JWW Sports Cards & Gaming",
-   "image": "https://cdn.shopify.com/s/files/1/0667/0270/4860/files/2026ToppsSeries1BaseballTins.webp?v=1770848284",
-   "refCents": 1999,
+   "store": "Collect Binghamton",
+   "image": "https://cdn.shopify.com/s/files/1/0666/3785/6954/files/2026-Topps-Baseball-MLB-Series-2-Value-Box-283695391_jpg.webp?v=1781624086",
+   "refCents": 4000,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 38
   },
   {
    "kind": "deal",
@@ -302,7 +302,7 @@
    "currency": "CAD",
    "store": "Rémi Card Trader",
    "image": "https://cdn.shopify.com/s/files/1/1288/8361/files/Upper-Deck-Series-1-Hockey-27-Blaster-Box-Cover.jpg?v=1792537103",
-   "refCents": 3495,
+   "refCents": 3497,
    "refLabel": "median store price",
    "savingPct": 40
   },
@@ -380,20 +380,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "EU",
-   "title": "2026-27 Topps Basketball Value Box",
-   "url": "https://sportscardcompare.com/eu/p/2026-27-topps-basketball-value-box",
-   "cents": 2499,
-   "currency": "EUR",
-   "store": "PUSHDICH-TCG",
-   "image": "https://cdn.shopify.com/s/files/1/0598/2244/0600/files/Topps_Flagship_Basketball_2026-27-Value_Box.jpg?v=1793615275",
-   "refCents": 3125,
-   "refLabel": "median store price",
-   "savingPct": 20
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "EU",
    "title": "2025-26 Topps Stadium Club Basketball Hobby Box",
    "url": "https://sportscardcompare.com/eu/p/2025-26-topps-stadium-club-basketball-hobby-box",
    "cents": 23990,
@@ -417,6 +403,20 @@
    "refCents": 6790,
    "refLabel": "median store price",
    "savingPct": 19
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "EU",
+   "title": "2026-27 Topps Hoops Basketball Value Box",
+   "url": "https://sportscardcompare.com/eu/p/2026-27-topps-hoops-basketball-value-box",
+   "cents": 2499,
+   "currency": "EUR",
+   "store": "dennistheripper",
+   "image": "https://cdn.shopify.com/s/files/1/0783/3396/8691/files/hoops_value_box_2026-27.jpg?v=1795172301",
+   "refCents": 2999,
+   "refLabel": "median store price",
+   "savingPct": 17
   }
  ]
 }
