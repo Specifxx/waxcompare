@@ -103,7 +103,7 @@ test("product intro: what it is, the release, stores and the median, no banned c
   const t = productIntro(base).join(" ");
   assert.match(t, /^2025 Topps Chrome Baseball Hobby Box is a hobby box of 2025 Topps Chrome Baseball, a baseball card release\./);
   assert.doesNotMatch(t, /released on|pack/i, "no date read from a store listing, no pack count");
-  assert.match(t, /A\$429\.99 at Card Shop/);
+  assert.match(t, /A\$429\.99\./);
   assert.match(t, /12 Australian stores of the 20 stores we track/);
   assert.match(t, /The median of those stores is A\$459\.99/);
   assert.match(t, /4 other regions/);

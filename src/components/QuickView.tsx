@@ -35,7 +35,7 @@ interface Data {
   amazon: StoreRowData | null;
   ebay: { slug: string; query: string; floor: PriceFloor | null; packs: number | null };
   preorder: boolean;
-  cheapest: { price: string; store: string } | null;
+  cheapest: { price: string } | null;
   market: string;
   history: WeekOfHistory | null;
   name: string;
@@ -172,7 +172,7 @@ export function QuickView() {
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        {/* The order (owner, 2026-12-28): photo, name and cheapest price on the left; on the right eBay, the price history, the price rows, share. */}
+        {/* The order (owner, 2026-12-28): photo, name and the lowest price, no store named (owner, 2026-12-30), on the left; on the right eBay, the price history, the price rows, share. */}
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-start sm:gap-6 sm:p-6">
           <div className="qv-top flex gap-4 pr-10 sm:sticky sm:top-0 sm:block sm:pr-0">
             <div className="plate relative h-28 w-28 shrink-0 sm:h-52 sm:w-52">
@@ -187,8 +187,8 @@ export function QuickView() {
               <h2 className="mt-0.5 font-display text-xl font-bold leading-snug">{name || <span className="qv-shimmer inline-block h-5 w-40 rounded" />}</h2>
               {got?.cheapest && (
                 <p className="mt-2">
+                  <span className="block text-sm text-muted">From</span>
                   <span className="tabular block font-display text-3xl font-bold leading-none">{got.cheapest.price}</span>
-                  <span className="mt-1 block text-sm text-muted">at {got.cheapest.store}</span>
                 </p>
               )}
               {got && got.stores > 0 && (

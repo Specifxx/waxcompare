@@ -15,7 +15,7 @@ test("the price gap needs two stores and a real spread", () => {
   assert.equal(g.pct, 25);
   assert.equal(g.low.storeName, "B");
   assert.equal(priceGap([{ priceCents: 1, storeName: "A" }, { priceCents: 2, storeName: "A" }]), null);
-  assert.match(shareText("Box", g, (c) => `$${c / 100}`), /\$150 at B, up to \$200 elsewhere \(25% less\)/);
+  assert.match(shareText("Box", g, (c) => `$${c / 100}`), /\$150 to \$200 at 2 stores \(25% less\)/);
 });
 
 test("the share pieces are wired in: product page, quick view, share card, arrival counter, robots", () => {

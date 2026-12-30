@@ -50,7 +50,7 @@ export function productFaq(o: FaqInput): FaqItem[] {
     let a: string;
     if (open > 0) {
       a = `Yes: ${open} of the ${store(listed)} we track that list it ${open === 1 ? "has" : "have"} it ${verb} at our latest check`;
-      a += o.cheapest ? `, the cheapest at ${m(o.cheapest.cents)} ${o.cheapest.marketplace ? "on" : "at"} ${o.cheapest.storeName}.` : ".";
+      a += o.cheapest ? `, from ${m(o.cheapest.cents)}${o.cheapest.marketplace ? ` on ${o.cheapest.storeName}` : ""}.` : ".";
     } else if (o.here.marketplaceOpen) {
       a = `Not at a store we track${listed ? `: the ${store(listed)} that list it are sold out` : ""}, but TCGplayer's marketplace has it${o.cheapest ? ` from ${m(o.cheapest.cents)}` : ""} at our latest check.`;
     } else {

@@ -32,7 +32,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { VaultAddButton } from "@/components/vault/VaultAddButton";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
 import { RecentTracker } from "@/components/Recent";
-import { TCGPLAYER_KEY, ebayRetailer, ebaySearchUrl, offerLink, offerRetailer, REL_SPONSORED } from "@/lib/affiliate";
+import { ebayRetailer, ebaySearchUrl, REL_SPONSORED } from "@/lib/affiliate";
 import { productAdPlan, soldOutAdPlan } from "@/lib/ebay-ads";
 import { rowPacks, tableShape } from "@/lib/ebay-offer-row";
 import { productPage, type ProductCardData } from "@/lib/data";
@@ -59,8 +59,6 @@ import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { jsonLd, pageMeta, productJsonLd, regionAlternates, withMtg } from "@/lib/seo";
 import { fitDescription, seoCopy, shortName } from "@/lib/seo-titles";
 import { SET_BY_CODE } from "@/lib/sets";
-import { shippingCell } from "@/lib/shipping";
-import { rankRows } from "@/lib/shipping-rank";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -213,29 +211,6 @@ export default async function ProductPage({ params }: { params: { region: string
   const now = Date.now();
   const open = p.offers.filter((o) => offerStock(o, now) === "open");
   const best = open[0] ?? null;
-  const bestLink = best ? offerLink(best.store, best.url, r.region, "product-sticky") : null;
-  // "Price + shipping" (the table's switch): the in-stock offer cheapest with its cheapest measured shipping, for the best-price card.
-  // Null when no in-stock store has a measurement (the card then stays the price card in either ranking).
-  const byTotal = rankRows(
-    open.map((o) => ({ o, open: true, cents: o.priceCents, ship: o.marketplace ? null : shippingCell(o.store, r.market, o.priceCents, (c) => money(c, r.market)) })),
-    "total",
-  )[0];
-  const totalBest = byTotal?.ship ? byTotal : null;
-  const totalLink = totalBest ? offerLink(totalBest.o.store, totalBest.o.url, r.region, "product-sticky") : null;
-  // TCGplayer's comparable open offer (the US only: elsewhere its US$ offer never enters the region's comparison): the
-  // best-price card's "Price + shipping" top compares it by its price, its shipping being at checkout (lib/best-price.ts).
-  const tcgOpenOffer = open.find((o) => o.marketplace) ?? null;
-  const tcgCardLink = r.market === "US" && tcgOpenOffer ? offerLink(TCGPLAYER_KEY, tcgOpenOffer.url, r.region, "product-sticky") : null;
-  // The buy bar's "Price + shipping" top: the cheapest delivered store, unless TCGplayer's price beats it (compared by its
-  // price, shipping at checkout) — the same winner the card shows in that ranking. Null when no store has measured shipping:
-  // the bar then repeats the price top, as the card does.
-  const totalDelivered = totalBest ? totalBest.o.priceCents + totalBest.ship!.min : null;
-  const totalStore =
-    r.market === "US" && tcgOpenOffer && tcgCardLink && (totalDelivered == null || tcgOpenOffer.priceCents < totalDelivered)
-      ? { cents: tcgOpenOffer.priceCents, storeName: tcgOpenOffer.storeName, href: tcgCardLink.href, rel: tcgCardLink.rel, retailer: offerRetailer(tcgOpenOffer.store, tcgOpenOffer.storeName, r.market), marketplace: true }
-      : totalBest && totalLink
-        ? { cents: totalBest.o.priceCents, totalCents: totalDelivered!, storeName: totalBest.o.storeName, href: totalLink.href, rel: totalLink.rel, retailer: offerRetailer(totalBest.o.store, totalBest.o.storeName, r.market), marketplace: false }
-        : null;
   const stores = p.offers.filter((o) => !o.marketplace);
   const openStores = open.filter((o) => !o.marketplace).length;
   const tcgOpen = open.some((o) => o.marketplace);
@@ -729,15 +704,8 @@ export default async function ProductPage({ params }: { params: { region: string
         </>
       )}
 
-      {best && bestLink ? (
-        <StickyBuyBar
-          region={r.region}
-          anchor="product-head"
-          preorder={pre}
-          store={{ cents: best.priceCents, storeName: best.storeName, href: bestLink.href, rel: bestLink.rel, retailer: offerRetailer(best.store, best.storeName, r.market), marketplace: best.marketplace }}
-          totalStore={totalStore}
-          pick={ebayPick}
-        />
+      {best ? (
+        <StickyBuyBar region={r.region} anchor="product-head" preorder={pre} store={{ cents: best.priceCents }} openStores={openStores} />
       ) : (
         <StickyBuyBar region={r.region} anchor="soldout" pick={ebayPick} search={{ href: ebaySearchUrl(ebayQ, r.region, "product-sticky"), line: `Sold out at ${r.adjective} stores` }} />
       )}

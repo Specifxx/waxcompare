@@ -48,8 +48,8 @@ export async function GET(_req: Request, { params }: { params: { region: string;
   return Response.json(
     {
       slug: p.slug,
-      // The cheapest store in stock, beside the photo, and the last 7 days of prices (lib/history-access.ts).
-      cheapest: cheapest ? { price: money(cheapest.priceCents, r.market), store: cheapest.storeName } : null,
+      // The lowest in-stock price, beside the photo, and the last 7 days of prices (lib/history-access.ts).
+      cheapest: cheapest ? { price: money(cheapest.priceCents, r.market) } : null,
       market: r.market,
       history: weekOfHistory(readPriceHistory(), r.market, p.slug),
       stores: stores.length,

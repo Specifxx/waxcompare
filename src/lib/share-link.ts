@@ -39,7 +39,7 @@ export function priceGap(rows: readonly GapRow[]): PriceGap | null {
 
 export function shareText(name: string, gap: PriceGap | null, fmt: (cents: number) => string): string {
   if (!gap) return `${name}: every store's price on ${SITE_NAME}`;
-  return `${name}: ${fmt(gap.low.priceCents)} at ${gap.low.storeName}, up to ${fmt(gap.high.priceCents)} elsewhere (${gap.pct}% less). Compared on ${SITE_NAME}`;
+  return `${name}: ${fmt(gap.low.priceCents)} to ${fmt(gap.high.priceCents)} at ${gap.sellers} stores (${gap.pct}% less). Compared on ${SITE_NAME}`;
 }
 
 // Share-for-a-deal test (owner, 2026-11-18: "if you share … you can open Deal Finder"). Half of browsers (kept in

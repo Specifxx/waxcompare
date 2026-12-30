@@ -186,8 +186,8 @@ test("the panel's eBay row in the server HTML: the search, eBay's blue button, p
 // ─── The phone buy bar ────────────────────────────────────────────────────────
 
 test("the buy bar's server markup: hidden off-screen (translate-y-full, invisible, aria-hidden), phones only, no listing link, no unit", () => {
-  const store = { cents: 5499, storeName: "TCG Card Depot", href: "https://depot.example/p", rel: "nofollow noopener", retailer: "TCG Card Depot (US)", marketplace: false };
-  const html = render(React.createElement(StickyBuyBar, { region: "us", anchor: "product-head", store, pick: { slug: "bloomburrow-bundle", floor: null, packs: 9 } }));
+  const store = { cents: 5499 };
+  const html = render(React.createElement(StickyBuyBar, { region: "us", anchor: "product-head", store, openStores: 19, pick: { slug: "bloomburrow-bundle", floor: null, packs: 9 } }));
   assert.match(html, /role="region" aria-label="Quick buy"/);
   assert.match(html, /translate-y-full/);
   assert.match(html, /\binvisible\b/);
@@ -202,12 +202,12 @@ test("the buy bar's server markup: hidden off-screen (translate-y-full, invisibl
   assert.match(src, /root\.style\.scrollPaddingBottom = /);
   assert.doesNotMatch(html, /data-ad=/, "not a unit while hidden");
   assert.doesNotMatch(html, /\/itm\/|ebayimg/);
-  assert.equal(links(html)[0].href, store.href, "the card's own button");
+  // No one store is the bar's button (owner, 2026-12-30): it says where the prices start and opens the page's own rows.
+  assert.equal(links(html)[0].href, "#prices", "the rows, not one store");
+  assert.match(html, /See all prices/);
+  assert.match(html, /19 stores in stock/);
   assert.match(html, /\$54\.99/);
   assert.match(html, /aria-label="Hide the quick buy bar"[^>]*class="[^"]*h-11 w-11/);
-  // TCGplayer: labelled as the affiliate link it is
-  const tcg = render(React.createElement(StickyBuyBar, { region: "us", anchor: "product-head", store: { ...store, storeName: "TCGplayer", marketplace: true, rel: REL_SPONSORED } }));
-  assert.match(tcg, /affiliate link/);
   // sold out: the callout's eBay search, labelled Ad, placement product-sticky
   const sold = render(React.createElement(StickyBuyBar, { region: "uk", anchor: "soldout", pick: null, search: { href: "https://www.ebay.co.uk/sch/i.html?_nkw=x&customid=wax-uk-product-sticky", line: "Sold out at UK stores" } }));
   assert.match(sold, /class="ad-pill[^"]*">Ad</);
@@ -324,9 +324,9 @@ test("quick facts and the description: current facts only, no pack count, MSRP o
     ],
   });
   const text = Object.fromEntries(facts.map((f) => [f.term, f.text]));
-  assert.deepEqual(Object.keys(text), ["Cheapest right now", "Stock today", "Other regions"]);
-  assert.equal(text["Cheapest right now"], "$245 at Dave's Cards, checked");
-  assert.equal(facts.find((f) => f.term === "Cheapest right now")!.checked, lastSeen);
+  assert.deepEqual(Object.keys(text), ["Lowest price today", "Stock today", "Other regions"]);
+  assert.equal(text["Lowest price today"], "$245 at a store, checked");
+  assert.equal(facts.find((f) => f.term === "Lowest price today")!.checked, lastSeen);
   assert.equal(text["Stock today"], "In stock at 19 of 28 US stores");
   assert.equal(text["Other regions"], "from A$429.95 in Australia and sold out in the UK");
   const dated = quickFacts({ market: "US", inName: "the US", adjective: "US", packs: null, release: { date: "2026-12-03", preorder: true }, cheapest: null, openStores: 4, storeCount: 6, tcgOpen: false, msrp: null, elsewhere: [] });
