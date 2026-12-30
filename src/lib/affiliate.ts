@@ -18,7 +18,8 @@ import { awinUrl, clickref } from "./awin";
 // sub-id (EPN customid / Impact sharedid, so the networks' reports say which
 // surface earned) and the buy_click event (components/OutboundLink.tsx).
 export const PLACEMENTS = [
-  "product-best", // product page: the best-price card's button
+  "product-best", // retired 2026-12-30 with the best-price box; kept so its old clicks still read
+  "item-ebay", // product page: the eBay search, first in the right column (owner, 2026-12-30)
   "product-marketplace", // product page: the Marketplaces panel under it
   "product-soldout", // product page: the sold-out callout
   "product-table", // product page: the offer table, stores and marketplaces

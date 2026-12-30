@@ -20,7 +20,7 @@ import { OutboundLink } from "./OutboundLink";
 //     eBay's listing only where the card itself shows it (the same useEbayPick, the same `cheaper` rule: never on a pre-order, NZ or SG),
 //     then labelled "Ad", with data-ad;
 //   • sold out: the callout's eBay action (the product's own new listing when there is one, else the eBay search), labelled "Ad".
-// When it shows: only once #best (the card) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
+// When it shows: only once #product-head (the photo and name) or #soldout (the callout) has scrolled ABOVE the viewport. When it hides: while the price
 // table (#prices), any other unit ([data-ad]) or the footer is in view (so a phone screen never holds two units), and for the rest of
 // the session once dismissed. Fixed, 64 px plus the safe area, it slides on transform only: nothing on the page moves (CLS 0). Phones
 // only (lg:hidden; the observers do not run from lg). While it shows, the page's scroll-padding-bottom is its height, so a focused element
@@ -47,7 +47,7 @@ export interface BarStore {
 export interface StickyBuyBarProps {
   region: Region;
   /** The element that must scroll away before the bar shows: the best-price card (in stock) or the sold-out callout. */
-  anchor: "best" | "soldout";
+  anchor: "product-head" | "soldout";
   /** In stock: the card's store action. */
   store?: BarStore | null;
   /** In stock: the card's "Price + shipping" top (cheapest delivered store, or TCGplayer by its price): the bar repeats it when that ranking is on. Null = the card has no delivered top, so the bar repeats the price top in either ranking. */
