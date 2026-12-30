@@ -2176,3 +2176,17 @@ have that there. Yeah, have the same format, please."
 - The listings are the quick view's own blocks and data: no new call to eBay, never a price row, a rank or "the cheapest".
 - Unchanged: addresses, titles, the h1, JSON-LD, the order of the price rows.
 - `tests/item-page-order.test.ts`.
+
+## 2026-12-30: A free day of Premium for coming back (owner)
+
+Bill: "we need a better loyalty system [...] there should be like a progress bar towards like 1 day of premium, and they can claim it".
+
+- One slim row (`components/plans/DayBar.tsx`) shows the points toward a day of Premium, today's check-in and the claim: on the home page under the
+  ads, on the account page and on the Premium pages. 28 points is a day (seven check-ins in a row), one a week at most. The rules live with
+  the shared account service (TCGEmpire `lib/loyalty.ts`, DECISIONS.md same date); this site only draws them and keeps no balance.
+- `DayBar.tsx` and `day-bar.css` are the same file on every site with accounts; only `day-bar-adapter.ts` differs. Change all of them.
+- Nothing opens by itself and nothing is checked in without a press. The page is served with the signed-out row, and every state is as tall.
+  The answer is kept in the browser for an hour, so it costs at most one request an hour and only for someone signed in. A dot on the
+  account link says today's check-in is waiting.
+- Points are never given for pressing an eBay, Amazon or TCGplayer link: Amazon's programme bans it and eBay has not approved it.
+- `tests/day-bar.test.ts`.

@@ -1,5 +1,6 @@
 "use client";
 
+import { DayBar } from "@/components/plans/DayBar";
 import { useEffect, useRef, useState } from "react";
 import { GOOGLE_CLIENT_ID, emailSignInLink, readStored, signInWithGoogle, untilLine, writeStored } from "@/lib/premium-member";
 import { OAuthButtons } from "./OAuthButtons";
@@ -46,6 +47,7 @@ function AccountHub() {
         {v.info.who ? `Signed in as ${v.info.who}` : "Signed in"}
         {member ? ` · Premium${untilLine(v.info.until) ? ` until ${untilLine(v.info.until)}` : ""}` : " · free account"}
       </p>
+      <DayBar place="account" className="pl-daily-gap" />
       <ul className="mt-6 grid gap-2">
         <li><a href="/collection" className="btn-primary w-full justify-center">My collection</a></li>
         <li><a href="/watches" className="btn-ghost w-full justify-center">My price alerts and watches</a></li>

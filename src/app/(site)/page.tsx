@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
@@ -117,6 +118,8 @@ export default async function Landing() {
         </div>
       </section>
 
+      {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+      <div className="page"><DayBar place="home" className="pl-daily-home pl-daily-gap" /></div>
       {/* The owner's short landing page (2026-10-25, DECISIONS.md): one paragraph on how it is fair, the region's five, the hot
           buttons, the footer. The long text, the FAQ, the regions and what we compare live on /about; the guides on each region's
           guides index; the market report on each region home. Everything here is server-rendered. */}
