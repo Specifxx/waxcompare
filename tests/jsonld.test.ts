@@ -107,7 +107,7 @@ test("one real page of each kind: type, set, deals and guide pages carry valid B
   await setup();
   const pages: [string, () => Promise<React.ReactElement>][] = [
     ["type", async () => (await import("../src/app/[region]/type/[type]/page")).default({ params: { region: "us", type: "hobby-boxes" } } as never)],
-    ["set", async () => (await import("../src/app/[region]/sets/[set]/page")).default({ params: { region: "au", set: "2024-25-panini-prizm-basketball" } } as never)],
+    ["set", async () => (await import("../src/app/[region]/sets/[set]/page")).default({ params: { region: "us", set: "2026-topps-chrome-football" } } as never)],
     ["deals", async () => (await import("../src/app/[region]/deals/page")).default({ params: { region: "uk" } } as never)],
     ["guide", async () => (await import("../src/app/[region]/guides/[slug]/page")).default({ params: { region: "us", slug: "hobby-vs-blaster-vs-mega-box" } } as never)],
   ];

@@ -1,17 +1,19 @@
 import { money, plural } from "@/lib/format";
-import { isoOfDay, MIN_DAYS, type DayValue } from "@/lib/price-history";
+import { isoOfDay, MIN_DAYS, type DayValue } from "@/lib/price-days";
 import { formatRelease } from "@/lib/release";
+import { changeText } from "./HistoryRanges";
 
 // The product page's price history (lib/price-history.ts): the cheapest in-stock price at the region's stores, one value a day, as a
-// step line. Server-rendered SVG: no script, no layout shift, a few hundred bytes. Nothing at all under MIN_DAYS of snapshots (the
+// step line under the 1D to All buttons (PriceHistory.tsx). Nothing at all under MIN_DAYS of snapshots (the
 // page shows no chart rather than a partial one). Days with nothing in stock are a gap in the line, said so under it.
 
 const W = 640;
 const H = 160;
 const PAD = { l: 8, r: 8, t: 12, b: 12 };
 
-export function PriceHistoryChart({ values, market }: { values: DayValue[]; market: string }) {
-  if (values.length < MIN_DAYS) return null;
+/** `min`: the days it needs; the 1D button of components/PriceHistory.tsx draws two. */
+export function PriceHistoryChart({ values, market, min = MIN_DAYS }: { values: DayValue[]; market: string; min?: number }) {
+  if (values.length < min) return null;
   const priced = values.filter((v): v is DayValue & { cents: number } => v.cents != null);
   if (priced.length < 2) return null;
   const lo = Math.min(...priced.map((v) => v.cents));
@@ -38,13 +40,13 @@ export function PriceHistoryChart({ values, market }: { values: DayValue[]; mark
   const high = priced.find((v) => v.cents === hi)!;
   const today = values[values.length - 1];
   const gaps = values.filter((v) => v.cents == null).length;
-  const days = last - first + 1;
+  const days = last - first;
   return (
-    <figure className="card p-4 sm:p-5" data-price-history="">
+    <figure className="card p-4 sm:p-5" data-price-chart="">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="font-semibold">Cheapest in-stock price, daily</span>
         <span className="text-xs text-muted">
-          {formatRelease(isoOfDay(first))} – {formatRelease(isoOfDay(last))} · {plural(days, "day")}
+          {formatRelease(isoOfDay(first))} – {formatRelease(isoOfDay(last))} · {changeText(priced[0].cents, priced[priced.length - 1].cents, days)}
         </span>
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 h-36 w-full sm:h-40" role="img" aria-label={`Cheapest in-stock price each day: from ${money(lo, market)} to ${money(hi, market)}`} preserveAspectRatio="none">

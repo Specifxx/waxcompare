@@ -76,7 +76,7 @@ test("the chart: nothing under MIN_DAYS; from MIN_DAYS a step line, lowest/highe
   assert.equal(renderToStaticMarkup(React.createElement(PriceHistoryChart, { values: short, market: "AU" })), "");
   const week = dailySeries(fold([[0, 6000, 3], [3, null, 0], [5, 5500, 2], [8, 5800, 2]]), "AU", "x-etb");
   const html = renderToStaticMarkup(React.createElement(PriceHistoryChart, { values: week, market: "AU" }));
-  assert.match(html, /data-price-history=""/);
+  assert.match(html, /data-price-chart=""/);
   assert.match(html, /<path d="M/);
   assert.match(html, /Lowest in this period/);
   assert.match(html, /A\$55\.00/);

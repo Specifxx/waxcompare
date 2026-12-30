@@ -16,13 +16,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { publicDataDir } from "./public-data/format";
+import { FREE_WINDOW } from "./history-access";
+import { isoOfDay, MIN_DAYS, type DayValue, type WeekOfHistory } from "./price-days";
+
+export { isoOfDay, MIN_DAYS, type DayValue } from "./price-days";
 
 export const HISTORY_FILE = "price-history.json";
 export const HISTORY_VERSION = 1;
 /** Snapshots kept. */
 export const KEEP_DAYS = 400;
-/** A chart (and any statement from the history) needs this many days of snapshots for the product. */
-export const MIN_DAYS = 7;
 
 /** [day (UTC days since 1970), cheapest in-stock price in cents or null, stores with it in stock]. */
 export type Point = [day: number, cents: number | null, stores: number];
@@ -38,7 +40,6 @@ export interface PriceHistory {
 }
 
 export const dayOf = (isoOrDate: string | Date): number => Math.floor((typeof isoOrDate === "string" ? Date.parse(isoOrDate.length === 10 ? `${isoOrDate}T00:00:00Z` : isoOrDate) : isoOrDate.getTime()) / 86_400_000);
-export const isoOfDay = (day: number): string => new Date(day * 86_400_000).toISOString().slice(0, 10);
 
 /** One product in one market today, as ProductStat has it. */
 export interface TodayRow {
@@ -91,13 +92,6 @@ export function updatePriceHistory(prev: PriceHistory | null, rows: readonly Tod
     if (!Object.keys(bySlug).length) delete series[m];
   }
   return { v: HISTORY_VERSION, since: prev ? Math.min(prev.since, today) : today, through: Math.max(prev?.through ?? today, today), series };
-}
-
-/** One day of a series: the value that held on `day`. */
-export interface DayValue {
-  day: number;
-  cents: number | null;
-  stores: number;
 }
 
 /** A product's daily values from its first snapshot (or `days` back, whichever is later) to the history's last day. */
@@ -194,4 +188,11 @@ export function underOwnTypical(h: PriceHistory, market: string, { days = 30, mi
     if (pct >= minPct && last[1] >= typical * 0.5) out.push({ slug, cents: last[1], typical, pct });
   }
   return out.sort((a, b) => b.pct - a.pct || a.slug.localeCompare(b.slug)).slice(0, take);
+}
+
+/** What a page and the quick view carry: the last 7 days, and how far back the record goes (lib/history-access.ts). Null under MIN_DAYS of snapshots. */
+export function weekOfHistory(h: PriceHistory | null, market: string, slug: string): WeekOfHistory | null {
+  const recorded = h ? daysOfHistory(h, market, slug) : 0;
+  if (!h || recorded < MIN_DAYS) return null;
+  return { week: dailySeries(h, market, slug, FREE_WINDOW), recorded, since: isoOfDay(h.series[market][slug][0][0]) };
 }
