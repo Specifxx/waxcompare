@@ -1,0 +1,35 @@
+/* The Premium pages' neutral colours (plans.css on the sister sites), for the day-of-Premium row alone. */
+.pl {
+  --p-bg: #14171d;
+  --p-card: #191d24;
+  --p-raise: #22272f;
+  --p-line: rgba(200, 208, 222, 0.16);
+  --p-ink: #f1f3f6;
+  --p-mut: #aab0bb;
+  --p-faint: #8d94a1;
+  --p-up: #5fcf9f;
+  --p-down: #f0a094;
+  --p-warn: #dcb878;
+  --p-link: #f1f3f6;
+  --p-gold: #dcb878;
+  --p-shade: 0 10px 28px rgba(0, 0, 0, 0.32);
+  color: var(--p-ink);
+  line-height: 1.45;
+}
+:root[data-theme="light"] .pl {
+  --p-bg: #ffffff;
+  --p-card: #ffffff;
+  --p-raise: #f3f4f6;
+  --p-line: rgba(30, 38, 52, 0.16);
+  --p-ink: #171b22;
+  --p-mut: #505866;
+  --p-faint: #666d7a;
+  --p-up: #0a7a52;
+  --p-down: #a4402f;
+  --p-warn: #7d5a12;
+  --p-link: #171b22;
+  --p-gold: #7d5a12;
+  --p-shade: 0 10px 28px rgba(20, 28, 45, 0.12);
+}
+.pl p { margin: 0; }
+.pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

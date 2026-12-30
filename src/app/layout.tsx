@@ -19,6 +19,8 @@ import "@/components/cart/cart-drawer.css";
 import "@/components/store-vote.css";
 import "@/components/vault/vault.css";
 import "@/components/site-reviews/site-reviews.css";
+import "@/components/plans/pl-tokens.css"; // this site has no plans.css: the colours of the daily check-in row
+import "@/components/plans/day-bar.css";
 import { BottomNav } from "@/components/BottomNav";
 import { BOTTOM_NAV } from "@/lib/bottom-nav";
 

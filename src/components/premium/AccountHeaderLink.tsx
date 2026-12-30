@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckInDot } from "@/components/plans/DayBar";
 import { usePremium } from "./usePremium";
 
 // The header's account entry (owner, 2026-11-19: "a login or sign up button, very visible for new … or non-logged in users": signed
@@ -19,6 +20,7 @@ export function AccountHeaderLink({ className = "" }: { className?: string }) {
     >
       <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.7"><circle cx="10" cy="7" r="3.2" /><path d="M3.8 17c.8-3.1 3.2-4.8 6.2-4.8s5.4 1.7 6.2 4.8" strokeLinecap="round" /></svg>
       {signedIn ? <span className="hidden xl:inline">Account</span> : <span className="hidden whitespace-nowrap min-[340px]:inline">Sign in</span>}
+      {signedIn && <CheckInDot pin />}
       {v.status === "member" && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-bg" />}
     </a>
   );

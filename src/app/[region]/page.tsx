@@ -1,3 +1,4 @@
+import { DayBar } from "@/components/plans/DayBar";
 import Link from "@/components/Link";
 import { inSeason } from "@/lib/black-friday";
 import { CORE_SALES, salesInSeason } from "@/lib/sale-seasons";
@@ -216,6 +217,8 @@ export default async function RegionHome({ params }: { params: { region: string 
             </Link>
           ))}
         </div>
+        {/* A free day of Premium for coming back (owner, 2026-12-30; components/plans/DayBar.tsx): one slim row, as tall in every state. */}
+        <DayBar place="home" className="pl-daily-home pl-daily-gap" />
         {/* The one list of products, as a comparison (components/home/HomeBoards.tsx); the eBay row is the shelf under the header. */}
         <HomeBoards boards={boards} r={r} />
         <p className="mt-4 text-sm text-muted">
