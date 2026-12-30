@@ -198,7 +198,7 @@ export async function HolidaySalePage({ event, params }: { event: SaleEvent } & 
                   </span>
                 </Link>
                 <span className="tabular text-sm">
-                  <b className="font-display text-base">{money(p.lowestPriceCents, r.market)}</b> <span className="text-muted">cheapest store</span>
+                  <b className="font-display text-base">{money(p.lowestPriceCents, r.market)}</b> <span className="text-muted">lowest store price</span>
                 </span>
                 {ebayLink(p.name, ebaySearchUrl(p.name, r.region, "price-watch"), `d-${p.slug}`)}
               </li>
@@ -241,7 +241,7 @@ export async function HolidaySalePage({ event, params }: { event: SaleEvent } & 
                   </span>
                 </Link>
                 <span className="tabular text-sm">
-                  <b className="font-display text-base">{money(item.lowestPriceCents, r.market)}</b> <span className="text-muted">cheapest store</span>
+                  <b className="font-display text-base">{money(item.lowestPriceCents, r.market)}</b> <span className="text-muted">lowest store price</span>
                 </span>
                 {ebayLink(item.name, ebaySearchUrl(item.name, r.region, "price-watch"), `o-${item.slug}`)}
               </li>
