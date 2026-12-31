@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wax",
- "generatedAt": "2026-12-30T01:50:22.020Z",
+ "generatedAt": "2026-12-31T01:31:52.275Z",
  "links": {
   "AU": {
    "deals": "https://sportscardcompare.com/au/deals"
@@ -26,20 +26,6 @@
   }
  },
  "items": [
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "AU",
-   "title": "2026 Panini Prizm World Cup Mega Box",
-   "url": "https://sportscardcompare.com/au/p/2026-panini-prizm-world-cup-mega-box",
-   "cents": 9500,
-   "currency": "AUD",
-   "store": "Gamerholic",
-   "image": "https://cdn.shopify.com/s/files/1/0022/6158/1926/files/2-20262-20.webp?v=1789955501",
-   "refCents": 15995,
-   "refLabel": "median store price",
-   "savingPct": 41
-  },
   {
    "kind": "deal",
    "cluster": "cards",
@@ -100,15 +86,29 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "AU",
-   "title": "2026 Topps Holiday Football Mega Box",
-   "url": "https://sportscardcompare.com/au/p/2026-topps-holiday-football-mega-box",
-   "cents": 5999,
+   "title": "2026 Topps Chrome Football Value Box",
+   "url": "https://sportscardcompare.com/au/p/2026-topps-chrome-football-value-pack",
+   "cents": 6999,
    "currency": "AUD",
    "store": "Urban Empire Collectables",
-   "image": "https://cdn.shopify.com/s/files/1/0483/6543/7089/files/1040489_004_102026.jpg?v=1793233011",
-   "refCents": 8698,
+   "image": "https://cdn.shopify.com/s/files/1/0479/8772/0356/files/23dc8d12165d3cee65b626256bb1f6df738b7c45_2026_Topps_Chrome___Football___Value_Box.webp?v=1793252647",
+   "refCents": 9500,
    "refLabel": "median store price",
-   "savingPct": 31
+   "savingPct": 26
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "AU",
+   "title": "2026 Topps Holiday Baseball Mega Box",
+   "url": "https://sportscardcompare.com/au/p/2026-topps-holiday-baseball-mega-box",
+   "cents": 5600,
+   "currency": "AUD",
+   "store": "The Hobby Australia Cards and Collectables",
+   "image": "https://cdn.shopify.com/s/files/1/0626/0031/5033/files/2026ToppsHolidayBaseballmegaBox.avif?v=1792390280",
+   "refCents": 7500,
+   "refLabel": "median store price",
+   "savingPct": 25
   },
   {
    "kind": "deal",
@@ -302,9 +302,9 @@
    "currency": "CAD",
    "store": "Rémi Card Trader",
    "image": "https://cdn.shopify.com/s/files/1/1288/8361/files/Upper-Deck-Series-1-Hockey-27-Blaster-Box-Cover.jpg?v=1792537103",
-   "refCents": 3497,
+   "refCents": 3397,
    "refLabel": "median store price",
-   "savingPct": 40
+   "savingPct": 38
   },
   {
    "kind": "deal",
