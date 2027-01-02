@@ -2202,3 +2202,13 @@ standard."
 - Kept: the rows themselves with the small Best price tag, paid rows on top, lists of deals on several products, carts and basket plans, price alerts.
 - Expect fewer one-tap clicks to stores from the release date: the short cuts to one store are gone. It is not a fault.
 - `tests/no-price-spotlight.test.ts`.
+
+## 2027-01-02: eBay and Amazon always open the price rows; one "View deal" button
+
+Bill, 2 January 2027: "EVEN IF THERE ISNT A PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY
+"CHECK ON XXX"", "ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN", on all our sites. TCGplayer does not sell what this
+site compares, so here it is eBay, then Amazon.
+
+- Both rows are always drawn, each a tagged link; with no price the button says where it goes and no number is made up.
+- The eBay row keeps our labelled estimate, with "Check on eBay". No sealed sports card has a TCGplayer row.
+- One button, two colours, same words: `lib/buy-button.ts`, pinned by `tests/three-rows.test.ts`. Green is no claim of being cheapest: the small tags still say that.

@@ -33,7 +33,7 @@ export default function AffiliateDisclosure() {
           amazon.com.au, amazon.co.uk and, for Europe, amazon.de) with our Associates tag. Amazon is a marketplace, not one of the stores we
           compare: it is never counted as a store, never ranked with the stores and never shown as a best price. On a product page the Amazon
           row can show Amazon&rsquo;s own price for that product, read from Amazon within the last 24 hours and shown with the time it was
-          read; everywhere else the link says &ldquo;Check price on Amazon&rdquo;, and Amazon&rsquo;s own page is what counts.
+          read; everywhere else the link says &ldquo;Check on Amazon&rdquo;, and Amazon&rsquo;s own page is what counts.
         </p>
 
         <h2 id="ebay">eBay Partner Network</h2>

@@ -61,7 +61,7 @@ export function CardTable({
   label?: (p: ProductCardData) => string;
   empty?: string;
   perPack?: boolean;
-  /** The guide's path: each row also gets a "Check price on Amazon AU" link (AU, NZ, SG only; no Amazon price is shown). */
+  /** The guide's path: each row also gets a "Check on Amazon" link (AU, NZ, SG only; no Amazon price is shown). */
   amazonPage?: string;
 }) {
   if (!products.length) return <NoneYet>{empty}</NoneYet>;

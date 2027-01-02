@@ -69,7 +69,7 @@ function WithListing({ region, searchHref, pick, storeCents, storeTotalCents }: 
               bottom={`${listing.ship.text !== "Shipping on eBay" ? `${listing.ship.text} · ` : ""}updated ${age}`}
             />
             <span className={BUTTON}>
-              View on eBay <span aria-hidden="true">↗</span>
+              View deal <span aria-hidden="true">↗</span>
               <span className="sr-only"> (ad): {listing.item.title}</span>
             </span>
           </OutboundLink>
@@ -77,7 +77,7 @@ function WithListing({ region, searchHref, pick, storeCents, storeTotalCents }: 
           // the placeholder: the listing row's shape, no link
           <div className={ROW}>
             <Lines top={<span className="tabular font-semibold">from …</span>} bottom="updated 26 h ago" />
-            <span className={BUTTON}>View on eBay ↗</span>
+            <span className={BUTTON}>View deal ↗</span>
           </div>
         )}
       </div>
@@ -91,7 +91,7 @@ function SearchRow({ region, href }: { region: Region; href: string }) {
     <OutboundLink href={href} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement="product-marketplace" className={ROW}>
       <Lines top={null} bottom={`Buy It Now listings on ${ebayLabel(region)}`} />
       <span className={BUTTON}>
-        Search eBay <span aria-hidden="true">↗</span>
+        Check on eBay <span aria-hidden="true">↗</span>
       </span>
     </OutboundLink>
   );

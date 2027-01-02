@@ -8,13 +8,11 @@ const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "u
 
 test("the Amazon row's button matches the other rows, priced or not", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.btn-amazon \{\s*@apply btn-soft;/, "the Amazon class is the store's soft button, never amber (owner, 2026-12-05)");
+  assert.match(css, /\.btn-amazon \{\s*@apply btn-deal;/, "green like eBay's, never amber (owner, 2027-01-02)");
   const rows = read("src/components/OfferRows.tsx");
-  // one button for the priced "View deal" and the unpriced "Check Amazon" row; the row wears the stores' soft button, not the
-  // large yellow one (mobile test report, 2026-12-02, BUG-02: the yellow Check Amazon row read as an ad above the cheapest store)
-  assert.match(rows, /d\.kind === "amazon" \? "btn-soft"/);
-  assert.doesNotMatch(rows, /d\.kind === "amazon" \? "btn-amazon"/);
-  assert.match(rows, /d\.live \? "View deal" : "Check Amazon"/);
+  // the words and the colour come from lib/buy-button.ts (tests/three-rows.test.ts)
+  assert.match(rows, /d\.open \? buyButtonClass\(d\.kind \?\? "store"\) : "btn-ghost"/);
+  assert.match(rows, /d\.search && !d\.live \? checkButtonLabel\(/);
 });
 
 test("the quick view has a tall, labelled See full page button to the product page", () => {

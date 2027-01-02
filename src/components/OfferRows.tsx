@@ -1,5 +1,6 @@
 "use client";
 
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { CartAddButton } from "./cart/CartAddButton";
 import { useMemo, type ReactNode } from "react";
 import { StoreVote } from "./StoreVote";
@@ -9,7 +10,6 @@ import { useShipMode, setShipMode } from "@/lib/ship-mode";
 import { rankRows, type ShipMode } from "@/lib/shipping-rank";
 import type { Placement } from "@/lib/affiliate";
 import { offerStockLabel, type OfferStock } from "@/lib/sealed-offers";
-import { isCheckoutLink } from "@/lib/checkout-link";
 import { SHIP_UNKNOWN, type ShipCell } from "@/lib/shipping-quote";
 import { Ago } from "./Ago";
 import { OutboundLink } from "./OutboundLink";
@@ -279,7 +279,7 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
         {d.search && d.live ? (
           <AmazonPrice live={d.live} fallback={d.searchText ?? "Amazon’s own price"} />
         ) : d.search ? (
-          <span className="block truncate text-sm leading-6 text-muted sm:text-xs">{d.searchText ?? "TCGplayer sellers’ prices"}</span>
+          <span className="block truncate text-sm leading-6 text-muted sm:text-xs">{d.searchText ?? (d.kind === "amazon" ? "Amazon’s own price" : "Sellers’ prices")}</span>
         ) : mode === "total" && d.open && d.totalPrice ? (
           <>
             {/* BUG-05: the list is sorted by delivered total, so the big number IS the total; the item price sits under it. */}
@@ -307,10 +307,9 @@ export function StoreRow({ d, preorder, top, bestStore, hint }: { d: StoreRowDat
           retailer={d.retailer}
           placement={d.placement ?? "product-table"}
           amazon={d.amazon}
-          className={`${d.kind === "amazon" ? "btn-soft" : d.kind === "tcgplayer" && d.open ? "btn-tcg" : d.best || (d.open && d.marketplace) ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} ${ROW_BUTTON_LINK}`}
+          className={`${d.open ? buyButtonClass(d.kind ?? "store") : "btn-ghost"} ${ROW_BUTTON_LINK}`}
         >
-          {/* BUG-01: a link that genuinely opens a checkout says so, instead of "View deal". offerLink no longer makes checkout links, so this only fires for a stored URL that already is one. */}
-          {d.kind === "amazon" ? (d.live ? "View deal" : "Check Amazon") : isCheckoutLink(d.href) ? "Go to checkout" : d.search ? "Search" : d.open ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          {d.search && !d.live ? checkButtonLabel(d.kind ?? "") : d.open ? DEAL_LABEL : "View"} <span aria-hidden="true">↗</span>
           {tcg && <span className="sr-only"> on TCGplayer</span>}
           {d.kind === "amazon" && <span className="sr-only"> on {d.name}</span>}
         </OutboundLink>
@@ -367,9 +366,9 @@ function LeanRow({ d, preorder }: { d: StoreRowData; preorder: boolean }) {
           rel={d.rel}
           retailer={d.retailer}
           placement={d.placement ?? "product-table"}
-          className={`${d.kind === "amazon" ? "btn-soft" : d.kind === "tcgplayer" && d.open ? "btn-tcg" : d.best || (d.open && d.marketplace) ? "btn-primary" : d.open ? "btn-soft" : "btn-ghost"} or-btn`}
+          className={`${d.open ? buyButtonClass(d.kind ?? "store") : "btn-ghost"} or-btn`}
         >
-          {isCheckoutLink(d.href) ? "Go to checkout" : d.open ? "View deal" : "View"} <span aria-hidden="true">↗</span>
+          {d.open ? DEAL_LABEL : "View"} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
     </li>

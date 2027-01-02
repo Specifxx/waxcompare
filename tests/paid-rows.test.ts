@@ -7,9 +7,9 @@ import { readFileSync } from "node:fs";
 test("Amazon (priced or the unpriced Check row) is an affiliated row at the top (owner, 2026-11-17)", () => {
   const t = readFileSync(new URL("../src/components/OfferTable.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(t, /if \(!live\?\.cents \|\| !live\.at \|\| !clock\) return null;/);
-  assert.match(t, /Check on Amazon/);
+  assert.match(t, /amazonRow\(pin\.productName/);
   const e = readFileSync(new URL("../src/components/EbayStrip.tsx", import.meta.url), "utf8");
   assert.match(e, /\.\.\.\(amazon \? \[\{ key: amazon\.key/);
   assert.doesNotMatch(e, /amazon && !amazon\.live &&/);
-  assert.match(e, /const pinSlots: Slot\[\] = \[\s+\{ key: EBAY_ROW_KEY/);
+  assert.match(e, /key: EBAY_ROW_KEY[^\n]+\n\s+\.\.\.\(amazon \?/);
 });

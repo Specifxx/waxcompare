@@ -110,7 +110,7 @@ function listingContent(region: Region, item: { href: string; ship?: Parameters<
         <span className="ad-pill">Ad</span> <span className="truncate">{ship.text !== "Shipping on eBay" ? `${ship.text} · ` : ""}updated {age}</span>
       </>
     ),
-    link: { href: item.href, rel: REL_SPONSORED, retailer: ebayRetailerForHref(item.href, region), label: "View on eBay", className: "btn-ghost" },
+    link: { href: item.href, rel: REL_SPONSORED, retailer: ebayRetailerForHref(item.href, region), label: "View deal", className: "btn-deal" },
   };
 }
 

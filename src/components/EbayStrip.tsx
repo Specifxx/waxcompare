@@ -451,7 +451,7 @@ function Tile({ item, region, placement, variant, portrait, onBroken }: { item: 
       <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>
         {ship.text}
       </span>
-      <span className="sr-only">{cond ? ` ${cond}.` : ""} View on eBay (opens in a new tab)</span>
+      <span className="sr-only">{cond ? ` ${cond}.` : ""} View deal on eBay (opens in a new tab)</span>
     </OutboundLink>
   );
 }
@@ -635,7 +635,7 @@ export function EbayStrip({ region, context, placement, variant = "full", headin
  * short grid, ProductGrid) hides it from md up in every state; hidden, it never comes near the viewport, so it fetches nothing.
  *
  * The whole tile is one sponsored link (a stretched link: its accessible name is the title, price and shipping), labelled "Ad" with the
- * eBay wordmark and the listing's age at the top, eBay's own photo on a plate, the eBay-blue "View on eBay" button and the affiliate note.
+ * eBay wordmark and the listing's age at the top, eBay's own photo on a plate, the green "View deal" button and the affiliate note.
  */
 export function EbayFeedTile({ region, nth, placement, className = "" }: { region: Region; nth: number; placement: Placement; className?: string }) {
   const index = FEED_FIRST_INDEX + nth; // tileSource(surface, nth).index: the same listing on every surface
@@ -680,10 +680,10 @@ export function EbayFeedTile({ region, nth, placement, className = "" }: { regio
           <span className="line-clamp-2 h-9 text-[13px] font-semibold leading-[18px] group-hover:text-brand sm:text-sm sm:leading-[18px]">{item.title}</span>
           <span className="tabular mt-1 block truncate font-display text-lg font-bold leading-6">{formatPrice(item.price)}</span>
           <span className={`block h-4 truncate text-xs leading-4 ${ship.free ? "font-medium text-open" : "text-muted"}`}>{ship.text}</span>
-          <span className="sr-only"> View on eBay (opens in a new tab)</span>
+          <span className="sr-only"> View deal on eBay (opens in a new tab)</span>
         </OutboundLink>
         <span aria-hidden="true" className="btn-ad mt-2 h-8 w-full shrink-0 whitespace-nowrap px-2 py-0 text-xs">
-          View on eBay <Arrow />
+          View deal <Arrow />
         </span>
         <p className="mt-1.5 shrink-0 text-xs leading-[14px] text-muted">
           {AFFILIATE_NOTE_SHORT}
@@ -722,6 +722,7 @@ export function useEbayPick({ region, slug, floor, packs, placement }: { region:
 import { EBAY_CAN_BE_BEST, EBAY_ROW_KEY, moreClosedLabel, moreOpenLabel, splitRows } from "@/lib/ebay-offer-row";
 import { PIN_OUTLINE, ROW_ACTIONS, ROW_BUTTON_LINK, ROW_GRID, StoreRow, useRankedRows, type StoreRowData } from "./OfferRows";
 import { bestHint } from "@/lib/best-tag";
+import { buyButtonClass, checkButtonLabel, DEAL_LABEL } from "@/lib/buy-button";
 import { estimateBelowLowest, estimateTitle, type Estimate } from "@/lib/estimate";
 import { StockPill } from "./StockPill";
 import { StoreVote } from "./StoreVote";
@@ -730,8 +731,8 @@ import { CartAddButton } from "./cart/CartAddButton";
 /**
  * A product's price table with eBay and TCGplayer PINNED at the top (the owner, 2026-10-26: "put eBay at the very top … then TCGplayer
  * second to eBay, and then all the price rows start being cheapest"): the eBay row first, the TCGplayer row (`tcg`) second, then the
- * store rows, ranked. Every row has the store rows' layout; only the button tells them apart: eBay blue, TCGplayer ink, the cheapest
- * store red, the others soft.
+ * store rows, ranked. Every row has the store rows' layout; only the button tells them apart: green for eBay and
+ * Amazon, grey for every store (owner, 2027-01-02).
  *
  * The cheapest row of the whole table carries the tint and "Best price", whichever it is: the eBay listing when it is a new listing in
  * the stores' currency cheaper than every store you can buy from (never on a pre-order product, `allowBest`), TCGplayer when its offer
@@ -796,8 +797,8 @@ export function OfferRowsWithEbay({
   // stores, in the quick view too (they are slots, so a row cap never pushes them below "more listings on the full page").
   // The product page too (owner, 2026-12-02): the marketplaces are the first rows of the one table, never a block below the stores.
   const pinSlots: Slot[] = [
-    { key: EBAY_ROW_KEY, open: true, node: ebayRow },
     ...(tcg ? [{ key: tcg.key, open: tcg.open, node: <StoreRow key={tcg.key} d={tcg} preorder={preorder} top={top === "tcg"} hint={hint} /> }] : []),
+    { key: EBAY_ROW_KEY, open: true, node: ebayRow },
     ...(amazon ? [{ key: amazon.key, open: true, node: <StoreRow key={amazon.key} d={amazon} preorder={preorder} top={false} /> }] : []),
   ];
   const slots: Slot[] = [
@@ -835,8 +836,8 @@ export function OfferRowsWithEbay({
   );
 }
 
-// The stores' own button (owner, 2026-11-01: eBay and Amazon rows "blend in and look exactly the same as the other price rows").
-const EBAY_BUTTON = "btn-ad";
+// Green, where a store's button is grey (owner, 2027-01-02; lib/buy-button.ts).
+const EBAY_BUTTON = buyButtonClass("ebay");
 
 /**
  * Since 2026-11-06 (owner: "eBay prices and Amazon prices should function exactly like a normal store price row. So you can also add
@@ -918,7 +919,7 @@ function EbayOfferRow({ region, placement, query, item, cents, age, best, stale 
           placement={placement}
           className={`${EBAY_BUTTON} ${ROW_BUTTON_LINK}`}
         >
-          {item ? "View on eBay" : "Search eBay"} <Arrow />
+          {item ? DEAL_LABEL : checkButtonLabel("ebay")} <Arrow />
           <span className="sr-only">{item ? ` (ad): ${item.title}, opens eBay` : " (ad), opens eBay"}</span>
         </OutboundLink>
       </div>

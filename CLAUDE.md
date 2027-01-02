@@ -78,7 +78,7 @@ prices into the git-ignored `data/amazon-live/`; `lib/amazon-live.ts` gives the 
 - With no listing, the eBay row shows OUR estimate (`src/lib/estimate.ts`: 2.5% under the cheapest in-stock store), labelled Estimate.
   Never on Amazon's row, never a sort, best price, deal, alert or feed.
 - eBay rows are labelled ads, pinned above the stores, never counted as a store and never re-ranked into store rows.
-  Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no coloured or larger pinned rows. Ad strips are labelled "Ad", not "Sponsored".
+  Owner, 2026-12-05: paid rows blend in as ordinary price rows at the top; only the Best price tag and a small Ad tag remain; no tinted or larger pinned rows. Ad strips are labelled "Ad", not "Sponsored".
 
 ## Only the hottest boxes (2026-12-29)
 
@@ -130,6 +130,14 @@ range draws the shops' own prices only, never eBay's or Amazon's. `tests/history
 you have all the price rows, and we still just have eBay and TCG Play at the very top." No box, sticky bar, button, tile, sentence, title or link picture
 names ONE store as the cheapest or the place to buy. Say "From $X · N stores" and link to the rows. Only the rows name stores, with their small tag; a list
 of deals on several products may name each row's store. `tests/no-price-spotlight.test.ts`.
+
+## Two rows first, one button (owner, 2027-01-02)
+
+"CAN WE MAKE THE BUTTON THE SAME - View Deal ... ALL OTHER VIEW DEALS SHOULD BE GREY - BUT THE EBAY AND TCG PLAYER AND AMAZON ONES ARE GREEN"; "EVEN IF THERE ISNT A
+PRICE - THE TOP THREE ROWS SHOULD BE 1. TCGPLAYER, 2. EBAY, 3. AMAZON - AND IF THERE IS NO PRICE JUST MAKE THE BUTTON SAY "CHECK ON XXX"". No TCGplayer on this
+site, so every price table and quick view opens with eBay, then Amazon, always (where that programme pays us in the region). A price: "View deal". None: a tagged link
+with "Check on eBay / Amazon" and never an invented number. Those two buttons are green, every other store's is grey (`lib/buy-button.ts`). Amazon only ever shows its API's price.
+Replaces every older line on button words and colours and on hiding an unpriced row. `tests/three-rows.test.ts`.
 
 ## Checks
 

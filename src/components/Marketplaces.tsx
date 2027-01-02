@@ -291,7 +291,7 @@ export function PreorderMarketplaces({ region, productName, tcgplayer }: { regio
             placement="preorders-ebay"
             className="btn-ad ml-auto min-h-11 shrink-0 whitespace-nowrap px-4 sm:min-h-10"
           >
-            Search eBay <span aria-hidden="true">↗</span>
+            Check on eBay <span aria-hidden="true">↗</span>
           </OutboundLink>
         </li>
         <li className={ROW_M}>
@@ -336,7 +336,7 @@ export function MarketplaceSearch({ region, query, placement }: { region: Region
       <p className="mt-2 font-display text-lg font-bold leading-snug text-ink">No store we track matches. Search for it on eBay?</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
         <OutboundLink href={ebaySearchUrl(query, region, placement)} rel={REL_SPONSORED} retailer={ebayRetailer(region)} placement={placement} className="btn-ad max-w-full px-6 py-3 text-base">
-          <span className="truncate">Search eBay for &ldquo;{query}&rdquo;</span> <span aria-hidden="true">↗</span>
+          <span className="truncate">Check on eBay: {query}</span> <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       <p className={`mt-3 ${NOTE}`}>{AFFILIATE_NOTE}</p>

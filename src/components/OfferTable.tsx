@@ -315,7 +315,6 @@ function amazonRow(productName: string, region: Region, now: number, live: Amazo
     lastSeen: new Date(now).toISOString(),
     ago: "",
     search: true,
-    searchText: "Check on Amazon",
     ...(priced ? { live: priced } : {}),
     ...(region === "nz" || region === "sg" ? { note: "check delivery" } : {}),
   };

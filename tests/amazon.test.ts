@@ -76,7 +76,7 @@ test("region gating: Amazon AU in AU, NZ and SG; Amazon US, UK, CA and DE in the
     assert.equal(amazonAnchors(row).length, yes ? 1 : 0, r.region);
     if (yes) {
       const label = { us: "US", uk: "UK", ca: "CA", eu: "DE" }[r.region as string] ?? "AU";
-      assert.match(row, new RegExp(`Check price on Amazon ${label}`));
+      assert.match(row, /Check on Amazon/);
       assert.match(row, new RegExp(AMAZON_DISCLOSURE.replace(/\./g, "\\.")));
       assert.doesNotMatch(row.replace(/<[^>]+>/g, " "), /\$\d/, "no Amazon price");
     }
