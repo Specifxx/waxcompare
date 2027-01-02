@@ -1,6 +1,7 @@
 "use client";
 
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
+import type { BeforeSendEvent } from "@vercel/analytics/react";
+import { HumanAnalytics } from "@/components/HumanAnalytics";
 
 // Vercel Web Analytics, PAGE VIEWS ONLY (owner, 2026-10-25: "it says zero visitors" — it had been switched off for cost on
 // 2026-10-22). Custom events stay off (src/lib/track.ts is a no-op): each one is another billed event. The query string is dropped
@@ -16,5 +17,5 @@ function stripQuery(event: BeforeSendEvent): BeforeSendEvent | null {
 }
 
 export function VercelPageViews() {
-  return <Analytics beforeSend={stripQuery} />;
+  return <HumanAnalytics beforeSend={stripQuery} />;
 }
