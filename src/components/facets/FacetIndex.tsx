@@ -6,6 +6,7 @@ import { BRANDS, brandHref, comboHref, filterTagged, SPORT_ORDER, sportHref, typ
 import { plural } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import { facetName } from "./FacetView";
+import { RegionLine } from "@/components/RegionLine";
 
 /**
  * /<region>/sport and /<region>/brand: every sport (or every brand) with something listed, as tiles that say how much is in stock,
@@ -22,6 +23,7 @@ export function FacetIndex({ r, tagged, kind }: { r: RegionInfo; tagged: FacetCa
       <NoPreFooter />
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: kind === "sport" ? "Sports" : "Brands" }]} />
       <h1 className="page-h1">{kind === "sport" ? "Shop sports card boxes by sport" : "Shop sports card boxes by brand"}</h1>
+      <RegionLine />
       <p className="mt-3 max-w-3xl leading-7 text-muted">
         {kind === "sport"
           ? `Pick your sport, then narrow to a brand. Every box, case and pack ${r.adjective} stores list, with what is in stock and the lowest price today.`

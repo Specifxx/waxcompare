@@ -15,6 +15,7 @@ import { seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { SET_BY_CODE } from "@/lib/sets";
 import { MIN_DAYS_MOVES, MOVE_DAYS, MOVE_MIN_CENTS, MOVE_MIN_PCT, type PriceMove } from "@/lib/stock";
 import { priceMovesData } from "@/lib/stock-data";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/price-moves: the week's biggest changes in the cheapest in-stock price, from the daily price history, for popular sets'
 // headline products only (lib/stock.ts popularSetCodes, MOVE_TYPES): creators talk about select products of popular sets, not every
@@ -60,6 +61,7 @@ export default async function PriceMovesPage({ params }: { params: { region: str
       <header className="max-w-3xl">
         <div className="eyebrow">Prices · {r.name}</div>
         <h1 className="mt-2 page-h1">Biggest price moves this week in {r.inName}</h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           The cheapest in-stock price at {r.adjective} storestoday against the same product&rsquo;s {MOVE_DAYS} days ago, for the hobby, mega and blaster boxes
           of popular releases only. A move counts at {MOVE_MIN_PCT}% or more and at least {money(MOVE_MIN_CENTS, r.market)}. Prices move when the cheapest store sells out

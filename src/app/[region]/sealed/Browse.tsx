@@ -12,6 +12,7 @@ import { timeAgo } from "@/lib/format";
 import type { RegionInfo } from "@/lib/regions";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { storesInMarket } from "@/lib/stores";
+import { RegionLine } from "@/components/RegionLine";
 
 // Shared by /[region]/sealed (page 1) and /[region]/sealed/page/[n]. Both are CDN-cached renders of the same list: a page segment, not
 // ?page=, because reading searchParams would make the route dynamic and re-query the database on every request (src/lib/db.ts,
@@ -58,6 +59,7 @@ export async function BrowsePage({ r, page }: { r: RegionInfo; page: number }) {
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, page > 1 ? { href: base, label: "All sealed" } : { label: "All sealed" }, ...(page > 1 ? [{ label: `Page ${page}` }] : [])]} />
       <h1 className="page-title browse-h1">All sealed sports cards in {r.inName}</h1>
+      <RegionLine />
       <p className="page-lead browse-intro mt-2">
         {total.toLocaleString("en")} products across {storesInMarket(r.market).length} {r.adjective} stores. Prices are in {r.currency} and exclude shipping.
       </p>

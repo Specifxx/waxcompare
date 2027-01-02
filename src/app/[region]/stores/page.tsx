@@ -13,6 +13,7 @@ import { OFFER_STALE_H } from "@/lib/sealed-offers";
 import { pageMeta, regionAlternates } from "@/lib/seo";
 import { fitDescription, seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { storeHost, storesInMarket, type StoreConfig } from "@/lib/stores";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -48,6 +49,7 @@ export default async function StoresPage({ params }: { params: { region: string 
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Stores" }]} />
       <h1 className="page-h1">Where to buy sealed sports cards online in {r.inName}</h1>
+      <RegionLine />
       <p className="mt-3 max-w-2xl leading-7 text-muted">
         {/* One text node: a sentence split around {values} moves its later pieces when the web font arrives (a layout shift). */}
         {`${plural(stores.length, "independent card shop")} that sell sealed sports cards online in ${r.currency}, compared in one place. We read their public product listings about once a day; every product page ranks them by price and stock, and no store pays to be listed or to rank higher.`}

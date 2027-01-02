@@ -16,6 +16,7 @@ import { LIVE_REGIONS, REGIONS, type RegionInfo } from "@/lib/regions";
 import { faqJsonLd, itemListJsonLd, jsonLd } from "@/lib/seo";
 import { SET_BY_CODE } from "@/lib/sets";
 import { storesInMarket } from "@/lib/stores";
+import { RegionLine } from "@/components/RegionLine";
 
 // One compare landing page, shared by the sealed head page, the per-sport
 // pages and the hobby-box page: the intro with real counts, Popular now (the
@@ -144,6 +145,7 @@ export default async function CompareSportsLanding({
             {r.name} · prices in {r.currency}
           </p>
           <h1 className="wx-h1 mt-3 max-w-3xl">{heading}</h1>
+          <RegionLine />
           <p className="mt-3 max-w-2xl text-base leading-7 text-muted sm:text-lg">
             Today&rsquo;s sealed {noun} prices and stock from {plural(storeCount, `${r.adjective} card shop`)}, cheapest first:{" "}
             {overview.inStock.toLocaleString()} in stock across {overview.products.toLocaleString()} products.

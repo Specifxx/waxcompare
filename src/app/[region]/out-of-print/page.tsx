@@ -10,6 +10,7 @@ import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { olderCutoff, OLDER_MONTHS } from "@/lib/stock";
 import { olderInStockData } from "@/lib/stock-data";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/out-of-print: older sets' booster boxes, bundles and Commander decks that independent stores still have in stock today,
 // grouped by set, the sets most stores carry first (lib/stock.ts groupOlderInStock). "Older" is a release date OLDER_MONTHS or more
@@ -48,6 +49,7 @@ export default async function OutOfPrintPage({ params }: { params: { region: str
       <header className="max-w-3xl">
         <div className="eyebrow">Stock · {r.name}</div>
         <h1 className="mt-2 page-h1">Older sports card releases still in stock in {r.inName}</h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           Hobby, mega and blaster boxes from releases more than {OLDER_MONTHS} months ago (before {formatRelease(olderCutoff(today))}) that {r.adjective} stores, often local game
           stores, still have on the shelf today. Sets most stores carry come first. Older product is usually at only a few stores and its prices can move a lot; we show today&rsquo;s stock and

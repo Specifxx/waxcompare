@@ -25,6 +25,7 @@ import { Flag } from "@/components/Flag";
 import { StoreBadgeBox } from "@/components/StoreBadgeBox";
 import { storeBadge } from "@/lib/embed";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // Shared by /[region]/stores/[store] (page 1) and …/page/[n]: a big store has
 // 1,400 listings, so each page of 48 is its own cached render reading only its
@@ -102,6 +103,7 @@ export async function StorePage({ r, s, page }: { r: RegionInfo; s: StoreConfig;
             <Flag code={r.short} /> {r.name} · prices in {r.currency}
           </div>
           <h1 className="mt-1 page-h1">{s.name}</h1>
+          <RegionLine />
           <p className="mt-1 text-sm text-muted">
             {st?.inStock ?? 0} sealed sports card products in stock · {listed} listed · last read{" "}
             {st?.lastOkAt ? <Ago iso={st.lastOkAt.toISOString()} initial={timeAgo(st.lastOkAt)} /> : "not yet"}

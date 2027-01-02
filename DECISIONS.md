@@ -2212,3 +2212,13 @@ site compares, so here it is eBay, then Amazon.
 - Both rows are always drawn, each a tagged link; with no price the button says where it goes and no number is made up.
 - The eBay row keeps our labelled estimate, with "Check on eBay". No sealed sports card has a TCGplayer row.
 - One button, two colours, same words: `lib/buy-button.ts`, pinned by `tests/three-rows.test.ts`. Green is no claim of being cheapest: the small tags still say that.
+
+## 2027-01-02: small region switches where prices are read
+
+Bill: "there should be some more small areas that helps the users switch regions in our websites". The header and the home page had the switch; someone who
+landed on a list, an item or a quick view had to scroll back up for it. `src/components/RegionLine.tsx` is one line, a flag and the region's name with the browser's own
+menu behind it, and it now stands on lists, by the price rows, in the quick view and in the footer wherever one was missing. It is 21 files here.
+
+- The choices are the site's own `REGION_LIST`: a region added or closed changes every switch with no edit.
+- It uses the header's own way of switching, so the pick is remembered and the page reprices or moves to the same page in that region.
+- Never a pop-up, a banner or a heading, and no price is converted. 32px to the eye, 44px to a finger.

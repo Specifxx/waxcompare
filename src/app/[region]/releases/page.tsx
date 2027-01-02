@@ -19,6 +19,7 @@ import { COUNTRY_GUIDE } from "@/content/guides/country-prices";
 import { preorderPath } from "@/lib/preorder-guides";
 import { SETS, type MtgSet } from "@/lib/sets";
 import { SITE_URL } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -151,6 +152,7 @@ export default async function ReleasesPage({ params }: { params: { region: strin
     <div className="page py-8">
       <Breadcrumbs items={[{ href: `/${r.region}`, label: r.name }, { label: "Releases" }]} />
       <h1 className="page-h1">Sports card release dates {year}</h1>
+      <RegionLine />
       <p className="mt-3 max-w-2xl leading-7 text-muted">
         {/* One text node, so nothing in it moves when the web font arrives. */}
         {`The release calendar for ${r.inName}: upcoming releases and the ones out in the last ${RECENT_DAYS} days, with what ${r.adjective} card shops have in stock or open for pre-order today, then every dated release of ${year} and ${year - 1}. Dates are the makers' announced release dates; a release without a confirmed date is left off, and stores may ship a few days either side.`}

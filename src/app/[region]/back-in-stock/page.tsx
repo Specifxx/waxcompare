@@ -11,6 +11,7 @@ import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { BACK_DAYS, MIN_DAYS_BACK } from "@/lib/stock";
 import { backInStockData } from "@/lib/stock-data";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/back-in-stock: products the daily price history (lib/price-history.ts) shows with nothing open in one snapshot and in
 // stock in a later one, within the last week, and still in stock in the latest (lib/stock.ts backInStock). Under two days of
@@ -40,6 +41,7 @@ export default async function BackInStockPage({ params }: { params: { region: st
       <header className="max-w-3xl">
         <div className="eyebrow">Stock · {r.name}</div>
         <h1 className="mt-2 page-h1">Back in stock in {r.inName}</h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           sealed sports card product that no {r.adjective} store we track had in stock in one daily check, and that a store has in stock again in a later one (in the last {BACK_DAYS} days), most recent first.
           Store counts are independent stores; TCGplayer is shown apart. Stock moves fast: the store&rsquo;s own page is final.

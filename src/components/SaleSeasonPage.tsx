@@ -18,6 +18,7 @@ import { formatRelease } from "@/lib/release";
 import { regionOrNotFound, type Market } from "@/lib/regions";
 import { RRP_NOTE } from "@/lib/rrp";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 // /[region]/boxing-day, /[region]/january-sales and /[region]/lunar-new-year (DECISIONS.md, "Seasonal sale pages", 2026-11-02): one
 // URL each, kept every year like /[region]/black-friday, with exactly its rows: today's products furthest under the median of the
@@ -70,6 +71,7 @@ export async function SaleSeasonPage({ slug, params }: { slug: SaleSlug; params:
           <Icon name="tag" size={14} /> {name} {year} · {r.name}
         </div>
         <h1 className="mt-2 page-h1">{saleCopy.h1(slug, r)}</h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           {when} Stores set their own prices, so this page doesn’t guess at sales: it ranks the sealed sports card products whose cheapest in-stock price sits furthest under the median of the{" "}
           {r.adjective} stores that have them, from the prices we checked{" "}

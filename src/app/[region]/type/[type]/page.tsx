@@ -22,6 +22,7 @@ import { itemListJsonLd, jsonLd, ogCardImage, pageMeta, regionAlternates } from 
 import { fitDescription, seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { SET_BY_CODE } from "@/lib/sets";
 import { TYPE_ABOUT } from "@/lib/type-about";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -111,6 +112,7 @@ export default async function TypePage({ params }: { params: { region: string; t
       <h1 className="page-h1">
         {name} in {r.inName}
       </h1>
+      <RegionLine />
 
 
       {/* The intro, two lines; "More about" opens the rest of it (the clamp lifts while the details are open) and the facts below. */}
