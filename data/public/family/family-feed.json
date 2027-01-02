@@ -1,7 +1,7 @@
 {
  "v": 1,
  "site": "wax",
- "generatedAt": "2027-01-01T01:53:44.518Z",
+ "generatedAt": "2027-01-02T01:54:18.569Z",
  "links": {
   "AU": {
    "deals": "https://sportscardcompare.com/au/deals"
@@ -296,20 +296,6 @@
    "kind": "deal",
    "cluster": "cards",
    "region": "CA",
-   "title": "2026-27 Upper Deck Series 1 Hockey Blaster Box",
-   "url": "https://sportscardcompare.com/ca/p/2026-27-upper-deck-series-1-hockey-blaster-box",
-   "cents": 2095,
-   "currency": "CAD",
-   "store": "Rémi Card Trader",
-   "image": "https://cdn.shopify.com/s/files/1/1288/8361/files/Upper-Deck-Series-1-Hockey-27-Blaster-Box-Cover.jpg?v=1792537103",
-   "refCents": 3397,
-   "refLabel": "median store price",
-   "savingPct": 38
-  },
-  {
-   "kind": "deal",
-   "cluster": "cards",
-   "region": "CA",
    "title": "2025-26 SP Game Used Hockey Hobby Box",
    "url": "https://sportscardcompare.com/ca/p/2025-26-sp-game-used-hockey-hobby-box",
    "cents": 11995,
@@ -333,6 +319,20 @@
    "refCents": 27499,
    "refLabel": "median store price",
    "savingPct": 36
+  },
+  {
+   "kind": "deal",
+   "cluster": "cards",
+   "region": "CA",
+   "title": "2026 Panini Prizm World Cup Mega Box",
+   "url": "https://sportscardcompare.com/ca/p/2026-panini-prizm-world-cup-mega-box",
+   "cents": 5995,
+   "currency": "CAD",
+   "store": "Mystic Dragon",
+   "image": "https://cdn.shopify.com/s/files/1/0022/6158/1926/files/2-20262-20.webp?v=1789955501",
+   "refCents": 8997,
+   "refLabel": "median store price",
+   "savingPct": 33
   },
   {
    "kind": "deal",
@@ -396,11 +396,11 @@
    "region": "EU",
    "title": "2026-27 Topps Hoops Basketball Value Box",
    "url": "https://sportscardcompare.com/eu/p/2026-27-topps-hoops-basketball-value-box",
-   "cents": 2499,
+   "cents": 2500,
    "currency": "EUR",
-   "store": "dennistheripper",
+   "store": "TobisToys",
    "image": "https://cdn.shopify.com/s/files/1/0783/3396/8691/files/hoops_value_box_2026-27.jpg?v=1795172301",
-   "refCents": 2999,
+   "refCents": 3000,
    "refLabel": "median store price",
    "savingPct": 17
   },
