@@ -19,6 +19,7 @@ import { RRP_NOTE } from "@/lib/rrp";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
 import { fitDescription, seoCopy, seoTitleText } from "@/lib/seo-titles";
 import { ShareButton } from "@/components/ShareButton";
+import { RegionLine } from "@/components/RegionLine";
 
 // /[region]/deals: products whose cheapest in-stock price is at least 10% under the median of the 3+ stores that have it, today
 // (lib/deals.ts: the same bar as every card's "N% below the median" badge, so the page and the badges always agree). One section per
@@ -104,6 +105,7 @@ export default async function DealsPage({ params }: { params: { region: string }
           <Icon name="tag" size={14} /> Deals · {r.name}
         </div>
         <h1 className="mt-2 page-h1">{dealsCopy.h1(r)}</h1>
+        <RegionLine />
         <ShareButton title={dealsCopy.title(r)} path={`/${r.region}/deals`} kind="deals" className="mt-3" />
         <p className="mt-3 leading-7 text-muted">
           {lede.lead} {checked ? <Ago iso={checked.toISOString()} initial={timeAgo(checked)} /> : "once a day"}

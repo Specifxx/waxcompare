@@ -11,6 +11,7 @@ import { regionOrNotFound } from "@/lib/regions";
 import { formatRelease } from "@/lib/release";
 import { itemListJsonLd, jsonLd, pageMeta } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
+import { RegionLine } from "@/components/RegionLine";
 
 // /<region>/hot-100: the rolling weekly Hot 100 (lib/hot100.ts; owner, 2026-11-18), one stable URL a week's Reddit post links.
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js), never ISR. Its share card is /og/hot-100/<region>.
@@ -49,6 +50,7 @@ export default async function Hot100Page({ params }: { params: { region: string 
         <h1 className="mt-2 page-h1">
           {SITE_NAME} {n ? hotName(n) : "Hot 100"}
         </h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           {c ? `${formatRelease(c.from)} to ${formatRelease(c.through)}. ` : ""}The {NOUN} products whose cheapest in-stock price at {r.adjective} stores rose most over the last seven days, biggest
           rise first, with each one&rsquo;s place on last week&rsquo;s chart. A product counts when two or more stores had it in stock on both days and its price rose{" "}

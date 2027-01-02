@@ -12,6 +12,7 @@ import type { RegionInfo } from "@/lib/regions";
 import { PRODUCT_TYPES } from "@/lib/sealed-title";
 import { itemListJsonLd, jsonLd } from "@/lib/seo";
 import { SET_BY_CODE } from "@/lib/sets";
+import { RegionLine } from "@/components/RegionLine";
 
 // Per type, the cheapest in-stock products shown; the rest is one tap away on the browse page's filtered view.
 const PER_TYPE = 8;
@@ -108,6 +109,7 @@ export function FacetView({
       <h1 className="page-h1">
         {name} card boxes in {r.inName}
       </h1>
+      <RegionLine />
       <p className="mt-3 max-w-3xl leading-7 text-muted">{intro}</p>
       <p className="mt-2 text-sm text-muted">
         <b className="text-ink">{open.length}</b> in stock

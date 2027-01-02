@@ -24,6 +24,7 @@ import { formatRelease } from "@/lib/release";
 import { regionOrNotFound, type Market } from "@/lib/regions";
 import { RRP_NOTE } from "@/lib/rrp";
 import { itemListJsonLd, jsonLd, pageMeta, regionAlternates } from "@/lib/seo";
+import { RegionLine } from "@/components/RegionLine";
 
 // /[region]/black-friday and /[region]/cyber-monday: the season's deals pages (lib/black-friday.ts says what they list and what they
 // never say), one component under two URLs (2026-11-06, DECISIONS.md "Black Friday and Cyber Monday price watch pages"), so each sale
@@ -105,6 +106,7 @@ export async function HolidaySalePage({ event, params }: { event: SaleEvent } & 
           <Icon name="tag" size={14} /> {name} {year} · {r.name}
         </div>
         <h1 className="mt-2 page-h1">{copy.h1(r)}</h1>
+        <RegionLine />
         <p className="mt-3 leading-7 text-muted">
           {when} Stores set their own prices, so this page doesn’t guess at sales: it ranks the sealed sports card products whose cheapest in-stock price sits furthest under the median of the{" "}
           {r.adjective} stores that have them, from the prices we checked{" "}

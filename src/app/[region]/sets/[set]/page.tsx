@@ -33,6 +33,7 @@ import { SET_BY_SLUG, type MtgSet } from "@/lib/sets";
 import { setCountsGrouped } from "@/lib/hub-data";
 import { SITE_URL } from "@/lib/site";
 import { toolHref } from "@/content/tools";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -140,6 +141,7 @@ export default async function SetPage({ params }: { params: { region: string; se
             <SetChips s={s} pre={pre} open={open.length} total={products.length} />
           </ul>
         </div>
+        <RegionLine />
         {/* The page's answer in a sentence, above the grid (the longer "About" sits below it). */}
         <p className="mt-4 max-w-3xl text-[15px] leading-7 text-muted">{setDescription(s, r, products)}</p>
 

@@ -59,6 +59,7 @@ import { TYPE_BY_LABEL } from "@/lib/sealed-title";
 import { jsonLd, pageMeta, productJsonLd, regionAlternates, withMtg } from "@/lib/seo";
 import { fitDescription, seoCopy, shortName } from "@/lib/seo-titles";
 import { SET_BY_CODE } from "@/lib/sets";
+import { RegionLine } from "@/components/RegionLine";
 
 // Rendered per request and kept by Vercel's CDN for a day (next.config.js, CDN_PAGES), never ISR: an ISR write
 // costs about twenty renders, and the data only changes with a release, which empties the CDN anyway.
@@ -565,6 +566,7 @@ export default async function ProductPage({ params }: { params: { region: string
           </div>
           <div data-item="rows" className="order-5 min-w-0">
       <Section id="prices" title={tableTitle}>
+        <RegionLine place="prices" className="mb-3" />
         {p.offers.length ? (
           // eBay and TCGplayer are pinned at the top of the table, eBay first, TCGplayer second, then the stores cheapest first; each is an
           // ordinary row with its own button colour, and the cheapest row of the whole table is highlighted (owner, 2026-10-26).
