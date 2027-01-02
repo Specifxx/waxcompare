@@ -96,7 +96,7 @@ test("the server table: the stores cheapest first, then the eBay row as a search
   assert.equal(u.searchParams.get("customid"), "wax-us-listings-offer-row");
   assert.equal(u.searchParams.get("_nkw"), "2025 Topps Chrome Baseball Hobby Box sealed", "no game word");
   assert.equal(/rel="([^"]*)"/.exec(a[1])![1], REL_SPONSORED);
-  assert.match(a[1], /class="btn-ad /, "eBay's own coloured button (owner, 2026-12-02)");
+  assert.match(a[1], /class="btn-deal /, "green (owner, 2027-01-02)");
   assert.match(ebay, /class="ad-pill">Ad</);
   assert.match(html, /Search 2025 Topps Chrome Baseball Hobby Box on ebay\.com/);
   // no listing yet: the cheapest store is the best price (tint, badge, the one red button)
@@ -125,9 +125,11 @@ test("pinned rows: eBay first, Amazon second (owner, 2026-11-06), then the store
   assert.match(rows[0], /data-ad="listings-offer-row"/, "eBay is the first row");
   assert.match(rows[1], /data-row="amazon"/, "Amazon right under eBay");
   assert.doesNotMatch(us, /data-marketplaces/, "no separate Marketplaces block");
-  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 1, "the cheapest store wears the filled button; eBay wears the ink ad button (Fiverr review F7, 2026-11-17)");
-  assert.equal([...us.matchAll(/class="btn-soft/g)].length, 2, "beta and the Check on Amazon row wear the stores' soft button");
-  assert.equal([...us.matchAll(/class="btn-ad/g)].length, 1, "eBay's row wears its own coloured button (owner, 2026-12-02)");
+  assert.equal([...us.matchAll(/class="btn-primary/g)].length, 0, "no store wears the filled button");
+  assert.equal([...us.matchAll(/class="btn-store/g)].length, 2, "both stores wear the grey button (owner, 2027-01-02)");
+  assert.equal([...us.matchAll(/class="btn-deal/g)].length, 2, "eBay's and Amazon's rows wear the green one");
+  assert.match(us, />Check on eBay[ <]/);
+  assert.match(us, />Check on Amazon[ <]/);
   const uk = render(
     React.createElement(OfferTable, {
       offers: [offer("alpha", 5000)],

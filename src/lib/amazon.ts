@@ -1,6 +1,6 @@
 // Amazon (Amazon Associates) links: a MARKETPLACE link, never a store. It is never counted as a store, never ranked with the store
 // rows, never "best price". The only Amazon price shown is the product page's pinned row, from the Creators API, under 24 hours old
-// (lib/amazon-live.ts, owner 2026-11-05); everywhere else the link only says "Check price on Amazon AU / US" (owner, 2026-10-25).
+// (lib/amazon-live.ts, owner 2026-11-05); everywhere else the link only says "Check on Amazon" (owner, 2027-01-02).
 //
 // Tags are hard-coded (owner, 2026-11-02: no Vercel variable decides a tag), one per Amazon store, because a tag earns only on the
 // store whose Associates account issued it:
@@ -23,7 +23,7 @@ export const AMAZON_RETAILER = "Amazon AU";
 export const AMAZON_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases.";
 /** Amazon's trademark notice (Operating Agreement Dos and Don'ts, 2026-11-02), in the footer of every page. */
 export const AMAZON_TRADEMARK = "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.";
-export const AMAZON_CTA = "Check price on Amazon AU";
+export const AMAZON_CTA = "Check on Amazon";
 
 interface Store {
   host: string;
@@ -53,7 +53,8 @@ export function amazonRegion(region: Region): boolean {
   return amazonFor(region) != null;
 }
 export const amazonRetailer = (region: Region): string => STORES[region]?.retailer ?? "Amazon";
-export const amazonCta = (region: Region): string => `Check price on ${amazonRetailer(region)}`;
+/** One wording wherever the link has no price (owner, 2027-01-02); the row beside it names the country's store. */
+export const amazonCta = (_region?: Region): string => AMAZON_CTA;
 
 /** The honest label of the Amazon row per region: the region's own Amazon at home, "may ship to …; check delivery" elsewhere. */
 export function amazonLabel(region: Region): { name: string; note: string } {

@@ -11,7 +11,6 @@ import { Ago } from "./Ago";
 import type { Region } from "@/lib/regions";
 import { EbayMark } from "./EbayMark";
 import { useEbayPick } from "./EbayStrip";
-import { isCheckoutLink } from "@/lib/checkout-link";
 import { OutboundLink } from "./OutboundLink";
 import { StockPill } from "./StockPill";
 import { useShipMode } from "@/lib/ship-mode";
@@ -190,7 +189,7 @@ function TotalStoreTop({ total, ...props }: BestPriceCardProps & { total: NonNul
           </div>
         </div>
         <OutboundLink href={store.href} rel={store.rel} retailer={store.retailer} placement="product-best" className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
-          {isCheckoutLink(store.href) ? "Go to checkout" : store.button} <span aria-hidden="true">↗</span>
+          {store.button} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       {(saving || msrpVs) && (
@@ -319,7 +318,7 @@ function StoreTop(props: BestPriceCardProps) {
           retailer={store.retailer}
           placement="product-best"
           className="btn-primary self-start px-6 py-3 text-base sm:self-auto">
-          {isCheckoutLink(store.href) ? "Go to checkout" : store.button} <span aria-hidden="true">↗</span>
+          {store.button} <span aria-hidden="true">↗</span>
         </OutboundLink>
       </div>
       {(saving || msrpVs) && (
@@ -365,14 +364,14 @@ function EbayTop(props: BestPriceCardProps & { cents: number | null; href: strin
             rel={REL_SPONSORED}
             retailer={ebayRetailerForHref(href, region)}
             placement={placement}
-            className="btn-soft shrink-0 self-start whitespace-nowrap px-6 py-3 text-base sm:self-auto"
+            className="btn-deal shrink-0 self-start whitespace-nowrap px-6 py-3 text-base sm:self-auto"
           >
-            View on eBay <span aria-hidden="true">↗</span>
+            View deal <span aria-hidden="true">↗</span>
             <span className="sr-only"> (ad): {title}</span>
           </OutboundLink>
         ) : (
           <span className="inline-flex shrink-0 items-center justify-center gap-2 self-start whitespace-nowrap rounded-full px-6 py-3 text-base font-semibold sm:self-auto">
-            View on eBay <span aria-hidden="true">↗</span>
+            View deal <span aria-hidden="true">↗</span>
           </span>
         )}
       </div>

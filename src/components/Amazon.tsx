@@ -22,7 +22,7 @@ export function AmazonNote({ className = "" }: { className?: string }) {
   );
 }
 
-/** One "Check price on Amazon AU / US" link. `page` is the GA4 amazon_click page (a path). */
+/** One "Check on Amazon" link. `page` is the GA4 amazon_click page (a path). */
 export function AmazonLink({
   region,
   name,

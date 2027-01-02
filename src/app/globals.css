@@ -259,24 +259,18 @@ body {
   .ad-box {
     @apply rounded-xl border border-dashed border-ad-line bg-ad;
   }
-  /* An ad's own button: eBay's button blue, #3665f3 with white text (4.9:1; #2a50c8 on hover, 6.8:1), the blue of eBay's own
-     buttons, the price table's eBay row and the hot buttons. It never passes for the site's red actions (.btn-primary) and every
-     unit around one carries its "Ad" label. (Until the growth release it was a grey outline.) The transparent border keeps the
-     box the size the outline gave it. */
-  /* Owner, 2026-12-05: a paid button is an ordinary store button (the .btn-soft look of an in-stock store row), never eBay's blue or
-     Amazon's amber. The "Ad" tag beside it is the only disclosure. */
-  .btn-ad {
-    @apply btn-soft;
+  /* One buy button, two colours (owner, 2027-01-02; lib/buy-button.ts): green for eBay and Amazon, grey for every other store. White on
+     #15803d is 5.0:1. Both themes. */
+  .btn-deal {
+    @apply btn border border-transparent bg-[#15803d] text-white hover:bg-[#166534];
   }
-  /* TCGplayer's button in the price table's pinned TCGplayer row: the site's ink (near-black, white in dark mode), so the table's four
-     kinds of row read apart by their button alone: eBay blue, TCGplayer ink, the cheapest store red (.btn-primary), the others soft. */
-  .btn-tcg {
-    @apply btn border border-transparent bg-ink text-surface hover:bg-ink/85;
+  .btn-store {
+    @apply btn border border-line bg-raised text-ink hover:border-ink/30;
   }
-  /* Amazon's button (owner, 2026-11-18): calm amber with near-black ink in BOTH themes, so the Amazon row reads apart from the site's
-     buy button and from eBay's by its button alone. Ink #111 on #F5A524 is 10:1, on the hover #DC8A0B 8:1. */
+  /* eBay's and Amazon's buttons outside a price row: the same green. The "Ad" tag beside them is the disclosure. */
+  .btn-ad,
   .btn-amazon {
-    @apply btn-soft;
+    @apply btn-deal;
   }
   /* An ad's chips: outlined and cool-toned, so they never pass for the site's internal navigation chips (.chip). */
   .ad-chip {

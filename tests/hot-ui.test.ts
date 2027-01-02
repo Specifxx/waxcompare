@@ -95,7 +95,7 @@ test("the compact CTA with a product highlight: its words, its search, labelled 
   void SET_BY_CODE;
 });
 
-test("the marketplace panel: eBay's row is always eBay's blue button, and a popular product's chip sits OUTSIDE the ad link", () => {
+test("the marketplace panel: eBay's row is always the green button, and a popular product's chip sits OUTSIDE the ad link", () => {
   const props = { region: "us" as const, productName: "2025 Topps Chrome Baseball Hobby Box", preorder: false, tcgplayer: null };
   const hot = render(React.createElement(MarketplacePanel, { ...props, popular: true }));
   assert.match(hot, /Popular set/);
@@ -103,7 +103,7 @@ test("the marketplace panel: eBay's row is always eBay's blue button, and a popu
   const plain = render(React.createElement(MarketplacePanel, props));
   assert.doesNotMatch(plain, /Popular|TCGplayer/);
   for (const html of [hot, plain, render(React.createElement(MarketplacePanel, { ...props, region: "nz" as const }))]) {
-    assert.match(html, /class="btn-ad[^"]*"[^>]*>Search eBay/, "eBay's blue button on every panel");
+    assert.match(html, /class="btn-ad[^"]*"[^>]*>Check on eBay/, "the green button on every panel");
     assert.match(html, /customid=wax-[a-z]+-product-marketplace/);
   }
 });

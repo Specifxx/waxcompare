@@ -57,7 +57,7 @@ const offer = (store: string, priceCents: number, inStock = true, extra: Partial
 
 // ─── The price table ──────────────────────────────────────────────────────────
 
-test("the table: every row of the ranked list (eBay's at its rank) in the server HTML, no collapsed group, one red button, every store link", () => {
+test("the table: every row of the ranked list (eBay's at its rank) in the server HTML, no collapsed group, grey store buttons, every store link", () => {
   // 14 in stock, 3 not checked recently, 6 sold out: 23 stores + the eBay row
   const offers = [
     ...Array.from({ length: 14 }, (_, i) => offer(`open${i}`, 5000 + i * 100)),
@@ -73,11 +73,11 @@ test("the table: every row of the ranked list (eBay's at its rank) in the server
   assert.equal(rows.length, 24, "every row is visible in the HTML");
   assert.ok(html.slice(0, html.indexOf("<details")).match(/<li data-offer-row=""/g)!.length === 24, "all of them before 'How these prices work'");
   assert.equal(rows.findIndex((r) => r.includes('data-ad="listings-offer-row"')), 0, "the eBay row is the first row, above the stores (owner, 2026-12-02)");
-  // one red button, on the cheapest open row; the other open rows btn-soft, the closed ones btn-ghost
-  assert.equal([...html.matchAll(/class="btn-primary/g)].length, 1);
+  // every open store row wears the grey button, the cheapest too (owner, 2027-01-02); the closed ones btn-ghost
+  assert.equal([...html.matchAll(/class="btn-primary/g)].length, 0);
   const a = links(html);
-  assert.ok(a.find((l) => l.href === "https://open0.example/p")!.cls.startsWith("btn-primary"));
-  assert.ok(a.find((l) => l.href === "https://open5.example/p")!.cls.startsWith("btn-soft"));
+  assert.ok(a.find((l) => l.href === "https://open0.example/p")!.cls.startsWith("btn-store"));
+  assert.ok(a.find((l) => l.href === "https://open5.example/p")!.cls.startsWith("btn-store"));
   assert.ok(a.find((l) => l.href === "https://sold0.example/p")!.cls.startsWith("btn-ghost"));
   for (const o of offers) assert.ok(a.some((l) => l.href === o.url), `${o.store}'s link is in the server HTML`);
   for (const l of a.filter((l) => l.href.includes("ebay."))) assert.equal(l.rel, REL_SPONSORED);
@@ -154,7 +154,7 @@ test("sold out: the callout's eBay box is the server's search (soldout-ebay, Ad,
   assert.equal(u.searchParams.get("customid"), "wax-uk-soldout-ebay");
   assert.equal(u.searchParams.get("campid"), EBAY_CAMPAIGN_ID);
   assert.equal(ebay[0].rel, REL_SPONSORED);
-  assert.match(ebay[0].cls, /^btn-ad .*w-full/, "a full-width eBay-blue button");
+  assert.match(ebay[0].cls, /^btn-ad .*w-full/, "a full-width green button");
   assert.equal(ebay[0].text, "Find it on ebay.co.uk ↗");
   const tcg = links(html).find((l) => l.href.includes("tcgplayer"))!;
   assert.match(tcg.cls, /^btn-ghost/, "TCGplayer is the secondary button");
@@ -173,12 +173,12 @@ test("sold out: the callout's eBay box is the server's search (soldout-ebay, Ad,
   assert.doesNotMatch(plain, /invisible/, "no stacked listing cell without a pick");
 });
 
-test("the panel's eBay row in the server HTML: the search, eBay's blue button, placement product-marketplace; the listing cell holds no link", () => {
+test("the panel's eBay row in the server HTML: the search, the green button, placement product-marketplace; the listing cell holds no link", () => {
   const html = render(React.createElement(MarketplacePanel, { region: "us", productName: "Bloomburrow Bundle", preorder: false, tcgplayer: null, pick: { slug: "bloomburrow-bundle", floor: null, packs: 9 }, storeCents: 5499 }));
   const ebay = links(html).filter((l) => l.href.includes("ebay.com"));
   assert.equal(ebay.length, 1);
   assert.equal(new URL(ebay[0].href).searchParams.get("customid"), "wax-us-product-marketplace");
-  assert.match(html, /class="btn-ad[^"]*">Search eBay/);
+  assert.match(html, /class="btn-ad[^"]*">Check on eBay/);
   assert.match(html, /col-start-1 row-start-1 invisible" aria-hidden="true"/, "the listing's cell is reserved, invisible");
   assert.doesNotMatch(html, /\/itm\/|ebayimg/);
 });
